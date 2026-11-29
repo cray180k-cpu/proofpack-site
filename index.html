@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="ProofPack | Video Testimonials for Course Creators">
-<meta property="og:description" content="10 done-for-you video testimonials. Watch your first one before you pay.">
+<meta property="og:title" content="ProofPack | Video Testimonials for Courses & Mentorships">
+<meta property="og:description" content="10 done-for-you video testimonials for courses, coaching programs and mentorships.">
 <meta property="og:url" content="https://proofpack.store/">
 <meta property="og:type" content="website">
 <style>[hidden]{display:none!important} img{max-width:100%}</style>
-<title>ProofPack | Video Testimonials for Course Creators</title>
-<meta name="description" content="Done-for-you video testimonials for course creators. You approve the framing on your first video, then we deliver the full set.">
+<title>ProofPack | Video Testimonials for Courses &amp; Mentorships</title>
+<meta name="description" content="Done-for-you video testimonials for courses, coaching programs and mentorships. You approve the framing on your first video, then we deliver the full set.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@500;600&display=swap">
@@ -823,6 +823,24 @@ h2 {
 .booking.has-embed #booking-link { display: none; }
 @media (max-width: 640px) { .booking.has-embed .calendly-embed { height: 660px; } }
 @media (min-width: 960px) { .book-grid:has(.booking:not([hidden])) { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: start; } }
+.built-for { border-block: 1px solid var(--line); padding-block: 18px; }
+.built-for-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.built-for .label { color: var(--muted); }
+.audience { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.audience li {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-stretch: 92%;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .built-for-row { gap: 10px; }
+  .audience li { font-size: 0.85rem; padding: 5px 10px; }
+}
 .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* Sticky call-to-action on phones */
@@ -862,7 +880,7 @@ h2 {
 <main id="top">
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
-      <p class="label"><span class="rec-dot" aria-hidden="true"></span><span class="eyebrow-long">Video testimonials for course creators</span><span class="eyebrow-short">For course creators</span></p>
+      <p class="label"><span class="rec-dot" aria-hidden="true"></span><span class="eyebrow-long">Video testimonials for courses, coaching &amp; mentorships</span><span class="eyebrow-short">For courses &amp; mentorships</span></p>
       <h1 class="caption-head" id="hero-title">
         <span class="line">Your next student wants <span class="hl" style="--d: 0.35s">proof.</span></span>
         <span class="line">Give them <span class="hl" style="--d: 0.8s">10.</span></span>
@@ -901,13 +919,26 @@ h2 {
     </div>
   </section>
 
+  <section class="built-for" aria-label="Who ProofPack is for">
+    <div class="wrap built-for-row">
+      <p class="label">Built for</p>
+      <ul class="audience">
+        <li>Online courses</li>
+        <li>Coaching programs</li>
+        <li>Mentorships</li>
+        <li>Masterminds</li>
+        <li>Paid communities</li>
+      </ul>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="problem-title">
     <div class="wrap">
       <div class="section-head">
         <p class="label">Why it never happens</p>
-        <h2 id="problem-title">You know video testimonials sell courses. So why don’t you have any?</h2>
+        <h2 id="problem-title">You know video testimonials sell programs. So why don’t you have any?</h2>
         <p class="section-lede">
-          <span class="m-long">Buyers trust other people more than they trust your sales copy. A real person on camera saying the course was worth it does more than any headline you’ll write. Getting those videos yourself is where it falls apart.</span>
+          <span class="m-long">Buyers trust other people more than they trust your sales copy. A real person on camera saying your program was worth it does more than any headline you’ll write. Getting those videos yourself is where it falls apart.</span>
           <span class="m-short">Buyers trust people more than sales copy. Getting those videos is the hard part.</span>
         </p>
       </div>
@@ -947,7 +978,7 @@ h2 {
         <p class="label">What you get</p>
         <h2 id="get-title">We handle everything. You tell us what to highlight.</h2>
         <p class="section-lede">
-          <span class="m-long">Give us the points that matter most to your buyers, like your teaching style, the community or what makes your course different. Every video is built around them, then edited, captioned and delivered ready to post.</span>
+          <span class="m-long">Give us the points that matter most to your buyers, like your teaching style, the community or what makes your program different. Every video is built around them, then edited, captioned and delivered ready to post.</span>
           <span class="m-short">Give us the points that matter to your buyers. Every video is built around them, edited, captioned and ready to post.</span>
         </p>
       </div>
@@ -974,7 +1005,7 @@ h2 {
         <li class="step">
           <span class="step-node" aria-hidden="true">01</span>
           <h3>Book a quick call</h3>
-          <p>Tell us about your course and the points you want every video to hit.</p>
+          <p>Tell us about your program and the points you want every video to hit.</p>
         </li>
         <li class="step">
           <span class="step-node" aria-hidden="true">02</span>
@@ -1159,7 +1190,7 @@ h2 {
       <div class="book-copy">
         <p class="label"><span class="rec-dot" aria-hidden="true"></span>Book your call</p>
         <h2 id="book-title">Let’s get your <span class="hl">10 videos</span> made.</h2>
-        <p class="section-lede">Tell us where to reach you, then pick a time for a quick 15-minute call. We’ll learn about your course and get the process started.</p>
+        <p class="section-lede">Tell us where to reach you, then pick a time for a quick 15-minute call. We’ll learn about your program and get the process started.</p>
       </div>
       <form class="lead-form" id="lead-form" name="lead" method="POST" action="https://formsubmit.co/johnny@proofpack.store" novalidate>
         <p class="hp-field" aria-hidden="true"><label>Leave this empty <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
@@ -1169,7 +1200,7 @@ h2 {
             <input id="f-name" name="name" type="text" autocomplete="name" required>
           </div>
           <div class="field">
-            <label for="f-business">Course or brand name</label>
+            <label for="f-business">Program or brand name</label>
             <input id="f-business" name="business" type="text" autocomplete="organization" required>
           </div>
         </div>
@@ -1203,7 +1234,7 @@ h2 {
   <div class="wrap footer-grid">
     <div class="footer-col">
       <span class="brand-name">ProofPack</span>
-      <p>Done-for-you video testimonials for course creators.</p>
+      <p>Done-for-you video testimonials for courses, coaching programs and mentorships.</p>
       <p>ProofPack is a service of Certified Dispatching LLC, South Carolina, USA.</p>
     </div>
     <div class="footer-col">
