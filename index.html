@@ -311,7 +311,6 @@ h2 {
   .section-lede { font-size: 1.05rem; line-height: 1.55; }
   h2 { font-size: clamp(1.75rem, 1.2rem + 3vw, 2.2rem); }
   .section-head { gap: 12px; }
-  .section-head .swipe-hint { display: block; font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
   .samples { margin-top: 20px; }
   /* Pricing: starter pack full width, the bigger packs side by side */
   .price-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -480,6 +479,29 @@ h2 {
 .result-text .hl { display: inline; padding: 0.04em 0.18em; border-radius: 4px; background: var(--caption); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .result-text .hl::before { content: none; }
 .m-short, .swipe-hint { display: none; }
+.samples-wrap { position: relative; }
+.carousel-btn { display: none; }
+@media (max-width: 899px) {
+  .swipe-hint {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 20px; padding: 8px 14px; border-radius: 999px;
+    background: var(--caption); color: var(--caption-ink);
+    font-family: var(--font-display); font-weight: 800; font-stretch: 92%; font-size: 0.95rem;
+  }
+  .swipe-hint svg { width: 18px; height: 18px; animation: nudge 1.2s ease-in-out infinite; }
+  .carousel-btn {
+    display: grid; place-items: center; position: absolute; top: 50%; transform: translateY(-50%);
+    width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
+    background: var(--caption); color: var(--caption-ink); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35); z-index: 2;
+  }
+  .carousel-btn[hidden] { display: none; }
+  .carousel-btn svg { width: 20px; height: 20px; }
+  .carousel-next { right: 4px; }
+  .carousel-prev { left: 4px; }
+  .samples { margin-top: 14px; }
+}
+@keyframes nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+@media (prefers-reduced-motion: reduce) { .swipe-hint svg { animation: none; } }
 
 /* What you get */
 .get-grid { display: grid; gap: 40px; }
@@ -880,14 +902,14 @@ h2 {
 <main id="top">
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
-      <p class="label"><span class="rec-dot" aria-hidden="true"></span><span class="eyebrow-long">Video testimonials for courses, coaching &amp; mentorships</span><span class="eyebrow-short">For courses &amp; mentorships</span></p>
+      <p class="label"><span class="rec-dot" aria-hidden="true"></span><span class="eyebrow-long">Video testimonials for courses, coaching &amp; mentorships</span><span class="eyebrow-short">Courses · Coaching · Mentorships</span></p>
       <h1 class="caption-head" id="hero-title">
         <span class="line">Your next student wants <span class="hl" style="--d: 0.35s">proof.</span></span>
         <span class="line">Give them <span class="hl" style="--d: 0.8s">10.</span></span>
       </h1>
       <p class="lede">
         <span class="lede-long">Ten polished video testimonials for your sales page, launches and ads, built around the points you want buyers to hear. You sign off on the first one before we make the rest.</span>
-        <span class="lede-short">10 done-for-you video testimonials, built around your talking points.</span>
+        <span class="lede-short">10 done-for-you video testimonials for courses, coaching &amp; mentorships.</span>
       </p>
       <figure class="vsl">
         <!-- VSL goes here. When it's recorded, replace the placeholder contents of .vsl-screen with:
@@ -1029,12 +1051,13 @@ h2 {
   <section class="section" aria-labelledby="samples-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="label">Samples</p>
+        <p class="label">Our work</p>
         <h2 id="samples-title">See the quality for yourself</h2>
         <p class="section-lede">All of these videos come from our most recent client, a high-ticket sales program.</p>
-        <p class="swipe-hint" aria-hidden="true">Swipe for more →</p>
       </div>
-      <div class="samples">
+      <p class="swipe-hint"><span>Swipe to see all 10 videos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
+      <div class="samples-wrap">
+      <div class="samples" id="samples">
         <div class="sample">
           <video controls playsinline preload="none" poster="samples/sample-2.jpg" aria-label="Sample testimonial 1">
             <source src="samples/sample-2.mp4" type="video/mp4">
@@ -1085,6 +1108,9 @@ h2 {
             <source src="samples/sample-10.mp4" type="video/mp4">
           </video>
         </div>
+      </div>
+        <button class="carousel-btn carousel-prev" type="button" aria-label="Previous video" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button class="carousel-btn carousel-next" type="button" aria-label="Next video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
     </div>
   </section>
@@ -1340,6 +1366,33 @@ h2 {
         field.setAttribute("aria-invalid", "false");
       }
     });
+  }
+
+  var track = document.getElementById("samples");
+  var prevBtn = document.querySelector(".carousel-prev");
+  var nextBtn = document.querySelector(".carousel-next");
+  if (track && prevBtn && nextBtn) {
+    var step = function (dir) {
+      var cards = Array.prototype.slice.call(track.querySelectorAll(".sample"));
+      var pad = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+      var x = track.scrollLeft;
+      var target = null;
+      if (dir > 0) {
+        for (var i = 0; i < cards.length; i++) { if (cards[i].offsetLeft - pad > x + 5) { target = cards[i]; break; } }
+      } else {
+        for (var j = cards.length - 1; j >= 0; j--) { if (cards[j].offsetLeft - pad < x - 5) { target = cards[j]; break; } }
+      }
+      if (target) track.scrollTo({ left: target.offsetLeft - pad, behavior: "smooth" });
+    };
+    prevBtn.addEventListener("click", function () { step(-1); });
+    nextBtn.addEventListener("click", function () { step(1); });
+    var syncButtons = function () {
+      prevBtn.hidden = track.scrollLeft < 10;
+      nextBtn.hidden = track.scrollLeft + track.clientWidth >= track.scrollWidth - 10;
+    };
+    track.addEventListener("scroll", syncButtons, { passive: true });
+    window.addEventListener("resize", syncButtons);
+    syncButtons();
   }
 
   var sticky = document.getElementById("sticky-cta");
