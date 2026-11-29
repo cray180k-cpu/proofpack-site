@@ -1,0 +1,1145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="ProofPack | Video Testimonials for Course Creators">
+<meta property="og:description" content="10 done-for-you video testimonials. Watch your first one before you pay.">
+<meta property="og:url" content="https://proofpack.store/">
+<meta property="og:type" content="website">
+<style>[hidden]{display:none!important} img{max-width:100%}</style>
+<title>ProofPack | Video Testimonials for Course Creators</title>
+<meta name="description" content="Done-for-you video testimonials for course creators. Ten polished videos for your sales page and ads. Watch your first one before you pay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<!--
+  Source page. Run build-site.sh to produce the hosted copy in site/.
+  - Hero video: a client sample stands in until the VSL is recorded; swap the <video> src then.
+  - The lead form posts to FormSubmit, which emails each lead to johnny@proofpack.store.
+  - Hosted on GitHub Pages (repo cray180k-cpu/proofpack-site); bash publish-site.sh rebuilds and pushes.
+-->
+</head><body>
+<style>
+/* Layout: an edit-suite page. A caption-style headline, a viewfinder-framed VSL beside the offer,
+   then calm sections cut like clips on a timeline, ending on a dark screening band with the form. */
+:root {
+  --paper: #EEF1F4;
+  --ink: #0F141A;
+  --caption: #FFD21F;
+  --stage: #0B0F14;
+  --rec: #E5372B;
+  --muted: #55606C;
+
+  --surface: #FFFFFF;
+  --line: #D3D9DF;
+  --wash: rgba(15, 20, 26, 0.06);
+  --caption-ink: #0F141A;
+  --caption-hover: #F5C400;
+  --caption-ring: rgba(255, 210, 31, 0.16);
+  --mark-mid: #8A7420;
+  --mark-back: #3A4450;
+  --btn-edge: #0F141A;
+  --focus: #0F141A;
+  --paper-glass: rgba(238, 241, 244, 0.9);
+  --stage-glow: #1C2530;
+  --stage-card: #121820;
+  --stage-ink: #F2F4F6;
+  --stage-muted: #A3ADB8;
+  --stage-line: #27303A;
+  --stage-mark: rgba(242, 244, 246, 0.55);
+  --caption-box: rgba(0, 0, 0, 0.74);
+  --caption-text: #FFFFFF;
+  --shadow: 0 1px 2px rgba(15, 20, 26, 0.05), 0 10px 30px rgba(15, 20, 26, 0.07);
+  --shadow-lg: 0 2px 4px rgba(15, 20, 26, 0.08), 0 24px 60px rgba(15, 20, 26, 0.16);
+
+  --font-display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --step--1: 0.8125rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: clamp(2rem, 1.3rem + 2.8vw, 3.1rem);
+  --step-3: clamp(2.6rem, 1.3rem + 5.6vw, 5.6rem);
+  --maxw: 1160px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0F1217;
+    --ink: #EEF1F4;
+    --stage: #07090C;
+    --rec: #FF4D3D;
+    --muted: #9AA5B1;
+    --surface: #171B22;
+    --line: #2A323C;
+    --wash: rgba(238, 241, 244, 0.08);
+    --btn-edge: transparent;
+    --focus: #FFD21F;
+    --paper-glass: rgba(15, 18, 23, 0.9);
+    --stage-glow: #161D26;
+    --stage-card: #0F141A;
+    --stage-line: #222A33;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 30px rgba(0, 0, 0, 0.28);
+    --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.5), 0 24px 60px rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0F1217;
+  --ink: #EEF1F4;
+  --stage: #07090C;
+  --rec: #FF4D3D;
+  --muted: #9AA5B1;
+  --surface: #171B22;
+  --line: #2A323C;
+  --wash: rgba(238, 241, 244, 0.08);
+  --btn-edge: transparent;
+  --focus: #FFD21F;
+  --paper-glass: rgba(15, 18, 23, 0.9);
+  --stage-glow: #161D26;
+  --stage-card: #0F141A;
+  --stage-line: #222A33;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 30px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.5), 0 24px 60px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  font-weight: 400;
+  font-stretch: 100%;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+a { color: inherit; }
+svg { display: block; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+
+.wrap {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 720px) {
+  .wrap {
+    padding-left: max(32px, env(safe-area-inset-left, 0px));
+    padding-right: max(32px, env(safe-area-inset-right, 0px));
+  }
+}
+.section { padding-block: clamp(64px, 9vw, 120px); }
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.rec-dot {
+  flex: none;
+  width: 0.62em;
+  height: 0.62em;
+  border-radius: 50%;
+  background: var(--rec);
+  animation: rec-blink 1.4s steps(1, end) infinite;
+}
+@keyframes rec-blink { 50% { opacity: 0.2; } }
+
+h2 {
+  font-size: var(--step-2);
+  font-weight: 860;
+  font-stretch: 80%;
+  line-height: 1.02;
+  letter-spacing: -0.012em;
+}
+.section-head { display: grid; gap: 18px; max-width: 46rem; }
+.section-lede { font-size: var(--step-1); line-height: 1.55; color: var(--muted); max-width: 60ch; }
+
+/* Buttons are caption boxes you can click */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  font-stretch: 92%;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  color: var(--caption-ink);
+  background: var(--caption);
+  border: 2px solid var(--btn-edge);
+  border-radius: 10px;
+  padding: 0.85em 1.35em;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.btn:hover { background: var(--caption-hover); }
+.btn:active { transform: translateY(1px); }
+.btn svg { flex: none; width: 1.1em; height: 1.1em; }
+.btn-lg { font-size: 1.15rem; padding: 1em 1.6em; }
+.btn-sm { font-size: 0.95rem; padding: 0.55em 1em; }
+.btn-block { width: 100%; }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn-ghost:hover { background: var(--wash); }
+
+.tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--caption-ink);
+  background: var(--caption);
+  border: 1.5px solid var(--btn-edge);
+  border-radius: 5px;
+  padding: 3px 8px;
+}
+
+/* Header */
+.site-header { padding-block: 18px; }
+.header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; }
+.brand-mark { flex: none; display: block; width: 26px; height: 34px; }
+.brand-mark svg { width: 100%; height: 100%; }
+.brand-mark rect, .brand-mark path { stroke: var(--paper); }
+.mk-back { fill: var(--mark-back); }
+.mk-mid { fill: var(--mark-mid); }
+.mk-front { fill: var(--caption); }
+.brand-mark .mk-ink { fill: var(--caption-ink); stroke: none; }
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 900;
+  font-stretch: 78%;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+@media (max-width: 380px) {
+  .site-header .btn-sm { font-size: 0.875rem; padding: 0.5em 0.8em; }
+}
+
+/* Hero */
+.hero { padding-block: clamp(20px, 4vw, 48px) clamp(64px, 9vw, 112px); }
+.hero-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-areas: "eyebrow" "head" "lede" "vsl" "cta";
+}
+.hero-grid > * { min-width: 0; }
+.hero .label { grid-area: eyebrow; color: var(--ink); }
+.caption-head {
+  grid-area: head;
+  font-size: var(--step-3);
+  font-weight: 900;
+  font-stretch: 72%;
+  line-height: 0.93;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+.caption-head .line { display: block; }
+.hl {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  padding: 0 0.1em;
+  color: var(--caption-ink);
+}
+.hl::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0.02em -0.02em 0.04em;
+  background: var(--caption);
+  border-radius: 0.08em;
+  transform-origin: left center;
+}
+.hero .hl { animation: hl-text 0.45s ease var(--d, 0s) both; }
+.hero .hl::before { animation: hl-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s) both; }
+@keyframes hl-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes hl-text { from { color: var(--ink); } to { color: var(--caption-ink); } }
+.lede { grid-area: lede; font-size: var(--step-1); line-height: 1.5; max-width: 38ch; }
+
+.vsl { grid-area: vsl; }
+.vsl-screen {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--stage-line);
+  background: radial-gradient(120% 95% at 50% 40%, var(--stage-glow) 0%, var(--stage) 72%);
+  box-shadow: var(--shadow-lg);
+  color: var(--stage-ink);
+}
+.vsl-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--stage); }
+/* While a vertical client video stands in for the VSL, show it in a phone-shaped frame. */
+.vsl--vertical { display: flex; justify-content: center; }
+.vsl--vertical .vsl-screen { aspect-ratio: 9 / 16; width: auto; height: min(560px, 72vh); max-width: 100%; }
+.vsl--vertical .vsl-video { object-fit: cover; }
+@media (min-width: 960px) {
+  .hero-grid--vertical { grid-template-columns: auto minmax(0, 1fr); column-gap: 56px; }
+  .hero-grid--vertical .vsl--vertical { justify-content: flex-start; }
+  .hero-grid--vertical .lede { padding-top: 24px; font-size: 1.4rem; max-width: 30ch; }
+}
+@media (max-width: 959px) {
+  .vsl--vertical .vsl-screen { height: min(440px, 54vh); }
+}
+.vf { position: absolute; width: 26px; height: 26px; border: 0 solid var(--stage-mark); }
+.vf-tl { top: 16px; left: 16px; border-top-width: 2px; border-left-width: 2px; }
+.vf-tr { top: 16px; right: 16px; border-top-width: 2px; border-right-width: 2px; }
+.vf-bl { bottom: 16px; left: 16px; border-bottom-width: 2px; border-left-width: 2px; }
+.vf-br { bottom: 16px; right: 16px; border-bottom-width: 2px; border-right-width: 2px; }
+.vsl-tag {
+  position: absolute;
+  top: 19px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--stage-muted);
+}
+.vsl-tag-l { left: 54px; }
+.vsl-tag-r { right: 54px; }
+.play {
+  display: grid;
+  place-items: center;
+  width: clamp(58px, 8vw, 84px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--caption-ink);
+  background: var(--caption);
+  box-shadow: 0 0 0 10px var(--caption-ring);
+  transition: transform 0.2s ease;
+}
+.play:hover { transform: scale(1.06); }
+.play svg { width: 36%; height: 36%; margin-left: 8%; }
+.vsl-caption {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 84%;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(0.9rem, 0.7rem + 0.8vw, 1.3rem);
+  font-weight: 800;
+  font-stretch: 88%;
+  line-height: 1.45;
+}
+.vsl-caption span {
+  padding: 0.15em 0.5em;
+  border-radius: 4px;
+  color: var(--caption-text);
+  background: var(--caption-box);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.cta-block { grid-area: cta; display: grid; gap: 14px; align-content: start; }
+.cta-block .btn { width: 100%; }
+.micro { font-size: var(--step--1); color: var(--muted); }
+.trust { display: grid; gap: 10px; margin: 10px 0 0; padding: 0; list-style: none; }
+.trust li { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.trust svg { flex: none; width: 18px; height: 18px; }
+
+@media (min-width: 960px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: 48px;
+    row-gap: 28px;
+    grid-template-areas: "eyebrow eyebrow" "head head" "vsl lede" "vsl cta";
+  }
+  .lede { padding-top: 4px; }
+}
+@media (max-width: 520px) {
+  .vsl-tag { display: none; }
+  .vf { width: 18px; height: 18px; }
+  .vf-tl, .vf-tr { top: 10px; }
+  .vf-bl, .vf-br { bottom: 10px; }
+  .vf-tl, .vf-bl { left: 10px; }
+  .vf-tr, .vf-br { right: 10px; }
+}
+
+/* Problem */
+.pains { display: grid; gap: 32px; margin-top: 56px; }
+@media (min-width: 760px) {
+  .pains { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+}
+.pain { display: grid; gap: 8px; align-content: start; padding-top: 18px; border-top: 2px solid var(--ink); }
+.pain h3 { font-size: var(--step-1); font-weight: 800; font-stretch: 88%; line-height: 1.2; }
+.pain p { color: var(--muted); }
+.kicker {
+  max-width: 30ch;
+  margin-top: 56px;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1rem + 1.4vw, 1.9rem);
+  font-weight: 800;
+  font-stretch: 84%;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* What you get */
+.get-grid { display: grid; gap: 40px; }
+.get-grid > * { min-width: 0; }
+@media (min-width: 960px) {
+  .get-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 72px; align-items: start; }
+}
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+.checklist-card { display: grid; gap: 18px; padding: clamp(22px, 3vw, 36px); }
+.checklist { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.checklist li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 14px; align-items: start; }
+.checklist svg { width: 22px; height: 22px; margin-top: 2px; }
+.spec {
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  white-space: nowrap;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+
+/* How it works: clips on a timeline */
+.steps { display: grid; gap: 32px; margin: 56px 0 0; padding: 0; list-style: none; }
+.step { position: relative; display: grid; gap: 8px; align-content: start; min-width: 0; padding-left: 60px; }
+.step-node {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 19px;
+  top: 44px;
+  bottom: -26px;
+  width: 2px;
+  background: var(--line);
+}
+.step h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: var(--step-1);
+  font-weight: 800;
+  font-stretch: 88%;
+  line-height: 1.25;
+}
+.step p { color: var(--muted); }
+.step.is-key .step-node { color: var(--caption-ink); background: var(--caption); border-color: var(--btn-edge); }
+@media (min-width: 960px) {
+  .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+  .step { padding-left: 0; padding-top: 64px; }
+  .step-node { top: 0; }
+  .step:not(:last-child)::after { left: 48px; right: -24px; top: 19px; bottom: auto; width: auto; height: 2px; }
+}
+
+/* Samples */
+.samples {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 2.4vw, 28px);
+  max-width: 900px;
+  margin-top: 48px;
+}
+.sample {
+  position: relative;
+  display: grid;
+  place-items: center;
+  max-width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--stage-line);
+  background: radial-gradient(130% 80% at 50% 35%, var(--stage-glow) 0%, var(--stage) 75%);
+  color: var(--stage-ink);
+}
+.sample video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; background: var(--stage); }
+@media (max-width: 640px) {
+  .samples {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 66%;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+    margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    padding-inline: max(16px, env(safe-area-inset-left, 0px));
+    scroll-padding-inline: max(16px, env(safe-area-inset-left, 0px));
+  }
+  .sample { scroll-snap-align: start; }
+}
+.sample .vf { width: 18px; height: 18px; }
+.sample .vf-tl, .sample .vf-tr { top: 12px; }
+.sample .vf-bl, .sample .vf-br { bottom: 12px; }
+.sample .vf-tl, .sample .vf-bl { left: 12px; }
+.sample .vf-tr, .sample .vf-br { right: 12px; }
+.sample-tag {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--stage-muted);
+}
+.sample-play {
+  display: grid;
+  place-items: center;
+  width: clamp(36px, 6vw, 56px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid var(--stage-mark);
+}
+.sample-play svg { width: 34%; height: 34%; margin-left: 8%; }
+.sample-cap {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 9%;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(0.72rem, 0.55rem + 0.6vw, 1rem);
+  font-weight: 800;
+  font-stretch: 88%;
+  line-height: 1.45;
+}
+.sample-cap span {
+  padding: 0.12em 0.45em;
+  border-radius: 4px;
+  color: var(--caption-text);
+  background: var(--caption-box);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+@media (max-width: 520px) {
+  .sample-tag, .sample .vf { display: none; }
+}
+
+/* Pricing */
+.price-grid { display: grid; gap: 20px; margin-top: 56px; }
+@media (min-width: 900px) {
+  .price-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+}
+.price-card { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 30px 28px 28px; }
+.price-card.is-featured { border: 2px solid var(--ink); box-shadow: var(--shadow-lg); }
+.price-badge { position: absolute; top: -13px; left: 26px; }
+.price-qty {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 850;
+  font-stretch: 80%;
+  line-height: 1.1;
+}
+.price-amt {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 2.4rem + 2.4vw, 4.4rem);
+  font-weight: 900;
+  font-stretch: 74%;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.price-per { font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.price-card .btn { margin-top: auto; }
+.price-card .price-per { margin-bottom: 22px; }
+.price-note { max-width: 70ch; margin-top: 28px; color: var(--muted); }
+
+/* Promise */
+.promise-grid { display: grid; gap: 32px; margin-top: 56px; }
+@media (min-width: 760px) {
+  .promise-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+}
+.promise { display: grid; gap: 12px; align-content: start; }
+.promise-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+}
+.promise-icon svg { width: 22px; height: 22px; }
+.promise h3 { font-size: var(--step-1); font-weight: 800; font-stretch: 88%; line-height: 1.25; }
+.promise p { color: var(--muted); }
+
+/* FAQ */
+.faq-grid { display: grid; gap: 32px; }
+.faq-grid > * { min-width: 0; }
+@media (min-width: 960px) {
+  .faq-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 72px; align-items: start; }
+}
+.faq-list details { border-top: 1px solid var(--line); }
+.faq-list details:last-child { border-bottom: 1px solid var(--line); }
+.faq-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 750;
+  font-stretch: 92%;
+  line-height: 1.3;
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after {
+  content: "+";
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+.faq-list details[open] summary::after { transform: rotate(45deg); }
+.faq-list .answer { max-width: 62ch; padding-bottom: 22px; color: var(--muted); }
+
+/* Closing band: dark in both themes, like a screening room */
+.band-stage {
+  color: var(--stage-ink);
+  background: var(--stage);
+  border-block: 1px solid var(--stage-line);
+  color-scheme: dark;
+  --focus: var(--caption);
+}
+.band-stage .label, .band-stage .section-lede { color: var(--stage-muted); }
+.book-grid { display: grid; gap: 40px; }
+.book-grid > * { min-width: 0; }
+@media (min-width: 960px) {
+  .book-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 470px); gap: 72px; align-items: center; }
+}
+.book-copy { display: grid; gap: 18px; }
+.book-copy h2 {
+  font-size: clamp(2.2rem, 1.3rem + 3.4vw, 3.8rem);
+  font-weight: 900;
+  font-stretch: 74%;
+  line-height: 0.98;
+  text-transform: uppercase;
+}
+.lead-form {
+  display: grid;
+  gap: 16px;
+  padding: clamp(20px, 3vw, 32px);
+  background: var(--stage-card);
+  border: 1px solid var(--stage-line);
+  border-radius: 18px;
+}
+.field-row { display: grid; gap: 16px; }
+@media (min-width: 520px) {
+  .field-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.field { display: grid; gap: 6px; min-width: 0; }
+.field label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--stage-muted);
+}
+.field input {
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--stage-ink);
+  background: var(--stage);
+  border: 1px solid var(--stage-line);
+  border-radius: 10px;
+  padding: 0.8em 0.9em;
+}
+.field input:focus-visible { outline: 3px solid var(--caption); outline-offset: 1px; }
+.field input[aria-invalid="true"] { border-color: var(--rec); }
+.lead-form .btn { border-color: transparent; }
+.consent { font-size: 0.8rem; line-height: 1.5; color: var(--stage-muted); }
+.form-status {
+  padding: 12px 14px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  border-radius: 10px;
+  background: var(--stage);
+  border: 1px solid var(--stage-line);
+}
+
+/* Footer */
+.site-footer { padding-block: 28px; }
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.footer-row .brand-name { font-size: 1.1rem; color: var(--ink); }
+.site-footer { border-top: 1px solid var(--line); padding-block: 48px 28px; color: var(--muted); font-size: 0.95rem; }
+.footer-grid { display: grid; gap: 28px; }
+@media (min-width: 760px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; } }
+.footer-col { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.footer-col .brand-name { font-size: 1.2rem; color: var(--ink); margin-bottom: 4px; }
+.footer-head { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); margin-bottom: 4px; }
+.site-footer a, .price-note a, .consent a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.site-footer a:hover { color: var(--ink); }
+.footer-bottom { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.85rem; }
+.mail-link { color: var(--caption); text-decoration: underline; text-underline-offset: 3px; }
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Sticky call-to-action on phones */
+.sticky-cta {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  padding: 12px max(16px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  background: var(--paper-glass);
+  border-top: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+@media (min-width: 960px) {
+  .sticky-cta { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rec-dot, .hero .hl, .hero .hl::before { animation: none; }
+  .btn, .play, .faq-list summary::after { transition: none; }
+}
+</style>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="#top" aria-label="ProofPack, back to top">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="-1 -1 38 50"><g stroke-width="2"><rect x="14" y="0" width="22" height="39" rx="3" class="mk-back"/><rect x="7" y="4" width="22" height="39" rx="3" class="mk-mid"/><rect x="0" y="8" width="22" height="39" rx="3" class="mk-front"/></g><path d="M8 22v11l9-5.5z" class="mk-ink"/><rect x="5" y="40" width="12" height="2.4" rx="1.2" class="mk-ink"/></svg></span>
+      <span class="brand-name">ProofPack</span>
+    </a>
+    <a class="btn btn-sm" href="#book">Get my free preview</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid hero-grid--vertical">
+      <p class="label"><span class="rec-dot" aria-hidden="true"></span>Video testimonials for course creators</p>
+      <h1 class="caption-head" id="hero-title">
+        <span class="line">Your next student wants <span class="hl" style="--d: 0.35s">proof.</span></span>
+        <span class="line">Give them <span class="hl" style="--d: 0.8s">10.</span></span>
+      </h1>
+      <p class="lede">Ten polished video testimonials for your sales page, launches and ads, built around the points you want buyers to hear. Watch your first one before you pay a cent.</p>
+      <figure class="vsl vsl--vertical">
+        <!-- Until the VSL is recorded, a client sample plays here. Swap src/poster for the VSL file later. -->
+        <div class="vsl-screen">
+          <video class="vsl-video" controls playsinline preload="none" poster="samples/sample-2.jpg" aria-label="Sample client testimonial">
+            <source src="samples/sample-2.mp4" type="video/mp4">
+          </video>
+        </div>
+      </figure>
+      <div class="cta-block">
+        <a class="btn btn-lg" id="hero-cta" href="#book">Get my free preview
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <p class="micro">You pay only after you’ve watched your first video.</p>
+        <ul class="trust">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg>Watch before you pay</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg>2 free revision rounds</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg>Unlimited replacements</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="problem-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">Why it never happens</p>
+        <h2 id="problem-title">You know video testimonials sell courses. So why don’t you have any?</h2>
+        <p class="section-lede">Buyers trust other people more than they trust your sales copy. A real person on camera saying the course was worth it does more than any headline you’ll write. Getting those videos yourself is where it falls apart.</p>
+      </div>
+      <div class="pains">
+        <div class="pain">
+          <h3>Nobody follows through.</h3>
+          <p>Most people say “sure, I’ll record one” and never do.</p>
+        </div>
+        <div class="pain">
+          <h3>Screenshots don’t convince.</h3>
+          <p>Text quotes and DM screenshots look easy to fake, so buyers scroll right past them. A face and a voice are much harder to ignore.</p>
+        </div>
+        <div class="pain">
+          <h3>Launches don’t wait.</h3>
+          <p>You need proof on the page before the cart opens, not three weeks after, when a student finally gets around to it.</p>
+        </div>
+      </div>
+      <p class="kicker">So your sales page sits there with a few screenshot quotes while the creator with video gets the sale.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="get-title">
+    <div class="wrap get-grid">
+      <div class="section-head">
+        <p class="label">What you get</p>
+        <h2 id="get-title">We handle everything. You tell us what to highlight.</h2>
+        <p class="section-lede">Give us the points that matter most to your buyers, like your teaching style, the community or what makes your course different. Every video is built around them, then edited, captioned and delivered ready to post.</p>
+      </div>
+      <div class="card checklist-card">
+        <p class="label">In every package</p>
+        <ul class="checklist">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span>Professionally edited video testimonials</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span>Built around your key selling points</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span>A website version <span class="spec">16:9</span> and a social version <span class="spec">9:16</span> of every video</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span>Captions burned in, since most people scroll with the sound off</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span>Yours to keep for your sales page, launch emails, webinars and ads</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">How it works</p>
+        <h2 id="how-title">From one quick call to 10 finished videos</h2>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-node" aria-hidden="true">01</span>
+          <h3>Book a quick call</h3>
+          <p>Tell us about your course and the points you want every video to hit.</p>
+        </li>
+        <li class="step">
+          <span class="step-node" aria-hidden="true">02</span>
+          <h3>We get to work</h3>
+          <p>We take care of everything from start to finish. You don’t film, chase or edit anything.</p>
+        </li>
+        <li class="step is-key">
+          <span class="step-node" aria-hidden="true">03</span>
+          <h3>Watch your first video <span class="tag">Free</span></h3>
+          <p>Your first finished testimonial arrives before any invoice. Watch it and decide.</p>
+        </li>
+        <li class="step">
+          <span class="step-node" aria-hidden="true">04</span>
+          <h3>Approve and get the full set</h3>
+          <p>Love it? Pay once and download every video, ready for your sales page, socials and ads.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="samples-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">Samples</p>
+        <h2 id="samples-title">See the quality for yourself</h2>
+        <p class="section-lede">All three videos below come from our most recent client, a sales career program.</p>
+      </div>
+      <div class="samples">
+        <div class="sample">
+          <video controls playsinline preload="none" poster="samples/sample-2.jpg" aria-label="Sample testimonial 1">
+            <source src="samples/sample-2.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="sample">
+          <video controls playsinline preload="none" poster="samples/sample-1.jpg" aria-label="Sample testimonial 2">
+            <source src="samples/sample-1.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="sample">
+          <video controls playsinline preload="none" poster="samples/sample-3.jpg" aria-label="Sample testimonial 3">
+            <source src="samples/sample-3.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">Pricing</p>
+        <h2 id="pricing-title">Simple pricing. Nothing due until you’ve watched one.</h2>
+      </div>
+      <div class="price-grid">
+        <article class="card price-card is-featured">
+          <span class="tag price-badge">Most popular</span>
+          <p class="label">Starter</p>
+          <p class="price-qty">10 videos</p>
+          <p class="price-amt">$800</p>
+          <p class="price-per">$80 per video</p>
+          <a class="btn btn-block" href="#book">Start with 10</a>
+        </article>
+        <article class="card price-card">
+          <p class="label">Growth</p>
+          <p class="price-qty">20 videos</p>
+          <p class="price-amt">$1,500</p>
+          <p class="price-per">$75 per video</p>
+          <a class="btn btn-ghost btn-block" href="#book">Start with 20</a>
+        </article>
+        <article class="card price-card">
+          <p class="label">Scale</p>
+          <p class="price-qty">30 videos</p>
+          <p class="price-amt">$2,100</p>
+          <p class="price-per">$70 per video</p>
+          <a class="btn btn-ghost btn-block" href="#book">Start with 30</a>
+        </article>
+      </div>
+      <p class="price-note">Every package includes both video formats, burned-in captions, 2 free revision rounds and unlimited replacements. Need more than 30, or a monthly plan? Ask on your call.</p>
+      <p class="price-note">All prices are in US dollars. You're invoiced only after you approve your first video, and payments are processed securely by Stripe. See our <a href="refund.html">refund and cancellation policy</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="promise-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">Our promise</p>
+        <h2 id="promise-title">All the risk is on us.</h2>
+      </div>
+      <div class="promise-grid">
+        <div class="promise">
+          <span class="promise-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+          <h3>Watch before you pay</h3>
+          <p>Your first video arrives before your invoice. If it isn’t what you hoped for, you owe nothing.</p>
+        </div>
+        <div class="promise">
+          <span class="promise-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/></svg></span>
+          <h3>2 free revision rounds</h3>
+          <p>Want a different cut, caption or music track? Two rounds of edits are included.</p>
+        </div>
+        <div class="promise">
+          <span class="promise-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4z"/></svg></span>
+          <h3>Unlimited replacements</h3>
+          <p>If a video misses the points you asked for, we replace it at no charge, as many times as it takes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <div class="section-head">
+        <p class="label">FAQ</p>
+        <h2 id="faq-title">Common questions</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>When do I pay?</summary>
+          <p class="answer">After you’ve watched your first finished video and approved it. Nothing is due upfront.</p>
+        </details>
+        <details>
+          <summary>How fast will I get my videos?</summary>
+          <p class="answer">Expect your first video within 7 days of your call. The rest of your set follows shortly after you approve it.</p>
+        </details>
+        <details>
+          <summary>What will the videos talk about?</summary>
+          <p class="answer">Whatever matters most to your buyers. On your call, you tell us the points to highlight, like how clear the lessons are, your teaching style, the community or what sets your course apart, and every video is built around them.</p>
+        </details>
+        <details>
+          <summary>What if I don’t like a video?</summary>
+          <p class="answer">You get two free rounds of revisions. And if a video misses the points you asked for, we replace it as many times as it takes.</p>
+        </details>
+        <details>
+          <summary>Where can I use them?</summary>
+          <p class="answer">Anywhere you market: your sales page, launch emails, webinars, social media and ads. Once you’ve paid, they’re yours to keep.</p>
+        </details>
+        <details>
+          <summary>Can I order more than 30?</summary>
+          <p class="answer">Yes. Larger and monthly packages are available. Ask about them on your call.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-stage" id="book" aria-labelledby="book-title">
+    <div class="wrap book-grid">
+      <div class="book-copy">
+        <p class="label"><span class="rec-dot" aria-hidden="true"></span>Free preview</p>
+        <h2 id="book-title">See your <span class="hl">first video</span> before you spend a dime.</h2>
+        <p class="section-lede">Tell us where to reach you. We’ll call to learn about your course and what you want highlighted, then get your first video started.</p>
+        <p class="section-lede">Prefer email? Write to <a class="mail-link" href="mailto:johnny@proofpack.store">johnny@proofpack.store</a></p>
+      </div>
+      <form class="lead-form" id="lead-form" name="lead" method="POST" action="https://formsubmit.co/johnny@proofpack.store" novalidate>
+        <p class="hp-field" aria-hidden="true"><label>Leave this empty <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
+        <div class="field-row">
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-business">Course or brand name</label>
+            <input id="f-business" name="business" type="text" autocomplete="organization" required>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="f-phone">Phone</label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+          </div>
+        </div>
+        <button class="btn btn-lg btn-block" type="submit">Get my free preview</button>
+        <p class="consent">By submitting, you agree we can contact you by phone, text or email about your preview. See our <a href="privacy.html">privacy policy</a>.</p>
+        <p class="form-status" id="form-status" role="status" hidden></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-col">
+      <span class="brand-name">ProofPack</span>
+      <p>Done-for-you video testimonials for course creators.</p>
+      <p>ProofPack is a service of Certified Dispatching LLC, South Carolina, USA.</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-head">Contact</p>
+      <p><a href="mailto:johnny@proofpack.store">johnny@proofpack.store</a></p>
+      <p>We reply within one business day.</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-head">Legal</p>
+      <p><a href="terms.html">Terms of Service</a></p>
+      <p><a href="privacy.html">Privacy Policy</a></p>
+      <p><a href="refund.html">Refund &amp; Cancellation Policy</a></p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">© 2026 Certified Dispatching LLC (dba ProofPack). All rights reserved.</div>
+</footer>
+
+<div class="sticky-cta" id="sticky-cta" hidden>
+  <a class="btn btn-block" href="#book">Get my free preview</a>
+</div>
+
+<script>
+(function () {
+  var form = document.getElementById("lead-form");
+  var status = document.getElementById("form-status");
+  if (form && status) {
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var inputs = form.querySelectorAll("input[required]");
+      var firstBad = null;
+      for (var i = 0; i < inputs.length; i++) {
+        var input = inputs[i];
+        var ok = input.value.trim() !== "" && input.checkValidity();
+        input.setAttribute("aria-invalid", ok ? "false" : "true");
+        if (!ok && !firstBad) firstBad = input;
+      }
+      status.hidden = false;
+      if (firstBad) {
+        status.textContent = "Please fill in all four fields, with a phone number and email we can reach.";
+        firstBad.focus();
+        return;
+      }
+      var button = form.querySelector('button[type="submit"]');
+      button.disabled = true;
+      status.textContent = "Sending…";
+      var data = {};
+      new FormData(form).forEach(function (value, key) { data[key] = value; });
+      data._subject = "New ProofPack lead: " + (data.business || data.name || "website form");
+      data._template = "table";
+      data._captcha = "false";
+      fetch("https://formsubmit.co/ajax/johnny@proofpack.store", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(data)
+      })
+        .then(function (res) { return res.json().then(function (json) { return { ok: res.ok, json: json }; }); })
+        .then(function (r) {
+          if (!r.ok || String(r.json.success) !== "true") throw new Error("not sent");
+          form.reset();
+          status.textContent = "Got it! We'll reach out shortly to set up your call and get your first video started.";
+        })
+        .catch(function () {
+          status.textContent = "That didn't send. Please email johnny@proofpack.store and we'll get you started.";
+        })
+        .then(function () { button.disabled = false; });
+    });
+    form.addEventListener("input", function (event) {
+      var field = event.target;
+      if (field.getAttribute("aria-invalid") === "true" && field.value.trim() !== "") {
+        field.setAttribute("aria-invalid", "false");
+      }
+    });
+  }
+
+  var sticky = document.getElementById("sticky-cta");
+  var heroCta = document.getElementById("hero-cta");
+  var book = document.getElementById("book");
+  if (sticky && heroCta && book) {
+    var queued = false;
+    var update = function () {
+      queued = false;
+      var pastHero = heroCta.getBoundingClientRect().bottom < 0;
+      var atBook = book.getBoundingClientRect().top < window.innerHeight;
+      sticky.hidden = !(pastHero && !atBook);
+    };
+    var queue = function () {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(update);
+      }
+    };
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    update();
+  }
+})();
+</script>
+
+</body>
+</html>
