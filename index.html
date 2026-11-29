@@ -296,6 +296,13 @@ h2 {
   color: var(--stage-ink);
 }
 .vsl-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--stage); }
+.play--idle { cursor: default; }
+.play--idle:hover { transform: none; }
+.lede-short { display: none; }
+@media (max-width: 640px) {
+  .lede-long { display: none; }
+  .lede-short { display: inline; }
+}
 /* While a vertical client video stands in for the VSL, show it in a phone-shaped frame. */
 .vsl--vertical { display: flex; justify-content: center; }
 .vsl--vertical .vsl-screen { aspect-ratio: 9 / 16; width: auto; height: min(560px, 72vh); max-width: 100%; }
@@ -772,19 +779,30 @@ h2 {
 
 <main id="top">
   <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap hero-grid hero-grid--vertical">
+    <div class="wrap hero-grid">
       <p class="label"><span class="rec-dot" aria-hidden="true"></span>Video testimonials for course creators</p>
       <h1 class="caption-head" id="hero-title">
         <span class="line">Your next student wants <span class="hl" style="--d: 0.35s">proof.</span></span>
         <span class="line">Give them <span class="hl" style="--d: 0.8s">10.</span></span>
       </h1>
-      <p class="lede">Ten polished video testimonials for your sales page, launches and ads, built around the points you want buyers to hear. Watch your first one before you pay a cent.</p>
-      <figure class="vsl vsl--vertical">
-        <!-- Until the VSL is recorded, a client sample plays here. Swap src/poster for the VSL file later. -->
-        <div class="vsl-screen">
-          <video class="vsl-video" controls playsinline preload="none" poster="samples/sample-2.jpg" aria-label="Sample client testimonial">
-            <source src="samples/sample-2.mp4" type="video/mp4">
-          </video>
+      <p class="lede">
+        <span class="lede-long">Ten polished video testimonials for your sales page, launches and ads, built around the points you want buyers to hear. Watch your first one before you pay a cent.</span>
+        <span class="lede-short">10 done-for-you video testimonials. Watch the first one free.</span>
+      </p>
+      <figure class="vsl">
+        <!-- VSL goes here. When it's recorded, replace the placeholder contents of .vsl-screen with:
+             <video class="vsl-video" controls playsinline preload="metadata" poster="vsl.jpg"><source src="vsl.mp4" type="video/mp4"></video> -->
+        <div class="vsl-screen" aria-label="Sales video coming soon">
+          <span class="vf vf-tl" aria-hidden="true"></span>
+          <span class="vf vf-tr" aria-hidden="true"></span>
+          <span class="vf vf-bl" aria-hidden="true"></span>
+          <span class="vf vf-br" aria-hidden="true"></span>
+          <span class="vsl-tag vsl-tag-l" aria-hidden="true">00:00:00:00</span>
+          <span class="vsl-tag vsl-tag-r" aria-hidden="true">16:9</span>
+          <span class="play play--idle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>
+          </span>
+          <p class="vsl-caption"><span>Video coming soon</span></p>
         </div>
       </figure>
       <div class="cta-block">
