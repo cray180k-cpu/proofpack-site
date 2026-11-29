@@ -1214,6 +1214,10 @@ h2 {
             <input id="f-email" name="email" type="email" autocomplete="email" required>
           </div>
         </div>
+        <div class="field">
+          <label for="f-instagram">Instagram handle</label>
+          <input id="f-instagram" name="instagram" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@yourhandle" required>
+        </div>
         <button class="btn btn-lg btn-block" type="submit">Next: pick a call time →</button>
         <p class="consent">By submitting, you agree we can contact you by phone, text or email about your project. See our <a href="privacy.html">privacy policy</a>.</p>
         <p class="form-status" id="form-status" role="status" hidden></p>
@@ -1301,7 +1305,7 @@ h2 {
       }
       status.hidden = false;
       if (firstBad) {
-        status.textContent = "Please fill in all four fields, with a phone number and email we can reach.";
+        status.textContent = "Please fill in every field, with a phone number and email we can reach.";
         firstBad.focus();
         return;
       }
