@@ -298,10 +298,17 @@ h2 {
 .vsl-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--stage); }
 .play--idle { cursor: default; }
 .play--idle:hover { transform: none; }
-.lede-short { display: none; }
+.lede-short, .eyebrow-short { display: none; }
 @media (max-width: 640px) {
-  .lede-long { display: none; }
-  .lede-short { display: inline; }
+  .lede-long, .eyebrow-long { display: none; }
+  .lede-short, .eyebrow-short { display: inline; }
+  .section { padding-block: 52px; }
+  .hero { padding-block: 12px 52px; }
+  .pains, .promise-grid, .price-grid, .steps { margin-top: 32px; }
+  .kicker { margin-top: 32px; }
+  .price-card:not(.is-featured) { padding: 22px 22px 20px; }
+  .price-card:not(.is-featured) .price-amt { font-size: 2.6rem; }
+  .price-card:not(.is-featured) .price-qty { font-size: 1.3rem; }
 }
 /* While a vertical client video stands in for the VSL, show it in a phone-shaped frame. */
 .vsl--vertical { display: flex; justify-content: center; }
@@ -780,7 +787,7 @@ h2 {
 <main id="top">
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
-      <p class="label"><span class="rec-dot" aria-hidden="true"></span>Video testimonials for course creators</p>
+      <p class="label"><span class="rec-dot" aria-hidden="true"></span><span class="eyebrow-long">Video testimonials for course creators</span><span class="eyebrow-short">For course creators</span></p>
       <h1 class="caption-head" id="hero-title">
         <span class="line">Your next student wants <span class="hl" style="--d: 0.35s">proof.</span></span>
         <span class="line">Give them <span class="hl" style="--d: 0.8s">10.</span></span>
