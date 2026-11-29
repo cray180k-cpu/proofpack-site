@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <style>[hidden]{display:none!important} img{max-width:100%}</style>
 <title>ProofPack | Video Testimonials for Course Creators</title>
-<meta name="description" content="Done-for-you video testimonials for course creators. We make all 10 videos, show you one, and you pay only when you like what you see.">
+<meta name="description" content="Done-for-you video testimonials for course creators. You approve the framing on your first video, then we deliver the full set.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@500;600&display=swap">
@@ -551,9 +551,9 @@ h2 {
 /* Samples */
 .samples {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: clamp(10px, 2.4vw, 28px);
-  max-width: 900px;
+  max-width: 1100px;
   margin-top: 48px;
 }
 .sample {
@@ -569,11 +569,11 @@ h2 {
   color: var(--stage-ink);
 }
 .sample video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; background: var(--stage); }
-@media (max-width: 640px) {
+@media (max-width: 899px) {
   .samples {
     grid-template-columns: none;
     grid-auto-flow: column;
-    grid-auto-columns: 66%;
+    grid-auto-columns: min(66%, 260px);
     gap: 14px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -868,8 +868,8 @@ h2 {
         <span class="line">Give them <span class="hl" style="--d: 0.8s">10.</span></span>
       </h1>
       <p class="lede">
-        <span class="lede-long">Ten polished video testimonials for your sales page, launches and ads, built around the points you want buyers to hear. You see one before you pay a cent.</span>
-        <span class="lede-short">10 done-for-you video testimonials. See one before you pay.</span>
+        <span class="lede-long">Ten polished video testimonials for your sales page, launches and ads, built around the points you want buyers to hear. You sign off on the first one before we make the rest.</span>
+        <span class="lede-short">10 done-for-you video testimonials, built around your talking points.</span>
       </p>
       <figure class="vsl">
         <!-- VSL goes here. When it's recorded, replace the placeholder contents of .vsl-screen with:
@@ -891,9 +891,9 @@ h2 {
         <a class="btn btn-lg" id="hero-cta" href="#book">Book my call
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <p class="micro">We make all 10 first. You see one, then pay for the full set.</p>
+        <p class="micro">We make your first video, you approve the framing, then we deliver the full set.</p>
         <ul class="trust">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg>Watch before you pay</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg>You approve the framing first</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg>2 free revision rounds</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg>Unlimited replacements</li>
         </ul>
@@ -978,18 +978,18 @@ h2 {
         </li>
         <li class="step">
           <span class="step-node" aria-hidden="true">02</span>
-          <h3>We make all 10 videos</h3>
-          <p>We handle everything from start to finish. You don’t film, chase or edit anything.</p>
+          <h3>We make your first video</h3>
+          <p>Built around your talking points. You don’t film, chase or edit anything.</p>
         </li>
         <li class="step is-key">
           <span class="step-node" aria-hidden="true">03</span>
-          <h3>See one before you pay <span class="tag">No upfront cost</span></h3>
-          <p>Once all 10 are done, we send you one to review. Like it? Then you pay.</p>
+          <h3>Approve the framing <span class="tag">Your sign-off</span></h3>
+          <p>Tweak anything you want until it’s exactly right. Then you pay and we produce the rest.</p>
         </li>
         <li class="step">
           <span class="step-node" aria-hidden="true">04</span>
           <h3>Get all 10</h3>
-          <p>As soon as you pay, we send the full set, ready for your sales page, socials and ads.</p>
+          <p>We deliver the full set, every video matching the framing you approved, ready for your sales page, socials and ads.</p>
         </li>
       </ol>
     </div>
@@ -1000,7 +1000,7 @@ h2 {
       <div class="section-head">
         <p class="label">Samples</p>
         <h2 id="samples-title">See the quality for yourself</h2>
-        <p class="section-lede">All three videos below come from our most recent client, a high-ticket sales program.</p>
+        <p class="section-lede">All of these videos come from our most recent client, a high-ticket sales program.</p>
         <p class="swipe-hint" aria-hidden="true">Swipe for more →</p>
       </div>
       <div class="samples">
@@ -1019,6 +1019,41 @@ h2 {
             <source src="samples/sample-3.mp4" type="video/mp4">
           </video>
         </div>
+        <div class="sample">
+          <video controls playsinline preload="none" poster="samples/sample-4.jpg" aria-label="Sample testimonial 4">
+            <source src="samples/sample-4.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="sample">
+          <video controls playsinline preload="none" poster="samples/sample-5.jpg" aria-label="Sample testimonial 5">
+            <source src="samples/sample-5.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="sample">
+          <video controls playsinline preload="none" poster="samples/sample-6.jpg" aria-label="Sample testimonial 6">
+            <source src="samples/sample-6.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="sample">
+          <video controls playsinline preload="none" poster="samples/sample-7.jpg" aria-label="Sample testimonial 7">
+            <source src="samples/sample-7.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="sample">
+          <video controls playsinline preload="none" poster="samples/sample-8.jpg" aria-label="Sample testimonial 8">
+            <source src="samples/sample-8.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="sample">
+          <video controls playsinline preload="none" poster="samples/sample-9.jpg" aria-label="Sample testimonial 9">
+            <source src="samples/sample-9.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="sample">
+          <video controls playsinline preload="none" poster="samples/sample-10.jpg" aria-label="Sample testimonial 10">
+            <source src="samples/sample-10.mp4" type="video/mp4">
+          </video>
+        </div>
       </div>
     </div>
   </section>
@@ -1027,7 +1062,7 @@ h2 {
     <div class="wrap">
       <div class="section-head">
         <p class="label">Pricing</p>
-        <h2 id="pricing-title">Simple pricing. Nothing due until you’ve watched one.</h2>
+        <h2 id="pricing-title">Simple pricing. One payment, after you approve the framing.</h2>
       </div>
       <div class="price-grid">
         <article class="card price-card is-featured">
@@ -1054,7 +1089,7 @@ h2 {
         </article>
       </div>
       <p class="price-note">Every package includes both video formats, burned-in captions, 2 free revision rounds and unlimited replacements. Need more than 30, or a monthly plan? Ask on your call.</p>
-      <p class="price-note">All prices are in US dollars. You're invoiced only after you've seen a finished video and approved it, and payments are processed securely by Stripe. See our <a href="refund.html">refund and cancellation policy</a>.</p>
+      <p class="price-note">All prices are in US dollars. You're invoiced once you approve the framing on your first video, and payments are processed securely by Stripe. See our <a href="refund.html">refund and cancellation policy</a>.</p>
     </div>
   </section>
 
@@ -1067,8 +1102,8 @@ h2 {
       <div class="promise-grid">
         <div class="promise">
           <span class="promise-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
-          <h3>See it before you pay</h3>
-          <p>We finish all 10, then show you one. If it isn’t what you hoped for, you owe nothing.</p>
+          <h3>You approve the framing first</h3>
+          <p>We make one video and get your sign-off before producing the rest, so all 10 come out exactly how you want them.</p>
         </div>
         <div class="promise">
           <span class="promise-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/></svg></span>
@@ -1093,11 +1128,11 @@ h2 {
       <div class="faq-list">
         <details>
           <summary>When do I pay?</summary>
-          <p class="answer">Nothing is due upfront. We make all 10 videos, send you one to review, and once you approve it you pay and get the full set.</p>
+          <p class="answer">Once you approve the framing on your first video. That’s when we invoice, then we produce and deliver the rest of your set.</p>
         </details>
         <details>
           <summary>How fast will I get my videos?</summary>
-          <p class="answer">Expect your videos within 7 days of your call. We send one for you to review, and the full set the moment you pay.</p>
+          <p class="answer">Your first video is ready within 7 days of your call. Once you approve it and pay, the rest of your set follows within 7 days.</p>
         </details>
         <details>
           <summary>What will the videos talk about?</summary>
