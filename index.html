@@ -806,6 +806,23 @@ h2 {
 .site-footer a:hover { color: var(--ink); }
 .footer-bottom { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.85rem; }
 .mail-link { color: var(--caption); text-decoration: underline; text-underline-offset: 3px; }
+.booking {
+  display: grid;
+  gap: 12px;
+  padding: clamp(20px, 3vw, 28px);
+  background: var(--stage-card);
+  border: 1px solid var(--stage-line);
+  border-radius: 18px;
+  min-width: 0;
+}
+.booking[hidden] { display: none; }
+.booking-title { font-size: 1.4rem; font-weight: 850; font-stretch: 86%; line-height: 1.15; color: var(--stage-ink); }
+.booking-note { font-size: 0.92rem; color: var(--stage-muted); }
+.calendly-embed { min-width: 0; height: 0; overflow: hidden; border-radius: 12px; }
+.booking.has-embed .calendly-embed { height: 640px; }
+.booking.has-embed #booking-link { display: none; }
+@media (max-width: 640px) { .booking.has-embed .calendly-embed { height: 660px; } }
+@media (min-width: 960px) { .book-grid:has(.booking:not([hidden])) { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: start; } }
 .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* Sticky call-to-action on phones */
@@ -1107,7 +1124,7 @@ h2 {
       <div class="book-copy">
         <p class="label"><span class="rec-dot" aria-hidden="true"></span>Free preview</p>
         <h2 id="book-title">See your <span class="hl">first video</span> before you spend a dime.</h2>
-        <p class="section-lede">Tell us where to reach you. We’ll call to learn about your course and what you want highlighted, then get your first video started.</p>
+        <p class="section-lede">Tell us where to reach you, then pick a time for a quick 15-minute call. We’ll learn about your course and get your first video started.</p>
         <p class="section-lede">Prefer email? Write to <a class="mail-link" href="mailto:johnny@proofpack.store">johnny@proofpack.store</a></p>
       </div>
       <form class="lead-form" id="lead-form" name="lead" method="POST" action="https://formsubmit.co/johnny@proofpack.store" novalidate>
@@ -1136,6 +1153,14 @@ h2 {
         <p class="consent">By submitting, you agree we can contact you by phone, text or email about your preview. See our <a href="privacy.html">privacy policy</a>.</p>
         <p class="form-status" id="form-status" role="status" hidden></p>
       </form>
+      <div class="booking" id="booking" hidden>
+        <p class="label"><span class="rec-dot" aria-hidden="true"></span>Step 2 of 2</p>
+        <h3 class="booking-title">Pick a time for your 15-minute call</h3>
+        <p class="booking-note">Only today and tomorrow are open. Grab a slot before it’s gone.</p>
+        <div class="calendly-embed" id="calendly-embed"></div>
+        <a class="btn btn-block" id="booking-link" href="https://calendly.com/johnny-proofpack/preview-call" target="_blank" rel="noopener">Open the calendar</a>
+        <p class="booking-note">Can’t find a time that works? No problem. We’ll give you a call shortly.</p>
+      </div>
     </div>
   </section>
 </main>
@@ -1168,6 +1193,34 @@ h2 {
 
 <script>
 (function () {
+  var CALENDLY = "https://calendly.com/johnny-proofpack/preview-call";
+  function showBooking(d) {
+    var params = "hide_gdpr_banner=1&hide_event_type_details=1&background_color=121820&text_color=f2f4f6&primary_color=ffd21f" +
+      "&name=" + encodeURIComponent(d.name || "") + "&email=" + encodeURIComponent(d.email || "");
+    var url = CALENDLY + "?" + params;
+    var formEl = document.getElementById("lead-form");
+    var booking = document.getElementById("booking");
+    var embed = document.getElementById("calendly-embed");
+    document.getElementById("booking-link").href = url;
+    formEl.hidden = true;
+    booking.hidden = false;
+    booking.scrollIntoView({ behavior: "smooth", block: "start" });
+    var start = function () {
+      if (window.Calendly && embed && !embed.childElementCount) {
+        window.Calendly.initInlineWidget({ url: url, parentElement: embed });
+        booking.classList.add("has-embed");
+      }
+    };
+    if (window.Calendly) return start();
+    var s = document.createElement("script");
+    s.src = "https://assets.calendly.com/assets/external/widget.js";
+    s.async = true;
+    s.onload = start;
+    document.head.appendChild(s);
+  }
+
+  window.proofpackShowBooking = showBooking; // lets you preview step 2 from the console
+
   var form = document.getElementById("lead-form");
   var status = document.getElementById("form-status");
   if (form && status) {
@@ -1204,7 +1257,8 @@ h2 {
         .then(function (r) {
           if (!r.ok || String(r.json.success) !== "true") throw new Error("not sent");
           form.reset();
-          status.textContent = "Got it! We'll reach out shortly to set up your call and get your first video started.";
+          status.hidden = true;
+          showBooking(data);
         })
         .catch(function () {
           status.textContent = "That didn't send. Please email johnny@proofpack.store and we'll get you started.";
