@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <!--
   Source page. Run build-site.sh to produce the hosted copy in site/.
-  - Hero video: a client sample stands in until the VSL is recorded; swap the <video> src then.
+  - Hero video: the VSL (vsl.mp4, 720p H.264 SDR, kept under GitHub's 100 MB file limit).
   - The lead form posts to FormSubmit, which emails each lead to johnny@proofpack.store.
   - Hosted on GitHub Pages (repo cray180k-cpu/proofpack-site); bash publish-site.sh rebuilds and pushes.
 -->
@@ -912,19 +912,9 @@ h2 {
         <span class="lede-short">10 done-for-you video testimonials for courses, coaching &amp; mentorships.</span>
       </p>
       <figure class="vsl">
-        <!-- VSL goes here. When it's recorded, replace the placeholder contents of .vsl-screen with:
-             <video class="vsl-video" controls playsinline preload="metadata" poster="vsl.jpg"><source src="vsl.mp4" type="video/mp4"></video> -->
-        <div class="vsl-screen" aria-label="Sales video coming soon">
-          <span class="vf vf-tl" aria-hidden="true"></span>
-          <span class="vf vf-tr" aria-hidden="true"></span>
-          <span class="vf vf-bl" aria-hidden="true"></span>
-          <span class="vf vf-br" aria-hidden="true"></span>
-          <span class="vsl-tag vsl-tag-l" aria-hidden="true">00:00:00:00</span>
-          <span class="vsl-tag vsl-tag-r" aria-hidden="true">16:9</span>
-          <span class="play play--idle" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>
-          </span>
-          <p class="vsl-caption"><span>Video coming soon</span></p>
+        <!-- VSL: vsl.mp4 + vsl.jpg in the project root (build-site.sh copies them into site/). -->
+        <div class="vsl-screen">
+          <video class="vsl-video" controls playsinline preload="metadata" poster="vsl.jpg" aria-label="ProofPack sales video"><source src="vsl.mp4" type="video/mp4"></video>
         </div>
       </figure>
       <div class="cta-block">
