@@ -79,7 +79,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 
 /* VSL */
 .vsl{position:relative;aspect-ratio:16/9;max-width:100%;border-radius:16px;overflow:hidden;background:
-  radial-gradient(120% 120% at 20% 10%, color-mix(in srgb, var(--accent) 35%, var(--ink)) 0%, var(--ink) 70%);
+  radial-gradient(120% 120% at 20% 10%, #2C7A55 0%, #13201B 70%);
   border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer}
 .vsl button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:16px}
 .play{width:76px;height:76px;border-radius:50%;background:var(--signal);display:grid;place-items:center;transition:transform .2s ease}
@@ -180,23 +180,49 @@ footer .wrap{padding-block:32px;display:grid;gap:10px;font-size:13px;color:var(-
 @media (prefers-reduced-motion: reduce){
   *{animation:none!important;transition:none!important}
 }
-</style>
 
-<!--
-  BEFORE GOING LIVE, replace:
-  2. (Done) Buy buttons use the Stripe Payment Link.
-  3. (Done) Book a call buttons use Calendly.
-  4. The video box with your VSL embed (YouTube, Vimeo, Wistia, or a <video> tag).
-  5. The "3 callback attempts / 48 hours" numbers if you change the policy.
--->
+/* ---- v2 additions ---- */
+section[id]{scroll-margin-top:72px}
+.steps.steps-4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1000px){.steps.steps-4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.steps.steps-4{grid-template-columns:1fr}}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.facts li{font-size:13px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--soft);color:var(--ink)}
+.facts li b{color:var(--accent)}
+.alert-wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.alert{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px;min-width:0}
+.alert-top{display:flex;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.alert-body{padding:16px;display:grid;gap:10px}
+.alert-body strong{font-size:17px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-weight:600}
+.who{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.who li{display:grid;grid-template-columns:22px 1fr;gap:10px}
+.who li::before{content:"✓";color:var(--accent);font-weight:700}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.tier{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:14px;grid-template-rows:auto auto auto 1fr auto;min-width:0}
+.tier.pick{border:2px solid var(--accent)}
+.tier .badge{justify-self:start;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--accent)}
+.tier .badge.blank{visibility:hidden}
+.tier h3{font-size:20px}
+.tier .amt{font-family:var(--font-display);font-weight:800;font-size:44px;line-height:1;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.tier .per{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.tier ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.all-packs{font-size:14px;color:var(--muted);text-align:center}
+.small-link{font-size:14px;opacity:.9}
+.small-link a{text-decoration:underline}
+@media (max-width: 860px){
+  .alert-wrap,.tiers{grid-template-columns:1fr}
+  .tier{grid-template-rows:none}
+  .tier .badge.blank{display:none}
+}
+</style>
 
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#top">Proof<span>Pack</span></a>
-    <div class="cta-row">
-      <a class="btn btn-ghost btn-sm" href="https://calendly.com/johnny-proofpack/kickoff-call">Book a call</a>
-      <a class="btn btn-primary btn-sm" href="#offer">Get 10 calls</a>
-    </div>
+    <a class="btn btn-primary btn-sm" href="#pricing">See pricing</a>
   </div>
 </header>
 
@@ -204,14 +230,18 @@ footer .wrap{padding-block:32px;display:grid;gap:10px;font-size:13px;color:var(-
   <section class="hero">
     <div class="wrap">
       <div class="hero-copy">
-        <span class="live"><i></i> Live inbound calls for licensed agents</span>
-        <h1>Homeowners who already want mortgage protection, <em>calling your phone live.</em></h1>
-        <p class="lede">Our callers have spent weeks watching our content about protecting their home. By the time they call you, they understand the product and they're ready to talk. You only pay for calls that last 90 seconds or more.</p>
+        <span class="live"><i></i> For licensed life insurance agents</span>
+        <h1>Homeowners call your phone. <em>Live.</em></h1>
+        <p class="lede">Exclusive mortgage protection calls. You only pay for calls over 90 seconds.</p>
+        <ul class="facts">
+          <li>First calls in <b>3 business days</b></li>
+          <li>All 10 in <b>14 days</b></li>
+          <li>Short calls <b>replaced free</b></li>
+        </ul>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#offer">Start with 10 calls for $500</a>
-          <a class="btn btn-ghost" href="https://calendly.com/johnny-proofpack/kickoff-call">Book a 10-minute call</a>
+          <a class="btn btn-primary" href="https://buy.stripe.com/3cIaEYd7O42lebl6od1ZS00">Get 10 calls for $500</a>
+          <a class="btn btn-ghost" href="#how">How it works</a>
         </div>
-        <p class="fine">Exclusive calls. One agent per caller. No contracts.</p>
       </div>
 
       <div>
@@ -219,53 +249,68 @@ footer .wrap{padding-block:32px;display:grid;gap:10px;font-size:13px;color:var(-
           <!-- Replace this button with your VSL embed. -->
           <button type="button" id="vsl-play" aria-label="Watch the video">
             <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
-            <span class="cap">Watch: how a live call reaches your phone</span>
-            <span class="sub">4 MIN · HEAR A REAL CALL</span>
+            <span class="cap">How a live call reaches your phone</span>
+            <span class="sub">4 MIN</span>
           </button>
         </div>
-        <p class="vsl-note" id="vsl-note">Watch the video before you book. It answers most questions.</p>
+        <p class="vsl-note" id="vsl-note" hidden></p>
       </div>
     </div>
   </section>
 
-  <div class="log" aria-label="Example call log">
-    <div class="wrap">
-      <div class="log-head">
-        <span class="eyebrow">What your call log looks like</span>
-        <span class="fine">Example records for illustration</span>
-      </div>
-      <div class="log-table">
-        <table>
-          <thead><tr><th>Time</th><th>Caller</th><th>State</th><th>Homeowner</th><th>Duration</th><th>Status</th></tr></thead>
-          <tbody>
-            <tr><td>10:14 AM</td><td>(XXX) XXX-4821</td><td>TX</td><td>Yes · 2 yrs</td><td>00:14:32</td><td><span class="pill ok">Billable</span></td></tr>
-            <tr><td>11:02 AM</td><td>(XXX) XXX-1937</td><td>FL</td><td>Yes · 6 mo</td><td>00:09:48</td><td><span class="pill ok">Billable</span></td></tr>
-            <tr><td>1:37 PM</td><td>(XXX) XXX-6604</td><td>GA</td><td>Yes · 1 yr</td><td>00:00:41</td><td><span class="pill redo">Replaced free</span></td></tr>
-            <tr><td>3:21 PM</td><td>(XXX) XXX-2290</td><td>TX</td><td>Yes · 3 yrs</td><td>00:21:05</td><td><span class="pill ok">Billable</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <section class="block" id="how">
+  <section class="block" id="how" style="background:var(--surface);border-block:1px solid var(--line)">
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow">How it works</span>
-        <h2>The caller dials you. You don't chase anyone.</h2>
+        <h2>From payment to first call in 3 business days</h2>
       </div>
-      <div class="steps">
+      <div class="steps steps-4">
         <div class="step">
-          <h3>They learn from our content</h3>
-          <p>Homeowners follow our videos about what happens to a mortgage if the breadwinner dies. They come to us already curious.</p>
+          <h3>You buy a pack</h3>
+          <p>Pay by card, Apple Pay, or bank. Enter your licensed states at checkout.</p>
         </div>
         <div class="step">
-          <h3>We screen them</h3>
-          <p>A short form confirms they own a home, live in a state you're licensed in, and want to talk to an agent today.</p>
+          <h3>We set you up</h3>
+          <p>Within 24 hours we email you to confirm your phone number, call days and hours, and daily limit.</p>
         </div>
         <div class="step">
-          <h3>They call you live</h3>
-          <p>The caller dials your number directly. Talk for 90 seconds or more and it counts. Anything shorter is replaced.</p>
+          <h3>Homeowners call you</h3>
+          <p>First calls arrive within 3 business days. You get each caller's details by email first.</p>
+        </div>
+        <div class="step">
+          <h3>Calls over 90 seconds count</h3>
+          <p>Shorter calls, renters, and wrong states are replaced free. All 10 delivered within 14 days.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="callers">
+    <div class="wrap alert-wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Who's calling</span>
+        <h2>Screened homeowners who asked to talk to you</h2>
+        <ul class="who">
+          <li>Own their home, with a mortgage or paid off</li>
+          <li>Live in a state you're licensed in</li>
+          <li>Mostly 25 to 45 years old</li>
+          <li>Found us through our videos on mortgage protection</li>
+          <li>Agreed on our form to talk with you, by name</li>
+          <li>Yours only. We never send a caller to two agents.</li>
+        </ul>
+      </div>
+      <div class="alert" aria-label="Example caller email">
+        <div class="alert-top"><span>New caller · example</span><span>10:14 AM</span></div>
+        <div class="alert-body">
+          <strong>Sarah is about to call you</strong>
+          <dl class="kv">
+            <dt>Phone</dt><dd>(555) 010-4821</dd>
+            <dt>State</dt><dd>Texas</dd>
+            <dt>Age</dt><dd>30–39</dd>
+            <dt>Home</dt><dd>Owns, with a mortgage</dd>
+            <dt>Agreed to</dt><dd>Talk with you by phone</dd>
+          </dl>
+          <span class="fine">You get an email like this for every caller, so you know who's on the line.</span>
         </div>
       </div>
     </div>
@@ -274,92 +319,111 @@ footer .wrap{padding-block:32px;display:grid;gap:10px;font-size:13px;color:var(-
   <section class="block" id="why" style="background:var(--surface);border-block:1px solid var(--line)">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow">Why our calls are different</span>
-        <h2>Most leads come from a cold ad they barely remember. Ours don't.</h2>
+        <span class="eyebrow">Why it's different</span>
+        <h2>You don't chase. They dial you.</h2>
       </div>
       <div class="compare">
         <div class="col them">
-          <h3>Typical lead vendors</h3>
+          <h3>Typical leads</h3>
           <ul>
-            <li>Cheap ads shown to strangers</li>
-            <li>The same lead sold to 3–5 agents</li>
-            <li>You call, they don't answer</li>
-            <li>"I don't remember filling that out"</li>
-            <li>You pay whether you talk or not</li>
+            <li>A form fill you have to chase</li>
+            <li>Sold to 3–5 agents</li>
+            <li>"I don't remember signing up"</li>
+            <li>You pay even if they never answer</li>
           </ul>
         </div>
         <div class="col us">
-          <h3>Our callers</h3>
+          <h3>ProofPack calls</h3>
           <ul>
-            <li>Warmed up by weeks of our content</li>
-            <li>Exclusive: one agent per caller</li>
-            <li>They call you, live</li>
+            <li>The homeowner calls you, live</li>
+            <li>Exclusive to you</li>
             <li>They already know what mortgage protection is</li>
-            <li>You pay only after 90 seconds of real conversation</li>
+            <li>You pay only after 90 seconds of talk</li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="block" id="offer">
+  <section class="block" id="pricing">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow">The starter pack</span>
-        <h2>Try 10 calls. Judge us on the results.</h2>
-        <p>One pack, one price. If a call doesn't meet our rules, you get another one free.</p>
+        <span class="eyebrow">Pricing</span>
+        <h2>Pick a pack. Pay once.</h2>
+        <p>No subscription. No contract. Buy more when you want more.</p>
       </div>
-      <div class="offer">
-        <div class="stack">
-          <div class="stack-row"><div><strong>10 live, exclusive mortgage protection calls</strong><span class="d">Homeowners in your licensed states, calling your phone directly.</span></div><span class="tag">Core</span></div>
-          <div class="stack-row"><div><strong>90-second billing rule</strong><span class="d">A call counts only after 90 seconds of conversation.</span></div><span class="tag">Included</span></div>
-          <div class="stack-row"><div><strong>Missed-call protection</strong><span class="d">Miss a call? Try them back 3 times within 48 hours. If they never answer, we replace it.</span></div><span class="tag">Included</span></div>
-          <div class="stack-row"><div><strong>Free replacements</strong><span class="d">Short calls, renters, or callers outside your states are replaced at no cost.</span></div><span class="tag">Included</span></div>
-          <div class="stack-row"><div><strong>Call log for every call</strong><span class="d">Time, length, and status for each call, so billing is never a guess.</span></div><span class="tag">Included</span></div>
-        </div>
-        <aside class="price" aria-label="Price">
-          <span class="eyebrow">10-call starter pack</span>
-          <div class="big">$500</div>
-          <span class="per">$50 PER BILLABLE CALL · PAID UPFRONT</span>
-          <a class="btn btn-primary" href="https://buy.stripe.com/3cIaEYd7O42lebl6od1ZS00">Buy the starter pack</a>
+      <div class="tiers">
+        <div class="tier pick">
+          <span class="badge">Start here</span>
+          <h3>Starter · 10 calls</h3>
+          <div><div class="amt">$500</div><span class="per">$50 PER CALL</span></div>
           <ul>
-            <li>Calls start within a few days of payment</li>
-            <li>You choose your states and hours</li>
-            <li>No contract, no monthly fee</li>
+            <li>First calls in 3 business days</li>
+            <li>All 10 within 14 days</li>
           </ul>
-        </aside>
+          <a class="btn btn-primary" href="https://buy.stripe.com/3cIaEYd7O42lebl6od1ZS00">Buy 10 calls</a>
+        </div>
+        <div class="tier">
+          <span class="badge blank">&nbsp;</span>
+          <h3>25 calls</h3>
+          <div><div class="amt">$1,125</div><span class="per">$45 PER CALL · SAVE $125</span></div>
+          <ul>
+            <li>First calls in 3 business days</li>
+            <li>All 25 within 30 days</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://buy.stripe.com/dRm00k9VC0Q98R127X1ZS01">Buy 25 calls</a>
+        </div>
+        <div class="tier">
+          <span class="badge">Lowest price per call</span>
+          <h3>50 calls</h3>
+          <div><div class="amt">$2,000</div><span class="per">$40 PER CALL · SAVE $500</span></div>
+          <ul>
+            <li>First calls in 3 business days</li>
+            <li>All 50 within 60 days</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://buy.stripe.com/28E8wQ8RygP79V5dQF1ZS02">Buy 50 calls</a>
+        </div>
       </div>
+      <p class="all-packs">Every pack: exclusive callers · 90-second rule · free replacements · secure checkout by Stripe</p>
     </div>
   </section>
 
   <section class="block" id="rules" style="background:var(--surface);border-block:1px solid var(--line)">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow">The rules, in writing</span>
-        <h2>Clear terms, so there's nothing to argue about later.</h2>
+        <span class="eyebrow">Billing rules</span>
+        <h2>What counts, and how to get a replacement</h2>
       </div>
       <div class="rules">
-        <div class="rule"><span class="k">90 sec</span><h3>When a call counts</h3><p>A call is billable once you and the caller have talked for 90 seconds or more. Shorter calls are replaced.</p></div>
-        <div class="rule"><span class="k">3 × 48 hrs</span><h3>If you miss a call</h3><p>Call them back at least 3 times within 48 hours. If they never pick up, we replace the call. If you don't call back, the call counts.</p></div>
-        <div class="rule"><span class="k">1 agent</span><h3>Exclusive callers</h3><p>Each caller goes to one agent only. We never resell them to anyone else.</p></div>
-        <div class="rule"><span class="k">Free</span><h3>Replacements, not refunds</h3><p>Renters, callers outside your states, or calls under 90 seconds are replaced with a new call at no charge.</p></div>
+        <div class="rule"><span class="k">90+ sec</span><h3>Billable call</h3><p>You and the caller talk for 90 seconds or more.</p></div>
+        <div class="rule"><span class="k">&lt; 90 sec</span><h3>Replaced free</h3><p>Email a screenshot of your phone's call log within 72 hours. We send a new caller.</p></div>
+        <div class="rule"><span class="k">3 × 48 hrs</span><h3>Missed a call?</h3><p>Call back 3 times within 48 hours. Still no answer? Send your call log and we replace it.</p></div>
+        <div class="rule"><span class="k">Wrong fit</span><h3>Renter or wrong state</h3><p>Tell us within 72 hours and we replace the call.</p></div>
       </div>
+      <p class="all-packs">Replacements go to johnny@proofpack.store. Full details in our <a href="refund.html">replacement policy</a>.</p>
     </div>
   </section>
 
   <section class="block" id="faq">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow">Questions agents ask</span>
-        <h2>Before you buy</h2>
+        <span class="eyebrow">FAQ</span>
+        <h2>Everything you need to know</h2>
       </div>
       <div class="faq">
-        <details><summary>Are these calls shared with other agents?</summary><p>No. Every caller goes to one agent. Once they're yours, we don't send them anywhere else.</p></details>
-        <details><summary>What if I'm busy when a call comes in?</summary><p>Call them back. Our callers expect to hear from an agent, so most pick up. If you try 3 times over 48 hours and they never answer, we replace the call for free.</p></details>
-        <details><summary>How do you know a call lasted 90 seconds?</summary><p>Every call has a log showing the time and length. If we ever disagree, the log settles it.</p></details>
-        <details><summary>Which states do you cover?</summary><p>Tell us where you're licensed. We only send you callers from those states.</p></details>
-        <details><summary>How fast will I get my 10 calls?</summary><p>Most packs start within a few days of payment. We'll give you a delivery window on our call before you buy.</p></details>
-        <details><summary>Can I get more after the first 10?</summary><p>Yes. Once you've seen the results, we'll set up ongoing volume at a rate based on how many calls you want each week.</p></details>
+        <details><summary>How fast do calls start?</summary><p>First calls arrive within 3 business days after we confirm your setup, which happens within 24 hours of payment. A 10-call pack is fully delivered within 14 days. If we miss that, you can get a refund for any calls not delivered.</p></details>
+        <details><summary>Which states do you cover?</summary><p>All 50 states and DC. You only get callers from states where you're licensed. Smaller states can take longer to fill.</p></details>
+        <details><summary>When will calls come in?</summary><p>During the days and hours you choose. Callers see your hours before they dial.</p></details>
+        <details><summary>Can I limit how many calls I get a day?</summary><p>Yes. Give us a daily max when we confirm your setup, and we pace your calls to match.</p></details>
+        <details><summary>What do I know before the phone rings?</summary><p>You get an email with the caller's first name, phone number, state, age range, and homeowner status.</p></details>
+        <details><summary>What if I miss a call?</summary><p>Call them back. They're expecting an agent. If you try 3 times in 48 hours and never reach them, send us your call log and we replace the call.</p></details>
+        <details><summary>How do I prove a call was under 90 seconds?</summary><p>Send a screenshot of your phone's call log showing the call length. That's all we need.</p></details>
+        <details><summary>Are callers shared with other agents?</summary><p>No. Each caller goes to one agent only.</p></details>
+        <details><summary>Did callers agree to talk with me?</summary><p>Yes. Before they get your number, they check a box agreeing to talk with you by name. We keep that record and can send it to you.</p></details>
+        <details><summary>Do I need to be licensed?</summary><p>Yes. You need an active life insurance license in every state you take calls from.</p></details>
+        <details><summary>How do I pay?</summary><p>Card, Apple Pay, Google Pay, or bank account through Stripe. You pay once, upfront. There's no subscription.</p></details>
+        <details><summary>Can I get a refund?</summary><p>Yes, in full, if you cancel before your first call. After that, you can get a refund for any calls we don't deliver on time. Calls already delivered aren't refundable, but short or unqualified ones are replaced. See the <a href="refund.html">policy</a>.</p></details>
+        <details><summary>What happens when my pack runs out?</summary><p>Buy another pack whenever you want. The 25 and 50-call packs cost less per call.</p></details>
       </div>
     </div>
   </section>
@@ -367,13 +431,13 @@ footer .wrap{padding-block:32px;display:grid;gap:10px;font-size:13px;color:var(-
   <section class="final">
     <div class="wrap">
       <div class="final-card">
-        <span class="eyebrow" style="color:inherit;opacity:.8">Ready when you are</span>
-        <h2>Ten homeowners who want to talk. $500. Replacements included.</h2>
-        <p>Buy the starter pack now, or book a quick call and we'll answer your questions first.</p>
+        <span class="eyebrow" style="color:inherit;opacity:.8">Start this week</span>
+        <h2>10 calls. $500. First calls in 3 business days.</h2>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://buy.stripe.com/3cIaEYd7O42lebl6od1ZS00">Buy the starter pack</a>
-          <a class="btn btn-ghost" href="https://calendly.com/johnny-proofpack/kickoff-call">Book a 10-minute call</a>
+          <a class="btn btn-primary" href="https://buy.stripe.com/3cIaEYd7O42lebl6od1ZS00">Get 10 calls</a>
+          <a class="btn btn-ghost" href="#pricing">See all packs</a>
         </div>
+        <p class="small-link">Questions? Email johnny@proofpack.store or <a href="https://calendly.com/johnny-proofpack/kickoff-call">book a 15-minute call</a>.</p>
       </div>
     </div>
   </section>
@@ -382,7 +446,7 @@ footer .wrap{padding-block:32px;display:grid;gap:10px;font-size:13px;color:var(-
 <footer>
   <div class="wrap">
     <p>© 2026 Certified Dispatching LLC (dba ProofPack) · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Replacements &amp; refunds</a> · johnny@proofpack.store</p>
-    <p>ProofPack is a marketing company, not an insurance agency or carrier. We do not sell insurance or give insurance advice. Calls are connected only to licensed agents, and callers are told they're being connected with a licensed agent. For licensed insurance agents only.</p>
+    <p>ProofPack is a marketing company, not an insurance agency or carrier. We don't sell insurance or give insurance advice. For licensed insurance agents only.</p>
   </div>
 </footer>
 
@@ -392,7 +456,8 @@ footer .wrap{padding-block:32px;display:grid;gap:10px;font-size:13px;color:var(-
     var b = document.getElementById('vsl-play');
     var n = document.getElementById('vsl-note');
     if (b && n) b.addEventListener('click', function(){
-      n.textContent = 'Video coming soon. Replace this box with your VSL embed.';
+      n.textContent = 'Video coming soon.';
+      n.hidden = false;
     });
   })();
 </script>
