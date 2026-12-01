@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mortgage Protection Tips</title>
+<meta name="description" content="Answer 4 quick questions and talk with a licensed agent about protecting your home.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* One centered card, one question per screen, built for phones coming from social posts. */
+:root{
+  --bg:#F4F6F3; --surface:#FFFFFF; --ink:#13201B; --muted:#55645D; --line:#D9E0DA;
+  --accent:#1E6B47; --accent-ink:#FFFFFF; --soft:#E7EFE9; --warn:#9A5B0F;
+  --font-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --font-body:"Inter","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#0E1512;--surface:#15201B;--ink:#E8EFEA;--muted:#9AABA2;--line:#26342D;--accent:#4FB585;--accent-ink:#0B1410;--soft:#1A2A22;--warn:#F0A63A;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0E1512;--surface:#15201B;--ink:#E8EFEA;--muted:#9AABA2;--line:#26342D;--accent:#4FB585;--accent-ink:#0B1410;--soft:#1A2A22;--warn:#F0A63A;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55;min-height:100vh;
+  padding:max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left))}
+.shell{max-width:520px;margin:0 auto;display:grid;gap:18px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+.top b{font-family:var(--font-display);font-size:16px;color:var(--ink)}
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s ease}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 22px;display:grid;gap:18px}
+h1,h2{font-family:var(--font-display);line-height:1.12;margin:0;letter-spacing:-0.015em;text-wrap:balance}
+h1{font-size:30px}
+h2{font-size:24px}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:13px;color:var(--muted)}
+.choices{display:grid;gap:10px}
+.choice{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:16px 18px;border:1.5px solid var(--line);border-radius:12px;font-weight:600;background:var(--surface)}
+.choice:hover{border-color:var(--accent)}
+.choice::after{content:"→";color:var(--accent)}
+.choice:focus-visible,.btn:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+select,input[type=text],input[type=tel]{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:13px 14px;width:100%}
+.consent{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;font-weight:400;font-size:13px;line-height:1.5;color:var(--muted)}
+.consent input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent)}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:16px 18px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:17px;text-decoration:none;display:block}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.back{all:unset;cursor:pointer;font-size:14px;color:var(--muted)}
+.err{color:var(--warn);font-size:14px}
+.callbox{background:var(--soft);border-radius:14px;padding:20px;display:grid;gap:12px;text-align:center}
+.num{font-family:var(--font-display);font-size:30px;font-weight:800;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.btn.call{font-size:19px;padding:18px}
+.when{font-weight:600;color:var(--accent)}
+ul.ticks{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+ul.ticks li{display:grid;grid-template-columns:20px 1fr;gap:8px}
+ul.ticks li::before{content:"✓";color:var(--accent);font-weight:700}
+footer{font-size:12px;color:var(--muted);text-align:center;display:grid;gap:6px}
+footer a{color:inherit}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="top"><b>Mortgage Protection Tips</b><span id="stepLabel">Step 1 of 4</span></div>
+  <div class="bar" aria-hidden="true"><i id="progress"></i></div>
+
+  <!-- Step 1: homeowner -->
+  <section class="card" data-step="1">
+    <h1>What happens to your home if something happens to you?</h1>
+    <p class="muted">Answer 4 quick questions to see if mortgage protection makes sense for you. Takes about 30 seconds.</p>
+    <h2 style="font-size:20px">Do you own your home?</h2>
+    <div class="choices">
+      <button class="choice" type="button" data-field="homeowner" data-value="Yes, with a mortgage">Yes, I have a mortgage</button>
+      <button class="choice" type="button" data-field="homeowner" data-value="Yes, paid off">Yes, it's paid off</button>
+      <button class="choice" type="button" data-field="homeowner" data-value="No, I rent">No, I rent</button>
+    </div>
+  </section>
+
+  <!-- Step 2: state -->
+  <section class="card" data-step="2" hidden>
+    <h2>Which state is your home in?</h2>
+    <label for="state">State
+      <select id="state" name="state"><option value="">Choose your state</option></select>
+    </label>
+    <button class="btn" type="button" id="stateNext">Next</button>
+    <button class="back" type="button" data-back>← Back</button>
+  </section>
+
+  <!-- Step 3: age -->
+  <section class="card" data-step="3" hidden>
+    <h2>How old are you?</h2>
+    <div class="choices">
+      <button class="choice" type="button" data-field="age" data-value="18-29">18–29</button>
+      <button class="choice" type="button" data-field="age" data-value="30-39">30–39</button>
+      <button class="choice" type="button" data-field="age" data-value="40-49">40–49</button>
+      <button class="choice" type="button" data-field="age" data-value="50-64">50–64</button>
+      <button class="choice" type="button" data-field="age" data-value="65+">65 or older</button>
+    </div>
+    <button class="back" type="button" data-back>← Back</button>
+  </section>
+
+  <!-- Step 4: contact + consent -->
+  <section class="card" data-step="4" hidden>
+    <h2>Last step: who should the agent ask for?</h2>
+    <form id="contactForm" novalidate style="display:grid;gap:16px">
+      <label for="firstName">First name
+        <input type="text" id="firstName" name="firstName" autocomplete="given-name" required>
+      </label>
+      <label for="phone">Mobile number
+        <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="(555) 555-5555" required>
+      </label>
+      <label for="video">Which of our videos brought you here? <span class="small">(optional)</span>
+        <input type="text" id="video" name="video">
+      </label>
+      <label class="consent" for="consent">
+        <input type="checkbox" id="consent" name="consent">
+        <span id="consentText"></span>
+      </label>
+      <p class="err" id="formErr" hidden></p>
+      <button class="btn" type="submit" id="submitBtn">Connect me with an agent</button>
+    </form>
+    <button class="back" type="button" data-back>← Back</button>
+  </section>
+
+  <!-- Result: qualified, agent available now -->
+  <section class="card" data-step="call" hidden>
+    <h2 class="js-title">You're all set.</h2>
+    <p class="muted"><b class="js-name"></b>, a licensed agent in your state, is available now and expecting your call.</p>
+    <div class="callbox">
+      <span class="small">Tap to call, or dial:</span>
+      <span class="num js-number"></span>
+      <a class="btn call js-callbtn" href="#">Call now</a>
+      <span class="small js-hours"></span>
+    </div>
+    <ul class="ticks">
+      <li>Free to talk, no obligation to buy</li>
+      <li>Most calls take 10–15 minutes</li>
+      <li>If you miss each other, <span class="js-first"></span> will call you back</li>
+    </ul>
+  </section>
+
+  <!-- Result: qualified, outside the agent's hours -->
+  <section class="card" data-step="later" hidden>
+    <h2 class="js-title">You're all set.</h2>
+    <p class="muted"><b class="js-name"></b>, a licensed agent in your state, is off right now. Expect a call <span class="when" id="nextOpen"></span>.</p>
+    <div class="callbox">
+      <span class="small">The call will come from:</span>
+      <span class="num js-number"></span>
+      <span class="small">Save this number so you know to pick up.</span>
+    </div>
+    <ul class="ticks">
+      <li>Free to talk, no obligation to buy</li>
+      <li>Most calls take 10–15 minutes</li>
+      <li class="js-hours-li"></li>
+    </ul>
+  </section>
+
+  <!-- Result: renter -->
+  <section class="card" data-step="renter" hidden>
+    <h2>Thanks for checking.</h2>
+    <p class="muted">Mortgage protection is only for homeowners, so it isn't a fit right now. If you buy a home later, come back and we'll connect you with an agent.</p>
+  </section>
+
+  <!-- Result: state not covered: join the waitlist -->
+  <section class="card" data-step="nostate" hidden>
+    <h2>We don't have an agent in <span id="stateName">your state</span> yet.</h2>
+    <p class="muted">We're adding agents. Leave your name and number and we'll reach out when one is available.</p>
+    <form id="waitForm" novalidate style="display:grid;gap:16px">
+      <label for="waitName">First name
+        <input type="text" id="waitName" autocomplete="given-name">
+      </label>
+      <label for="waitPhone">Mobile number
+        <input type="tel" id="waitPhone" autocomplete="tel" inputmode="tel" placeholder="(555) 555-5555">
+      </label>
+      <label class="consent" for="waitConsent">
+        <input type="checkbox" id="waitConsent">
+        <span id="waitConsentText">By checking this box, I agree that Mortgage Protection Tips (ProofPack) may call or text me at the number above when a licensed insurance agent is available in my state, even if my number is on a Do Not Call list. Agreeing is not required to buy anything. I can ask to stop being contacted at any time. See our <a href="privacy.html">Privacy Policy</a>.</span>
+      </label>
+      <p class="err" id="waitErr" hidden></p>
+      <button class="btn" type="submit" id="waitBtn">Let me know</button>
+    </form>
+    <button class="back" type="button" data-back>← Change my state</button>
+  </section>
+
+  <!-- Result: waitlist saved -->
+  <section class="card" data-step="waitdone" hidden>
+    <h2>You're on the list.</h2>
+    <p class="muted">We'll reach out as soon as a licensed agent is available in your state. Keep watching our videos in the meantime.</p>
+  </section>
+
+  <footer>
+    <span>Mortgage Protection Tips is a service of Certified Dispatching LLC (dba ProofPack). We're a marketing company, not an insurance company. We connect homeowners with licensed agents and don't sell insurance or give advice.</span>
+    <span><a href="privacy.html">Privacy Policy</a></span>
+  </footer>
+</div>
+
+<script>
+/* ===== EDIT THIS: the agent receiving calls ===== */
+var AGENT = {
+  name: "",                      // e.g. "Mike Johnson". Leave empty = no agent yet: everyone joins the waitlist
+  phone: "",                     // 10 digits, no spaces: the number calls should ring
+  email: "",                     // agent gets each caller's details here
+  states: [],                    // states the agent is licensed in, e.g. ["TX", "FL", "GA"]
+  schedule: {                    // when the agent takes calls
+    timeZone: "America/New_York",// America/New_York, America/Chicago, America/Denver, America/Los_Angeles
+    zoneLabel: "Eastern",
+    days: [1, 2, 3, 4, 5],       // 0 = Sunday ... 6 = Saturday
+    start: 9,                    // 9 = 9am (24-hour clock)
+    end: 18                      // 18 = 6pm
+  }
+};
+var NOTIFY_EMAIL = "johnny@proofpack.store"; // where each sign-up is emailed (via FormSubmit)
+/* ================================================ */
+
+var STATES = [["AL","Alabama"],["AK","Alaska"],["AZ","Arizona"],["AR","Arkansas"],["CA","California"],["CO","Colorado"],["CT","Connecticut"],["DE","Delaware"],["DC","District of Columbia"],["FL","Florida"],["GA","Georgia"],["HI","Hawaii"],["ID","Idaho"],["IL","Illinois"],["IN","Indiana"],["IA","Iowa"],["KS","Kansas"],["KY","Kentucky"],["LA","Louisiana"],["ME","Maine"],["MD","Maryland"],["MA","Massachusetts"],["MI","Michigan"],["MN","Minnesota"],["MS","Mississippi"],["MO","Missouri"],["MT","Montana"],["NE","Nebraska"],["NV","Nevada"],["NH","New Hampshire"],["NJ","New Jersey"],["NM","New Mexico"],["NY","New York"],["NC","North Carolina"],["ND","North Dakota"],["OH","Ohio"],["OK","Oklahoma"],["OR","Oregon"],["PA","Pennsylvania"],["RI","Rhode Island"],["SC","South Carolina"],["SD","South Dakota"],["TN","Tennessee"],["TX","Texas"],["UT","Utah"],["VT","Vermont"],["VA","Virginia"],["WA","Washington"],["WV","West Virginia"],["WI","Wisconsin"],["WY","Wyoming"]];
+var DAY_NAMES = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var DAY_SHORT = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+var data = {};
+var stack = [];
+var current = "1";
+var params = new URLSearchParams(location.search);
+data.source = params.get("v") || params.get("src") || "";
+var FIRST = AGENT.name.split(" ")[0];
+
+function fmt(p){ return "(" + p.slice(0,3) + ") " + p.slice(3,6) + "-" + p.slice(6); }
+function hourLabel(h){ var s = h % 12 === 0 ? 12 : h % 12; return s + (h < 12 ? "am" : "pm"); }
+
+/* ---- Agent hours ---- */
+function agentNow(date){
+  var parts = new Intl.DateTimeFormat("en-US", { timeZone: AGENT.schedule.timeZone, weekday: "short", hour: "numeric", hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric" }).formatToParts(date);
+  var o = {}; parts.forEach(function(p){ o[p.type] = p.value; });
+  return { day: DAY_SHORT.indexOf(o.weekday), hour: parseInt(o.hour, 10) % 24, ymd: o.year + "-" + o.month + "-" + o.day };
+}
+function isOpen(date){
+  var forced = window.PREVIEW_HOURS || params.get("hours");
+  if (forced === "open") return true;
+  if (forced === "closed") return false;
+  var n = agentNow(date);
+  return AGENT.schedule.days.indexOf(n.day) !== -1 && n.hour >= AGENT.schedule.start && n.hour < AGENT.schedule.end;
+}
+function nextOpening(date){
+  var today = agentNow(date);
+  for (var i = 0; i < 24 * 8; i++){
+    var t = new Date(date.getTime() + i * 3600000);
+    var n = agentNow(t);
+    if (AGENT.schedule.days.indexOf(n.day) !== -1 && n.hour === AGENT.schedule.start){
+      var tomorrow = agentNow(new Date(date.getTime() + 86400000));
+      var dayWord = n.ymd === today.ymd ? "today" : (n.ymd === tomorrow.ymd ? "tomorrow" : DAY_NAMES[n.day]);
+      return dayWord + " after " + hourLabel(AGENT.schedule.start) + " " + AGENT.schedule.zoneLabel;
+    }
+  }
+  return "soon";
+}
+function hoursText(){
+  var d = AGENT.schedule.days.slice().sort();
+  var contiguous = d.every(function(v, i){ return i === 0 || v === d[i-1] + 1; });
+  var days = contiguous && d.length > 2 ? DAY_SHORT[d[0]] + "–" + DAY_SHORT[d[d.length-1]] : d.map(function(x){ return DAY_SHORT[x]; }).join(", ");
+  return days + ", " + hourLabel(AGENT.schedule.start) + "–" + hourLabel(AGENT.schedule.end) + " " + AGENT.schedule.zoneLabel;
+}
+
+/* ---- Consent ---- */
+document.getElementById("consentText").innerHTML =
+  "By checking this box, I agree that Mortgage Protection Tips (ProofPack) may share my information with one licensed insurance agent, <strong>" +
+  AGENT.name + "</strong>, and that this agent may call or text me at the number above about mortgage protection insurance, " +
+  "even if my number is on a Do Not Call list. Agreeing is not required to buy anything. " +
+  "I can ask to stop being contacted at any time. See our <a href=\"privacy.html\">Privacy Policy</a>.";
+
+var sel = document.getElementById("state");
+STATES.forEach(function(s){ var o = document.createElement("option"); o.value = s[0]; o.textContent = s[1]; sel.appendChild(o); });
+function stateName(code){ for (var i = 0; i < STATES.length; i++) if (STATES[i][0] === code) return STATES[i][1]; return code; }
+
+/* ---- Agent details ---- */
+document.querySelectorAll(".js-name").forEach(function(el){ el.textContent = AGENT.name; });
+document.querySelectorAll(".js-first").forEach(function(el){ el.textContent = FIRST; });
+document.querySelectorAll(".js-number").forEach(function(el){ el.textContent = fmt(AGENT.phone); });
+document.querySelectorAll(".js-callbtn").forEach(function(el){ el.href = "tel:+1" + AGENT.phone; });
+document.querySelectorAll(".js-hours").forEach(function(el){ el.textContent = FIRST + " takes calls " + hoursText() + "."; });
+document.querySelectorAll(".js-hours-li").forEach(function(el){ el.textContent = FIRST + " takes calls " + hoursText(); });
+
+/* ---- Steps ---- */
+function show(step, push){
+  if (push !== false) stack.push(current);
+  current = step;
+  document.querySelectorAll("[data-step]").forEach(function(el){ el.hidden = el.getAttribute("data-step") !== String(step); });
+  var n = { "1":1, "2":2, "3":3, "4":4 }[step];
+  document.getElementById("stepLabel").textContent = n ? "Step " + n + " of 4" : "";
+  document.getElementById("progress").style.width = (n ? n * 25 : 100) + "%";
+  window.scrollTo(0, 0);
+}
+
+document.querySelectorAll("[data-back]").forEach(function(b){
+  b.addEventListener("click", function(){ if (stack.length) show(stack.pop(), false); });
+});
+
+document.querySelectorAll(".choice").forEach(function(b){
+  b.addEventListener("click", function(){
+    var f = b.getAttribute("data-field");
+    data[f] = b.getAttribute("data-value");
+    if (f === "homeowner") show(data.homeowner.indexOf("No") === 0 ? "renter" : "2");
+    if (f === "age") show("4");
+  });
+});
+
+document.getElementById("stateNext").addEventListener("click", function(){
+  if (!sel.value) { sel.focus(); return; }
+  data.state = sel.value;
+  if (AGENT.states.indexOf(sel.value) === -1) { document.getElementById("stateName").textContent = stateName(sel.value); show("nostate"); }
+  else show("3");
+});
+
+/* ---- Sending (never blocks the homeowner if the email service is slow) ---- */
+function send(record, then){
+  var finished = false;
+  var timer = setTimeout(function(){ if (!finished) { finished = true; then(); } }, 4000);
+  fetch("https://formsubmit.co/ajax/" + NOTIFY_EMAIL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify(record)
+  }).catch(function(){}).then(function(){
+    if (!finished) { finished = true; clearTimeout(timer); then(); }
+  });
+}
+function readPhone(id){ return document.getElementById(id).value.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, ""); }
+
+document.getElementById("contactForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var err = document.getElementById("formErr");
+  var name = document.getElementById("firstName").value.trim();
+  var phone = readPhone("phone");
+  if (!name) { err.textContent = "Enter your first name."; err.hidden = false; return; }
+  if (phone.length !== 10) { err.textContent = "Enter a 10-digit phone number."; err.hidden = false; return; }
+  if (!document.getElementById("consent").checked) { err.textContent = "Check the box so " + FIRST + " can talk with you."; err.hidden = false; return; }
+  err.hidden = true;
+
+  var btn = document.getElementById("submitBtn");
+  btn.disabled = true; btn.textContent = "One moment…";
+
+  var now = new Date();
+  var open = isOpen(now);
+  var next = open ? "" : nextOpening(now);
+  var subjectTail = " (" + data.state + ", age " + data.age + ")";
+
+  send({
+    _subject: open ? name + " is about to call you" + subjectTail : "CALL BACK " + next + ": " + name + " signed up after hours" + subjectTail,
+    _cc: AGENT.email,
+    _template: "table",
+    _captcha: "false",
+    status: open ? "Calling now" : "Signed up after hours. Call them " + next + ".",
+    first_name: name,
+    phone: fmt(phone),
+    state: data.state,
+    homeowner: data.homeowner,
+    age_range: data.age,
+    video: document.getElementById("video").value.trim() || data.source || "(not given)",
+    agent: AGENT.name,
+    consent: "Yes",
+    consent_text: document.getElementById("consentText").textContent,
+    submitted_at: now.toString(),
+    page: location.href
+  }, function(){
+    document.querySelectorAll(".js-title").forEach(function(el){ el.textContent = "You're all set, " + name + "."; });
+    document.getElementById("nextOpen").textContent = next;
+    show(open ? "call" : "later");
+  });
+});
+
+document.getElementById("waitForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var err = document.getElementById("waitErr");
+  var name = document.getElementById("waitName").value.trim();
+  var phone = readPhone("waitPhone");
+  if (!name) { err.textContent = "Enter your first name."; err.hidden = false; return; }
+  if (phone.length !== 10) { err.textContent = "Enter a 10-digit phone number."; err.hidden = false; return; }
+  if (!document.getElementById("waitConsent").checked) { err.textContent = "Check the box so we can reach out."; err.hidden = false; return; }
+  err.hidden = true;
+  var btn = document.getElementById("waitBtn");
+  btn.disabled = true; btn.textContent = "One moment…";
+  send({
+    _subject: "Waitlist: " + name + " (" + data.state + ")",
+    _template: "table",
+    _captcha: "false",
+    status: "Waitlist: no agent in this state yet",
+    first_name: name,
+    phone: fmt(phone),
+    state: data.state,
+    homeowner: data.homeowner,
+    video: data.source || "(not given)",
+    consent: "Yes",
+    consent_text: document.getElementById("waitConsentText").textContent,
+    submitted_at: new Date().toString(),
+    page: location.href
+  }, function(){ show("waitdone"); });
+});
+
+show("1", false);
+</script>
+</body>
+</html>
