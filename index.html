@@ -219,6 +219,18 @@ section[id]{scroll-margin-top:72px}
   .tier{grid-template-rows:none}
   .tier .badge.blank{display:none}
 }
+
+/* ---- hero option B ---- */
+.incoming{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--surface);border:1.5px solid var(--accent);max-width:360px}
+.incoming .ring{width:44px;height:44px;border-radius:50%;background:var(--accent);display:grid;place-items:center;flex-shrink:0;animation:ring 1.6s ease-in-out infinite}
+.incoming .ring svg{width:22px;height:22px;fill:var(--accent-ink)}
+.incoming .who-calls{display:grid;gap:2px;min-width:0}
+.incoming .who-calls b{font-size:15px}
+.incoming .who-calls span{font-size:13px;color:var(--muted)}
+.incoming .tag{margin-left:auto;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;color:var(--signal);display:flex;align-items:center;gap:6px}
+.incoming .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--signal)}
+h1 s.was{color:var(--muted);text-decoration-color:var(--signal);text-decoration-thickness:4px;font-weight:700}
+@keyframes ring{0%,100%{transform:rotate(0)}10%{transform:rotate(-12deg)}20%{transform:rotate(12deg)}30%{transform:rotate(-8deg)}40%{transform:rotate(0)}}
 </style>
 
 <header class="top">
@@ -232,9 +244,13 @@ section[id]{scroll-margin-top:72px}
   <section class="hero">
     <div class="wrap">
       <div class="hero-copy">
-        <span class="live"><i></i> For licensed life insurance agents</span>
-        <h1>Homeowners call your phone. <em>Live.</em></h1>
-        <p class="lede">Exclusive mortgage protection calls. You only pay for calls over 90 seconds.</p>
+        <div class="incoming" aria-label="Example incoming call">
+          <span class="ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span>
+          <span class="who-calls"><b>Incoming call</b><span>Sarah · Texas · Homeowner</span></span>
+          <span class="tag">LIVE</span>
+        </div>
+        <h1><s class="was">You call them.</s><br><em>They call you.</em></h1>
+        <p class="lede">No form fills to chase. Pay only after 90 seconds of talk.</p>
         <ul class="facts">
           <li class="hl">Calls come <b>when you choose</b></li>
           <li>First calls in <b>3 business days</b></li>
