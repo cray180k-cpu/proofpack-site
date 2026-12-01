@@ -189,6 +189,8 @@ section[id]{scroll-margin-top:72px}
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .facts li{font-size:13px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--soft);color:var(--ink)}
 .facts li b{color:var(--accent)}
+.facts li.hl{background:var(--accent);color:var(--accent-ink)}
+.facts li.hl b{color:inherit}
 .alert-wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
 .alert{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px;min-width:0}
 .alert-top{display:flex;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);font-family:var(--font-mono);font-size:12px;color:var(--muted)}
@@ -234,8 +236,8 @@ section[id]{scroll-margin-top:72px}
         <h1>Homeowners call your phone. <em>Live.</em></h1>
         <p class="lede">Exclusive mortgage protection calls. You only pay for calls over 90 seconds.</p>
         <ul class="facts">
+          <li class="hl">Calls come <b>when you choose</b></li>
           <li>First calls in <b>3 business days</b></li>
-          <li>All 10 in <b>14 days</b></li>
           <li>Short calls <b>replaced free</b></li>
         </ul>
         <div class="cta-row">
