@@ -134,6 +134,7 @@ footer a{color:inherit}
   <section class="card" data-step="call" hidden>
     <h2 class="js-title">You're all set.</h2>
     <p class="muted"><b class="js-name"></b>, a licensed agent in your state, is available now and expecting your call.</p>
+    <p class="small js-license"></p>
     <div class="callbox">
       <span class="small">Tap to call, or dial:</span>
       <span class="num js-number"></span>
@@ -151,6 +152,7 @@ footer a{color:inherit}
   <section class="card" data-step="later" hidden>
     <h2 class="js-title">You're all set.</h2>
     <p class="muted"><b class="js-name"></b>, a licensed agent in your state, is off right now. Expect a call <span class="when" id="nextOpen"></span>.</p>
+    <p class="small js-license"></p>
     <div class="callbox">
       <span class="small">The call will come from:</span>
       <span class="num js-number"></span>
@@ -208,6 +210,8 @@ var AGENT = {
   name: "",                      // e.g. "Mike Johnson". Leave empty = no agent yet: everyone joins the waitlist
   phone: "",                     // 10 digits, no spaces: the number calls should ring
   email: "",                     // agent gets each caller's details here
+  npn: "",                       // National Producer Number, shown to callers
+  licenses: {},                  // license number per state, e.g. { TX: "1234567", FL: "W123456" }
   states: [],                    // states the agent is licensed in, e.g. ["TX", "FL", "GA"]
   schedule: {                    // when the agent takes calls
     timeZone: "America/New_York",// America/New_York, America/Chicago, America/Denver, America/Los_Angeles
@@ -286,6 +290,15 @@ document.querySelectorAll(".js-callbtn").forEach(function(el){ el.href = "tel:+1
 document.querySelectorAll(".js-hours").forEach(function(el){ el.textContent = FIRST + " takes calls " + hoursText() + "."; });
 document.querySelectorAll(".js-hours-li").forEach(function(el){ el.textContent = FIRST + " takes calls " + hoursText(); });
 
+/* e.g. "Licensed in Texas · License #1234567 · NPN 12345678" (parts left out if not set) */
+function licenseText(state){
+  var parts = [];
+  var num = (AGENT.licenses || {})[state];
+  if (num) parts.push("Licensed in " + stateName(state) + " · License #" + num);
+  if (AGENT.npn) parts.push("NPN " + AGENT.npn);
+  return parts.join(" · ");
+}
+
 /* ---- Steps ---- */
 function show(step, push){
   if (push !== false) stack.push(current);
@@ -362,6 +375,7 @@ document.getElementById("contactForm").addEventListener("submit", function(e){
     age_range: data.age,
     video: document.getElementById("video").value.trim() || data.source || "(not given)",
     agent: AGENT.name,
+    agent_license: licenseText(data.state) || "(not set)",
     consent: "Yes",
     consent_text: document.getElementById("consentText").textContent,
     submitted_at: now.toString(),
@@ -369,6 +383,8 @@ document.getElementById("contactForm").addEventListener("submit", function(e){
   }, function(){
     document.querySelectorAll(".js-title").forEach(function(el){ el.textContent = "You're all set, " + name + "."; });
     document.getElementById("nextOpen").textContent = next;
+    var lic = licenseText(data.state);
+    document.querySelectorAll(".js-license").forEach(function(el){ el.textContent = lic; el.hidden = !lic; });
     show(open ? "call" : "later");
   });
 });

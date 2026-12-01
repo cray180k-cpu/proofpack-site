@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agent Setup | ProofPack</title>
+<meta name="description" content="Set up your ProofPack calls: your phone, licenses and call hours.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon-p.svg" type="image/svg+xml">
+<link rel="icon" href="apple-touch-icon.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* One long form in clear sections. Agents fill it once, right after paying. */
+:root{
+  --bg:#F4F6F3; --surface:#FFFFFF; --ink:#13201B; --muted:#55645D; --line:#D9E0DA;
+  --accent:#1E6B47; --accent-ink:#FFFFFF; --soft:#E7EFE9; --warn:#9A5B0F;
+  --font-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --font-body:"Inter","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#0E1512;--surface:#15201B;--ink:#E8EFEA;--muted:#9AABA2;--line:#26342D;--accent:#4FB585;--accent-ink:#0B1410;--soft:#1A2A22;--warn:#F0A63A;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0E1512;--surface:#15201B;--ink:#E8EFEA;--muted:#9AABA2;--line:#26342D;--accent:#4FB585;--accent-ink:#0B1410;--soft:#1A2A22;--warn:#F0A63A;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;min-height:100vh;
+  padding:max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left))}
+.shell{max-width:640px;margin:0 auto;display:grid;gap:18px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+.top b{font-family:var(--font-display);font-size:18px;color:var(--ink)}
+.top a{color:inherit}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 22px;display:grid;gap:18px}
+h1,h2{font-family:var(--font-display);line-height:1.12;margin:0;letter-spacing:-0.015em;text-wrap:balance}
+h1{font-size:30px}
+h2{font-size:20px}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:13px;color:var(--muted);font-weight:400}
+.step{display:flex;gap:10px;align-items:baseline}
+.step span{font-family:var(--font-display);font-weight:800;color:var(--accent);font-size:14px}
+label,.label{font-weight:600;font-size:15px;display:grid;gap:6px}
+.opt{font-weight:400;color:var(--muted)}
+select,input[type=text],input[type=tel],input[type=email],input[type=number],textarea{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;width:100%}
+textarea{min-height:80px;resize:vertical}
+select:focus-visible,input:focus-visible,textarea:focus-visible,.btn:focus-visible,.link:focus-visible,.x:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){.row2{grid-template-columns:1fr}}
+.lic{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 40px;gap:8px;align-items:end}
+.lic .x{all:unset;box-sizing:border-box;cursor:pointer;height:48px;display:grid;place-items:center;border-radius:10px;color:var(--muted);font-size:20px}
+.lic .x:hover{background:var(--soft);color:var(--ink)}
+.lic-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 40px;gap:8px;font-size:13px;font-weight:600;color:var(--muted)}
+#licRows{display:grid;gap:8px}
+.link{all:unset;cursor:pointer;color:var(--accent);font-weight:600;font-size:15px;justify-self:start}
+.days{display:flex;flex-wrap:wrap;gap:8px}
+.day{position:relative}
+.day input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.day span{display:block;padding:9px 14px;border:1.5px solid var(--line);border-radius:99px;font-weight:600;font-size:14px;cursor:pointer;user-select:none}
+.day input:checked + span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.day input:focus-visible + span{outline:3px solid var(--accent);outline-offset:2px}
+.check{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;font-weight:400;font-size:14px;line-height:1.5;color:var(--ink)}
+.check input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent)}
+.check a{color:var(--accent)}
+.note{background:var(--soft);border-radius:12px;padding:14px 16px;font-size:14px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:16px 18px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:17px;display:block}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.err{color:var(--warn);font-size:14px;font-weight:600}
+ul.ticks{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+ul.ticks li{display:grid;grid-template-columns:20px 1fr;gap:8px}
+ul.ticks li::before{content:"✓";color:var(--accent);font-weight:700}
+footer{font-size:12px;color:var(--muted);text-align:center;display:grid;gap:6px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="top"><b>ProofPack</b><span>Agent setup · about 3 minutes</span></div>
+
+  <form id="setupForm" class="shell" novalidate>
+    <div class="card">
+      <h1>Set up your calls</h1>
+      <p class="muted">Tell us where calls should ring, where you're licensed, and when you want your phone to ring. We confirm everything by email within 24 hours, and your first calls arrive within 3 business days after that.</p>
+    </div>
+
+    <!-- 1. About you -->
+    <div class="card">
+      <div class="step"><span>1</span><h2>About you</h2></div>
+      <div class="row2">
+        <label>Full name
+          <input type="text" id="name" autocomplete="name" placeholder="Mike Johnson">
+          <span class="small">Callers see this name before they call you.</span>
+        </label>
+        <label><span>Agency <span class="opt">(optional)</span></span>
+          <input type="text" id="agency" autocomplete="organization">
+        </label>
+      </div>
+      <label>Email for caller alerts
+        <input type="email" id="email" autocomplete="email" placeholder="you@agency.com">
+        <span class="small">Use the email from your checkout if you can. Each caller's details go here.</span>
+      </label>
+      <label>Which pack did you buy?
+        <select id="pack">
+          <option value="">Choose your pack</option>
+          <option value="10 calls">10 calls ($500)</option>
+          <option value="25 calls">25 calls ($1,125)</option>
+          <option value="50 calls">50 calls ($2,000)</option>
+        </select>
+      </label>
+    </div>
+
+    <!-- 2. Phone -->
+    <div class="card">
+      <div class="step"><span>2</span><h2>Your phone</h2></div>
+      <label>The number calls should ring
+        <input type="tel" id="phone" autocomplete="tel" inputmode="tel" placeholder="(555) 555-5555">
+      </label>
+      <label>Type it again
+        <input type="tel" id="phone2" autocomplete="off" inputmode="tel">
+      </label>
+      <p class="note"><b>Make every callback from this number.</b> Callers you miss, and anyone who signs up after your hours, are told to expect a call from it. A different line or a dialer won't be recognized, and those attempts don't count toward a replacement.</p>
+    </div>
+
+    <!-- 3. Licensing -->
+    <div class="card">
+      <div class="step"><span>3</span><h2>Your licenses</h2></div>
+      <label>NPN (National Producer Number)
+        <input type="text" id="npn" inputmode="numeric" autocomplete="off" placeholder="e.g. 12345678">
+        <span class="small">Don't know it? Look it up free at <a href="https://nipr.com/help/look-up-your-npn" target="_blank" rel="noopener">nipr.com</a>.</span>
+      </label>
+      <div class="label">States you want calls from
+        <span class="small">Add each state where you hold an active life license, with that state's license number. In some states it's the same as your NPN. Callers see the license for their state.</span>
+      </div>
+      <div class="lic-head" aria-hidden="true"><span>State</span><span>License #</span><span></span></div>
+      <div id="licRows"></div>
+      <button type="button" class="link" id="addState">+ Add another state</button>
+    </div>
+
+    <!-- 4. Schedule -->
+    <div class="card">
+      <div class="step"><span>4</span><h2>When you take calls</h2></div>
+      <p class="muted">Calls only come in during these hours, and callers see them before they dial. Very narrow hours or a low daily limit can slow delivery.</p>
+      <label>Time zone
+        <select id="tz">
+          <option value="America/New_York|Eastern">Eastern</option>
+          <option value="America/Chicago|Central">Central</option>
+          <option value="America/Denver|Mountain">Mountain</option>
+          <option value="America/Phoenix|Arizona">Arizona (no daylight saving)</option>
+          <option value="America/Los_Angeles|Pacific">Pacific</option>
+          <option value="America/Anchorage|Alaska">Alaska</option>
+          <option value="Pacific/Honolulu|Hawaii">Hawaii</option>
+        </select>
+      </label>
+      <div class="label">Days
+        <div class="days" id="days"></div>
+      </div>
+      <div class="row2">
+        <label>Start time <select id="start"></select></label>
+        <label>End time <select id="end"></select></label>
+      </div>
+      <label><span>Daily limit <span class="opt">(optional)</span></span>
+        <input type="number" id="limit" min="1" max="50" inputmode="numeric" placeholder="No limit">
+        <span class="small">The most calls you want in one day. Leave empty for no limit.</span>
+      </label>
+    </div>
+
+    <!-- 5. Agreement -->
+    <div class="card">
+      <div class="step"><span>5</span><h2>Last step</h2></div>
+      <label><span>Anything we should know? <span class="opt">(optional)</span></span>
+        <textarea id="notes" placeholder="e.g. Don't send calls before Dec 8, or I'm off on Fridays in summer."></textarea>
+      </label>
+      <label class="check"><input type="checkbox" id="agreeLicense"><span>I hold an active life insurance license in every state listed above, and I'll tell ProofPack right away if any of them lapses.</span></label>
+      <label class="check"><input type="checkbox" id="agreeTerms"><span>I agree to the <a href="terms.html" target="_blank">Terms of Service</a> and the <a href="refund.html" target="_blank">Replacement &amp; Refund Policy</a>, including calling back missed callers from the number above and honoring any caller's request not to be contacted.</span></label>
+      <p class="err" id="formErr" role="alert" hidden></p>
+      <button class="btn" id="submitBtn" type="submit">Send my setup</button>
+      <p class="small">Questions? Email <a href="mailto:johnny@proofpack.store">johnny@proofpack.store</a>.</p>
+    </div>
+  </form>
+
+  <!-- Done -->
+  <div class="card" id="done" hidden>
+    <h1>You're all set up</h1>
+    <p class="muted">We got your setup. Here's what happens next:</p>
+    <ul class="ticks">
+      <li>Within 24 hours, we email you to confirm your details. Reply only if something needs to change.</li>
+      <li>Your first calls arrive within 3 business days after that.</li>
+      <li>Before each call, you get an email with the caller's name, phone, state, age range and homeowner status.</li>
+      <li>Add johnny@proofpack.store to your contacts, and check spam for your first caller alert.</li>
+    </ul>
+  </div>
+
+  <!-- Send failed -->
+  <div class="card" id="failed" hidden>
+    <h1>That didn't send</h1>
+    <p class="muted">Something blocked the form. Nothing is lost: tap below to email your setup to us instead. Your answers are already filled in.</p>
+    <a class="btn" id="mailBtn" href="#">Email my setup</a>
+  </div>
+
+  <footer>
+    <span>ProofPack is a service of Certified Dispatching LLC. We're a marketing company, not an insurance agency or carrier. For licensed insurance agents only.</span>
+    <span><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Replacements &amp; refunds</a></span>
+  </footer>
+</div>
+
+<script>
+var NOTIFY_EMAIL = "johnny@proofpack.store";
+var STATES = [["AL","Alabama"],["AK","Alaska"],["AZ","Arizona"],["AR","Arkansas"],["CA","California"],["CO","Colorado"],["CT","Connecticut"],["DE","Delaware"],["DC","District of Columbia"],["FL","Florida"],["GA","Georgia"],["HI","Hawaii"],["ID","Idaho"],["IL","Illinois"],["IN","Indiana"],["IA","Iowa"],["KS","Kansas"],["KY","Kentucky"],["LA","Louisiana"],["ME","Maine"],["MD","Maryland"],["MA","Massachusetts"],["MI","Michigan"],["MN","Minnesota"],["MS","Mississippi"],["MO","Missouri"],["MT","Montana"],["NE","Nebraska"],["NV","Nevada"],["NH","New Hampshire"],["NJ","New Jersey"],["NM","New Mexico"],["NY","New York"],["NC","North Carolina"],["ND","North Dakota"],["OH","Ohio"],["OK","Oklahoma"],["OR","Oregon"],["PA","Pennsylvania"],["RI","Rhode Island"],["SC","South Carolina"],["SD","South Dakota"],["TN","Tennessee"],["TX","Texas"],["UT","Utah"],["VT","Vermont"],["VA","Virginia"],["WA","Washington"],["WV","West Virginia"],["WI","Wisconsin"],["WY","Wyoming"]];
+var DAY_SHORT = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+var DAY_ORDER = [1,2,3,4,5,6,0];
+function $(id){ return document.getElementById(id); }
+function hourLabel(h){ var s = h % 12 === 0 ? 12 : h % 12; return s + (h < 12 || h === 24 ? "am" : "pm"); }
+function digits(v){ return v.replace(/\D/g, ""); }
+function readPhone(id){ return digits($(id).value).replace(/^1(?=\d{10}$)/, ""); }
+function fmt(p){ return "(" + p.slice(0,3) + ") " + p.slice(3,6) + "-" + p.slice(6); }
+
+/* Days: Mon–Fri on by default */
+DAY_ORDER.forEach(function(d){
+  var l = document.createElement("label"); l.className = "day";
+  l.innerHTML = '<input type="checkbox" value="' + d + '"' + (d >= 1 && d <= 5 ? " checked" : "") + '><span>' + DAY_SHORT[d] + '</span>';
+  $("days").appendChild(l);
+});
+
+/* Hours: 6am to midnight, default 9am–6pm */
+for (var h = 6; h <= 23; h++) $("start").add(new Option(hourLabel(h), h, false, h === 9));
+for (var h2 = 7; h2 <= 24; h2++) $("end").add(new Option(h2 === 24 ? "12am (midnight)" : hourLabel(h2), h2, false, h2 === 18));
+
+/* License rows */
+function addRow(){
+  var row = document.createElement("div"); row.className = "lic";
+  var sel = document.createElement("select"); sel.setAttribute("aria-label", "State");
+  sel.add(new Option("State", ""));
+  STATES.forEach(function(s){ sel.add(new Option(s[1], s[0])); });
+  var inp = document.createElement("input"); inp.type = "text"; inp.setAttribute("aria-label", "License number"); inp.placeholder = "License #"; inp.autocomplete = "off";
+  var x = document.createElement("button"); x.type = "button"; x.className = "x"; x.setAttribute("aria-label", "Remove this state"); x.textContent = "×";
+  x.addEventListener("click", function(){ if ($("licRows").children.length > 1) row.remove(); else { sel.value = ""; inp.value = ""; } });
+  row.appendChild(sel); row.appendChild(inp); row.appendChild(x);
+  $("licRows").appendChild(row);
+  return sel;
+}
+addRow();
+$("addState").addEventListener("click", function(){ addRow().focus(); });
+
+/* Prefill email from the link, e.g. setup.html?email=you@agency.com */
+var params = new URLSearchParams(location.search);
+if (params.get("email")) $("email").value = params.get("email");
+
+function collect(){
+  var lic = [];
+  $("licRows").querySelectorAll(".lic").forEach(function(r){
+    var s = r.querySelector("select").value, n = r.querySelector("input").value.trim();
+    if (s || n) lic.push({ state: s, license: n });
+  });
+  var days = [];
+  $("days").querySelectorAll("input:checked").forEach(function(c){ days.push(+c.value); });
+  var tz = $("tz").value.split("|");
+  return {
+    name: $("name").value.trim(), agency: $("agency").value.trim(), email: $("email").value.trim(),
+    pack: $("pack").value, phone: readPhone("phone"), phone2: readPhone("phone2"),
+    npn: $("npn").value.trim(), lic: lic, tzId: tz[0], tzLabel: tz[1], days: days,
+    start: +$("start").value, end: +$("end").value, limit: $("limit").value.trim(), notes: $("notes").value.trim()
+  };
+}
+
+function check(d){
+  if (!d.name || d.name.indexOf(" ") === -1) return ["name", "Enter your full name, first and last."];
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return ["email", "Enter a valid email for caller alerts."];
+  if (!d.pack) return ["pack", "Choose the pack you bought."];
+  if (d.phone.length !== 10) return ["phone", "Enter a 10-digit phone number."];
+  if (d.phone !== d.phone2) return ["phone2", "The two phone numbers don't match."];
+  if (!/^\d{3,10}$/.test(d.npn)) return ["npn", "Enter your NPN (numbers only)."];
+  if (!d.lic.length) return ["addState", "Add at least one state."];
+  var seen = {};
+  for (var i = 0; i < d.lic.length; i++){
+    if (!d.lic[i].state) return ["addState", "Choose a state for each license row."];
+    if (!d.lic[i].license) return ["addState", "Enter the license number for " + d.lic[i].state + "."];
+    if (seen[d.lic[i].state]) return ["addState", d.lic[i].state + " is listed twice."];
+    seen[d.lic[i].state] = 1;
+  }
+  if (!d.days.length) return ["days", "Pick at least one day."];
+  if (d.end <= d.start) return ["end", "End time has to be after start time."];
+  if (d.limit && !(+d.limit >= 1)) return ["limit", "Daily limit should be 1 or more, or empty."];
+  if (!$("agreeLicense").checked) return ["agreeLicense", "Confirm your licenses are active."];
+  if (!$("agreeTerms").checked) return ["agreeTerms", "Agree to the terms to continue."];
+  return null;
+}
+
+function daysText(days){
+  return DAY_ORDER.filter(function(d){ return days.indexOf(d) !== -1; }).map(function(d){ return DAY_SHORT[d]; }).join(", ");
+}
+function hoursText(d){ return daysText(d.days) + ", " + hourLabel(d.start) + "–" + hourLabel(d.end) + " " + d.tzLabel; }
+
+/* Ready-to-paste block for the AGENT settings in check.html */
+function agentBlock(d){
+  return 'var AGENT = {\n' +
+    '  name: ' + JSON.stringify(d.name) + ',\n' +
+    '  phone: "' + d.phone + '",\n' +
+    '  email: ' + JSON.stringify(d.email) + ',\n' +
+    '  npn: ' + JSON.stringify(d.npn) + ',\n' +
+    '  states: ' + JSON.stringify(d.lic.map(function(l){ return l.state; })) + ',\n' +
+    '  licenses: ' + JSON.stringify(d.lic.reduce(function(o, l){ o[l.state] = l.license; return o; }, {})) + ',\n' +
+    '  dailyLimit: ' + (d.limit ? +d.limit : "null") + ',\n' +
+    '  schedule: {\n' +
+    '    timeZone: "' + d.tzId + '",\n' +
+    '    zoneLabel: "' + d.tzLabel + '",\n' +
+    '    days: ' + JSON.stringify(d.days.slice().sort()) + ',\n' +
+    '    start: ' + d.start + ',\n' +
+    '    end: ' + d.end + '\n' +
+    '  }\n' +
+    '};';
+}
+
+function record(d){
+  return {
+    _subject: "Agent setup: " + d.name + " (" + d.pack + ", " + d.lic.map(function(l){ return l.state; }).join(", ") + ")",
+    _replyto: d.email,
+    _template: "table",
+    _captcha: "false",
+    name: d.name,
+    agency: d.agency || "(none)",
+    alert_email: d.email,
+    pack: d.pack,
+    call_phone: fmt(d.phone),
+    npn: d.npn,
+    licenses: d.lic.map(function(l){ return l.state + ": " + l.license; }).join(" · "),
+    call_hours: hoursText(d),
+    daily_limit: d.limit || "No limit",
+    notes: d.notes || "(none)",
+    agreed_license: "Yes: active life license in every state listed",
+    agreed_terms: "Yes: Terms of Service and Replacement & Refund Policy",
+    agent_settings: agentBlock(d),
+    submitted_at: new Date().toString(),
+    page: location.href
+  };
+}
+
+$("setupForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var d = collect(), err = $("formErr"), problem = check(d);
+  if (problem){
+    err.textContent = problem[1]; err.hidden = false;
+    var el = $(problem[0]);
+    if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); if (el.focus) el.focus({ preventScroll: true }); }
+    return;
+  }
+  err.hidden = true;
+  var btn = $("submitBtn"); btn.disabled = true; btn.textContent = "Sending…";
+  var rec = record(d);
+
+  fetch("https://formsubmit.co/ajax/" + NOTIFY_EMAIL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify(rec)
+  }).then(function(r){ return r.json().then(function(j){ return r.ok && String(j.success) === "true"; }); })
+    .catch(function(){ return false; })
+    .then(function(ok){
+      $("setupForm").hidden = true;
+      window.scrollTo(0, 0);
+      if (ok) { $("done").hidden = false; return; }
+      var body = Object.keys(rec).filter(function(k){ return k.charAt(0) !== "_" && k !== "agent_settings"; })
+        .map(function(k){ return k.replace(/_/g, " ") + ": " + rec[k]; }).join("\n");
+      $("mailBtn").href = "mailto:" + NOTIFY_EMAIL + "?subject=" + encodeURIComponent(rec._subject) + "&body=" + encodeURIComponent(body);
+      $("failed").hidden = false;
+    });
+});
+</script>
+</body>
+</html>
