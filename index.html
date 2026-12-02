@@ -89,7 +89,8 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .play svg{width:28px;height:28px;margin-left:4px;fill:#13201B}
 .vsl .cap{font-family:var(--font-display);font-weight:700;font-size:19px;color:#fff}
 .vsl .sub{font-family:var(--font-mono);font-size:12px;color:rgba(255,255,255,.72);letter-spacing:.06em}
-.vsl-note{margin-top:10px;font-size:13px;color:var(--muted)}
+.vsl{background-image:linear-gradient(rgba(10,16,14,.55),rgba(10,16,14,.55)),url(vsl-poster.jpg);background-size:cover;background-position:center}
+.vsl-video{position:absolute;inset:0;width:100%;height:100%;background:#000;object-fit:contain}
 
 /* call log strip */
 .log{border-block:1px solid var(--line);background:var(--surface)}
@@ -271,15 +272,13 @@ h1 s.was{color:var(--muted);text-decoration-color:var(--signal);text-decoration-
       </div>
 
       <div>
-        <div class="vsl" role="region" aria-label="Video">
-          <!-- Replace this button with your VSL embed. -->
+        <div class="vsl" id="vsl" role="region" aria-label="Video">
           <button type="button" id="vsl-play" aria-label="Watch the video">
             <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
             <span class="cap">How a live call reaches your phone</span>
-            <span class="sub">4 MIN</span>
+            <span class="sub">5 MIN · SOUND ON</span>
           </button>
         </div>
-        <p class="vsl-note" id="vsl-note" hidden></p>
       </div>
     </div>
   </section>
@@ -478,13 +477,22 @@ h1 s.was{color:var(--muted);text-decoration-color:var(--signal);text-decoration-
 </footer>
 
 <script>
-  // Placeholder until the real VSL is embedded.
+  // VSL: show the cover until clicked, then swap in the video and play with sound.
   (function(){
+    var box = document.getElementById('vsl');
     var b = document.getElementById('vsl-play');
-    var n = document.getElementById('vsl-note');
-    if (b && n) b.addEventListener('click', function(){
-      n.textContent = 'Video coming soon.';
-      n.hidden = false;
+    if (!box || !b) return;
+    b.addEventListener('click', function(){
+      var v = document.createElement('video');
+      v.src = 'vsl.mp4';
+      v.poster = 'vsl-poster.jpg';
+      v.controls = true;
+      v.playsInline = true;
+      v.setAttribute('playsinline', '');
+      v.className = 'vsl-video';
+      box.replaceChildren(v);
+      var p = v.play();
+      if (p && p.catch) p.catch(function(){});
     });
   })();
 </script>
