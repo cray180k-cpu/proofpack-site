@@ -80,7 +80,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .fine{font-size:13px;color:var(--muted)}
 
 /* VSL */
-.vsl{position:relative;aspect-ratio:16/9;max-width:100%;border-radius:16px;overflow:hidden;background:#000 url(vsl-poster.jpg?v=5) center/cover;
+.vsl{position:relative;aspect-ratio:16/9;max-width:100%;border-radius:16px;overflow:hidden;background:#000 url(vsl-poster.jpg?v=6) center/cover;
   border:1px solid var(--line);box-shadow:0 24px 60px -24px rgba(0,0,0,.55)}
 .vsl-preview{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vsl-cover{all:unset;position:absolute;inset:0;cursor:pointer;background:linear-gradient(transparent 58%,rgba(5,10,8,.7))}
@@ -278,7 +278,7 @@ h1 s.was{color:var(--muted);text-decoration-color:var(--signal);text-decoration-
 
       <div>
         <div class="vsl" id="vsl" role="region" aria-label="Video">
-          <video class="vsl-preview" src="vsl-preview.mp4?v=5" poster="vsl-poster.jpg?v=5" muted autoplay loop playsinline aria-hidden="true"></video>
+          <video class="vsl-preview" src="vsl-preview.mp4?v=6" poster="vsl-poster.jpg?v=6" muted autoplay loop playsinline aria-hidden="true"></video>
           <button type="button" class="vsl-cover" id="vsl-play" aria-label="Watch the 5-minute video with sound">
             <span class="vsl-badge"><b></b>MUTED PREVIEW</span>
             <span class="vsl-pill"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg></i>Click for sound <small>5:38</small></span>
@@ -490,7 +490,7 @@ h1 s.was{color:var(--muted);text-decoration-color:var(--signal);text-decoration-
     b.addEventListener('click', function(){
       var v = document.createElement('video');
       v.src = 'vsl.mp4';
-      v.poster = 'vsl-poster.jpg?v=5';
+      v.poster = 'vsl-poster.jpg?v=6';
       v.controls = true;
       v.playsInline = true;
       v.setAttribute('playsinline', '');
