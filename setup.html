@@ -94,8 +94,9 @@ footer a{color:inherit}
           <input type="text" id="name" autocomplete="name" placeholder="Mike Johnson">
           <span class="small">Callers see this name before they call you.</span>
         </label>
-        <label><span>Agency <span class="opt">(optional)</span></span>
-          <input type="text" id="agency" autocomplete="organization">
+        <label>Agency or IMO
+          <input type="text" id="agency" autocomplete="organization" placeholder="e.g. Family First Life">
+          <span class="small">Working solo? Enter your business name.</span>
         </label>
       </div>
       <label>Email for caller alerts
@@ -274,6 +275,7 @@ function collect(){
 
 function check(d){
   if (!d.name || d.name.indexOf(" ") === -1) return ["name", "Enter your full name, first and last."];
+  if (d.agency.length < 2) return ["agency", "Enter your agency, IMO, or business name."];
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return ["email", "Enter a valid email for caller alerts."];
   if (!d.pack) return ["pack", "Choose your free trial call or the pack you bought."];
   if (d.phone.length !== 10) return ["phone", "Enter a 10-digit phone number."];
@@ -322,12 +324,12 @@ function agentBlock(d){
 
 function record(d){
   return {
-    _subject: (d.pack === "Free trial call" ? "FREE CALL " : "") + "Agent setup: " + d.name + " (" + d.pack + ", " + d.lic.map(function(l){ return l.state; }).join(", ") + ")",
+    _subject: (d.pack === "Free trial call" ? "FREE CALL " : "") + "Agent setup: " + d.name + ", " + d.agency + " (" + d.pack + ", " + d.lic.map(function(l){ return l.state; }).join(", ") + ")",
     _replyto: d.email,
     _template: "table",
     _captcha: "false",
     name: d.name,
-    agency: d.agency || "(none)",
+    agency: d.agency,
     alert_email: d.email,
     pack: d.pack,
     call_phone: fmt(d.phone),
