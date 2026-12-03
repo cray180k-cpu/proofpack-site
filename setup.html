@@ -100,11 +100,12 @@ footer a{color:inherit}
       </div>
       <label>Email for caller alerts
         <input type="email" id="email" autocomplete="email" placeholder="you@agency.com">
-        <span class="small">Use the email from your checkout if you can. Each caller's details go here.</span>
+        <span class="small">If you bought a pack, use the email from checkout. Each caller's details go here.</span>
       </label>
-      <label>Which pack did you buy?
+      <label>What are you setting up?
         <select id="pack">
-          <option value="">Choose your pack</option>
+          <option value="">Choose one</option>
+          <option value="Free first call">My free first call (no payment)</option>
           <option value="10 calls">10 calls ($500)</option>
           <option value="25 calls">25 calls ($1,125)</option>
           <option value="50 calls">50 calls ($2,000)</option>
@@ -187,7 +188,7 @@ footer a{color:inherit}
     <p class="muted">We got your setup. Here's what happens next:</p>
     <ul class="ticks">
       <li>We review your setup and email your approval, usually within 1–2 hours. Reply only if something needs to change.</li>
-      <li>Your first calls arrive within 3 business days after that.</li>
+      <li id="doneFirst">Your first calls arrive within 3 business days after that.</li>
       <li>Before each call, you get an email with the caller's name, phone, state, age range and homeowner status.</li>
       <li>Add johnny@proofpack.store to your contacts, and check spam for your first caller alert.</li>
     </ul>
@@ -247,6 +248,11 @@ $("addState").addEventListener("click", function(){ addRow().focus(); });
 /* Prefill email from the link, e.g. setup.html?email=you@agency.com */
 var params = new URLSearchParams(location.search);
 if (params.get("email")) $("email").value = params.get("email");
+/* Free first call link: setup.html?offer=free */
+if (params.get("offer") === "free") {
+  $("pack").value = "Free first call";
+  document.querySelector("h1").textContent = "Set up your free call";
+}
 
 function collect(){
   var lic = [];
@@ -268,7 +274,7 @@ function collect(){
 function check(d){
   if (!d.name || d.name.indexOf(" ") === -1) return ["name", "Enter your full name, first and last."];
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return ["email", "Enter a valid email for caller alerts."];
-  if (!d.pack) return ["pack", "Choose the pack you bought."];
+  if (!d.pack) return ["pack", "Choose your free call or the pack you bought."];
   if (d.phone.length !== 10) return ["phone", "Enter a 10-digit phone number."];
   if (d.phone !== d.phone2) return ["phone2", "The two phone numbers don't match."];
   if (!/^\d{3,10}$/.test(d.npn)) return ["npn", "Enter your NPN (numbers only)."];
@@ -315,7 +321,7 @@ function agentBlock(d){
 
 function record(d){
   return {
-    _subject: "Agent setup: " + d.name + " (" + d.pack + ", " + d.lic.map(function(l){ return l.state; }).join(", ") + ")",
+    _subject: (d.pack === "Free first call" ? "FREE CALL " : "") + "Agent setup: " + d.name + " (" + d.pack + ", " + d.lic.map(function(l){ return l.state; }).join(", ") + ")",
     _replyto: d.email,
     _template: "table",
     _captcha: "false",
@@ -359,6 +365,7 @@ $("setupForm").addEventListener("submit", function(e){
     .then(function(ok){
       $("setupForm").hidden = true;
       window.scrollTo(0, 0);
+      if (d.pack === "Free first call") $("doneFirst").textContent = "Your free call arrives within 3 business days after that. If you like it, we'll send you the link for the 10-call pack, and your calls keep coming on this same setup.";
       if (ok) { $("done").hidden = false; return; }
       var body = Object.keys(rec).filter(function(k){ return k.charAt(0) !== "_" && k !== "agent_settings"; })
         .map(function(k){ return k.replace(/_/g, " ") + ": " + rec[k]; }).join("\n");
