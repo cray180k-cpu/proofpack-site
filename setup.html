@@ -105,7 +105,7 @@ footer a{color:inherit}
       <label>What are you setting up?
         <select id="pack">
           <option value="">Choose one</option>
-          <option value="Free first call">My free first call (no payment)</option>
+          <option value="Free trial call">Free trial call (no payment required)</option>
           <option value="10 calls">10 calls ($500)</option>
           <option value="25 calls">25 calls ($1,125)</option>
           <option value="50 calls">50 calls ($2,000)</option>
@@ -250,8 +250,9 @@ var params = new URLSearchParams(location.search);
 if (params.get("email")) $("email").value = params.get("email");
 /* Free first call link: setup.html?offer=free */
 if (params.get("offer") === "free") {
-  $("pack").value = "Free first call";
-  document.querySelector("h1").textContent = "Set up your free call";
+  $("pack").value = "Free trial call";
+  document.querySelector("h1").textContent = "Set up your free trial call";
+  document.querySelector(".card .muted").textContent = "No payment required. Tell us where the call should ring, where you're licensed, and when you take calls. We approve your setup by email, usually within 1–2 hours, and your trial call arrives within 3 business days after that.";
 }
 
 function collect(){
@@ -274,7 +275,7 @@ function collect(){
 function check(d){
   if (!d.name || d.name.indexOf(" ") === -1) return ["name", "Enter your full name, first and last."];
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return ["email", "Enter a valid email for caller alerts."];
-  if (!d.pack) return ["pack", "Choose your free call or the pack you bought."];
+  if (!d.pack) return ["pack", "Choose your free trial call or the pack you bought."];
   if (d.phone.length !== 10) return ["phone", "Enter a 10-digit phone number."];
   if (d.phone !== d.phone2) return ["phone2", "The two phone numbers don't match."];
   if (!/^\d{3,10}$/.test(d.npn)) return ["npn", "Enter your NPN (numbers only)."];
@@ -321,7 +322,7 @@ function agentBlock(d){
 
 function record(d){
   return {
-    _subject: (d.pack === "Free first call" ? "FREE CALL " : "") + "Agent setup: " + d.name + " (" + d.pack + ", " + d.lic.map(function(l){ return l.state; }).join(", ") + ")",
+    _subject: (d.pack === "Free trial call" ? "FREE CALL " : "") + "Agent setup: " + d.name + " (" + d.pack + ", " + d.lic.map(function(l){ return l.state; }).join(", ") + ")",
     _replyto: d.email,
     _template: "table",
     _captcha: "false",
@@ -365,7 +366,7 @@ $("setupForm").addEventListener("submit", function(e){
     .then(function(ok){
       $("setupForm").hidden = true;
       window.scrollTo(0, 0);
-      if (d.pack === "Free first call") $("doneFirst").textContent = "Your free call arrives within 3 business days after that. If you like it, we'll send you the link for the 10-call pack, and your calls keep coming on this same setup.";
+      if (d.pack === "Free trial call") $("doneFirst").textContent = "Your free trial call arrives within 3 business days after that. Nothing to pay. If you like it, we'll send you the link for a 10-call pack, and those calls come on this same setup.";
       if (ok) { $("done").hidden = false; return; }
       var body = Object.keys(rec).filter(function(k){ return k.charAt(0) !== "_" && k !== "agent_settings"; })
         .map(function(k){ return k.replace(/_/g, " ") + ": " + rec[k]; }).join("\n");
