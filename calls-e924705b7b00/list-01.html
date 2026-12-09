@@ -80,11 +80,11 @@ footer{padding:28px 16px 40px}
   <li><b>Open with them:</b> "Hey [name], it's Johnny. Saw you do mortgage protection out of [city]. Got 30 seconds?" <i>(No name: "Who does mortgage protection there?")</i></li>
   <li><b>Cost check:</b> "What do you pay for a lead?" · "Out of 10, how many do you actually talk to?" · "So you pay about $__ for each person you talk to." <i>(price × 10 ÷ how many)</i> · $25 &amp; 3 = $83 · $30 &amp; 3 = $100 · $40 &amp; 4 = $100. <i>Pause.</i></li>
   <li><b>The fix:</b> "With us you pay $50, and only when you really talk. The homeowner calls you. Under 2 minutes, it's free. Nobody else gets that caller."</li>
-  <li><b>Free call:</b> "I'll send you one free so you can see it. No card. What states are you in?" · "If it's good, are you open to 10 for $500?" <i>(No: "Want the cost math by email?")</i></li>
+  <li><b>Free call:</b> "I'll send you one free so you can see it. No card. What states are you in?" · "If it's good, are you open to 10 for $500?" <i>(No: "I made a one-page chart of what lead vendors charge. Want me to email it?" → tap <b>Callback</b>, get their email)</i></li>
   <li><b>Setup:</b> "I can fill the setup in with you right now, 2 minutes. Or I text you the link. Which is easier?"</li>
 </ol>
 <p class="note"><b>Voicemail:</b> "Hey [name], it's Johnny. Calling about mortgage protection callers in [state]. Call me back at [number]. Again, [number]."</p>
-<p class="note">When someone says yes, tap <b>Interested</b> on their card: a Copy text button shows up there.</p>
+<p class="note">Yes to the free call: tap <b>Interested</b> for the setup text. Yes to the scorecard: tap <b>Callback</b> for the email.</p>
 <p class="note">Gatekeeper: get the agent's name, direct line, and best time. Don't pitch them.</p>
 </details>
 
@@ -116,16 +116,32 @@ const localTime = z => {
 
 const yesText = first => `Hey ${first || 'there'}, Johnny with ProofPack. Here's the setup for your free live call (2 min, no card): https://proofpack.store/setup.html?offer=free
 Once it's in, a homeowner in your state calls you within 3 business days. Questions? Just text me.`;
+const SC_SUBJECT = 'the vendor chart';
+const scText = first => `Hi ${first || 'there'},
+Here's the one-page chart I mentioned: https://proofpack.store/scorecard.pdf
+It shows what 6 lead vendors charge, if leads are shared, and what they replace. There's a spot to work out what each talk really costs you.
+If you want to try a live call free, just reply with your states.
+Johnny, ProofPack
+
+Reply "no thanks" and I won't email again.`;
+// Callback cards get the scorecard email; Interested cards get the setup text.
+const msgText = (o, first) => o === 'Callback' ? scText(first) : yesText(first);
+const cpLabel = o => o === 'Callback' ? 'Copy email' : 'Copy text';
 
 function yesPanel(a, s) {
+  const sc = s.o === 'Callback';
+  const send = sc
+    ? `<a class="btn sms mail" href="mailto:?subject=${encodeURIComponent(SC_SUBJECT)}&body=${encodeURIComponent(scText(s.first))}">Open in email</a>`
+    : `<a class="btn sms" href="sms:+1${esc(a.d)}">Text this number</a>`;
   return `<div class="yes">
-    <label for="f-${esc(a.id)}">Their first name (for the text)</label>
+    ${sc ? '<p class="note" style="margin:0 0 6px">Said yes to the scorecard? Email it today.</p>' : ''}
+    <label for="f-${esc(a.id)}">Their first name (for the ${sc ? 'email' : 'text'})</label>
     <input id="f-${esc(a.id)}" class="first" autocomplete="off" autocapitalize="words" value="${esc(s.first || '')}" placeholder="First name">
     <div class="row">
-      <button type="button" class="btn cp">Copy text</button>
-      <a class="btn sms" href="sms:+1${esc(a.d)}">Text this number</a>
+      <button type="button" class="btn cp">${cpLabel(s.o)}</button>
+      ${send}
     </div>
-    <pre class="preview">${esc(yesText(s.first))}</pre>
+    <pre class="preview">${esc(msgText(s.o, s.first))}</pre>
   </div>`;
 }
 
@@ -140,7 +156,7 @@ function card(a) {
     <div class="meta">${a.c ? esc(a.c) + ', ' : ''}${esc(a.s)} · ${esc(a.t)} · fit ${esc(a.f)}${s.o ? ' · <b>' + esc(s.o) + '</b>' : ''}</div>
     <a class="call" href="tel:+1${esc(a.d)}">Call ${esc(a.p)}</a>
     <div class="outs">${outs}</div>
-    ${s.o === 'Interested' ? yesPanel(a, s) : ''}
+    ${s.o === 'Interested' || s.o === 'Callback' ? yesPanel(a, s) : ''}
     <textarea placeholder="Notes: name, best time, what they said" aria-label="Notes for ${esc(a.n)}">${esc(s.note || '')}</textarea>
     <div class="why more">${esc(a.w)}${site}</div>
   </article>`;
@@ -187,20 +203,25 @@ list.addEventListener('click', async e => {
   const cp = e.target.closest('.cp');
   if (!cp) return;
   const c = cp.closest('.card');
-  const text = yesText((state[c.dataset.id] || {}).first);
+  const st = state[c.dataset.id] || {};
+  const label = cpLabel(st.o);
+  const text = msgText(st.o, st.first);
   try { await navigator.clipboard.writeText(text); cp.textContent = 'Copied ✓'; }
   catch {
     const r = document.createRange(); r.selectNodeContents(c.querySelector('.preview'));
     const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
     cp.textContent = 'Tap Copy on the selection';
   }
-  setTimeout(() => { cp.textContent = 'Copy text'; }, 2500);
+  setTimeout(() => { cp.textContent = label; }, 2500);
 });
 list.addEventListener('input', e => {
   if (e.target.classList.contains('first')) {
     const c = e.target.closest('.card');
     (state[c.dataset.id] || (state[c.dataset.id] = {})).first = e.target.value.trim();
-    c.querySelector('.preview').textContent = yesText(state[c.dataset.id].first);
+    const st = state[c.dataset.id];
+    c.querySelector('.preview').textContent = msgText(st.o, st.first);
+    const m = c.querySelector('.mail');
+    if (m) m.href = 'mailto:?subject=' + encodeURIComponent(SC_SUBJECT) + '&body=' + encodeURIComponent(scText(st.first));
     save(); return;
   }
   if (e.target.tagName !== 'TEXTAREA') return;
