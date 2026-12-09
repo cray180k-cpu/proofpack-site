@@ -36,7 +36,7 @@ section{padding:0 16px}
 .blk h2{font-size:26px;font-stretch:112%;font-weight:800;margin:0;line-height:1.05}
 .blk span{font-size:14px;color:var(--mute);text-align:right}
 .card{border-bottom:1px solid var(--line);padding:16px 0}
-.card.done{opacity:.55}
+.card.done:not(.int){opacity:.55}
 .card.done .more{display:none}
 .nm{font-size:19px;font-weight:700;line-height:1.2;margin:0}
 .meta{font-size:14px;color:var(--mute);margin-top:2px}
@@ -48,6 +48,14 @@ section{padding:0 16px}
 .outs button[data-o=Interested][aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
 .outs button[data-o="Do not contact"][aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 textarea{display:block;width:100%;margin-top:8px;font:inherit;font-size:16px;min-height:44px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);resize:vertical}
+.yes{margin-top:10px;padding:12px;border:1.5px solid var(--ok);border-radius:12px}
+.yes label{display:block;font-size:14px;font-weight:700;margin-bottom:4px}
+.yes input{width:100%;font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.yes .row{display:flex;gap:8px;margin-top:8px}
+.yes .row>*{flex:1;display:flex;align-items:center;justify-content:center;text-align:center}
+.yes .cp{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:700}
+.yes .sms{text-decoration:none}
+.yes pre{white-space:pre-wrap;font:inherit;font-size:14px;color:var(--mute);margin:8px 0 0}
 .why{font-size:13px;color:var(--mute);margin-top:6px}
 .why a{color:inherit}
 .empty{padding:40px 16px;color:var(--mute);text-align:center}
@@ -75,6 +83,7 @@ footer{padding:28px 16px 40px}
   <li>"If we deliver what I just told you, is 10 for $500 something you'd do?" → yes: "Then it's easier to just show you. One call free, no card."</li>
   <li>"I'll text you a short setup form. Your call comes within three business days. Best number to text?"</li>
 </ol>
+<p class="note">When someone says yes, tap <b>Interested</b> on their card: a Copy text button shows up there.</p>
 <p class="note">Gatekeeper: get the agent's name, direct line, and best time. Don't pitch them.</p>
 </details>
 
@@ -104,17 +113,33 @@ const localTime = z => {
   try { return new Date().toLocaleTimeString('en-US', { timeZone: ZONES[z], hour: 'numeric', minute: '2-digit' }); } catch { return ''; }
 };
 
+const yesText = first => `Hey ${first || 'there'}, Johnny with ProofPack. Here's the setup for your free live call (2 min, no card): https://proofpack.store/setup.html?offer=free
+Once it's in, a homeowner in your state calls you within 3 business days. Questions? Just text me.`;
+
+function yesPanel(a, s) {
+  return `<div class="yes">
+    <label for="f-${esc(a.id)}">Their first name (for the text)</label>
+    <input id="f-${esc(a.id)}" class="first" autocomplete="off" autocapitalize="words" value="${esc(s.first || '')}" placeholder="First name">
+    <div class="row">
+      <button type="button" class="btn cp">Copy text</button>
+      <a class="btn sms" href="sms:+1${esc(a.d)}">Text this number</a>
+    </div>
+    <pre class="preview">${esc(yesText(s.first))}</pre>
+  </div>`;
+}
+
 function card(a) {
   const s = state[a.id] || {};
   const done = !!s.o;
   if (hideDone && done) return '';
   const outs = OUTCOMES.map(o => `<button type="button" data-o="${esc(o)}" aria-pressed="${s.o === o}">${esc(o)}</button>`).join('');
   const site = a.u ? ` · <a href="${esc(a.u)}" target="_blank" rel="noopener">website</a>` : '';
-  return `<article class="card${done ? ' done' : ''}" data-id="${esc(a.id)}">
+  return `<article class="card${done ? ' done' : ''}${s.o === 'Interested' ? ' int' : ''}" data-id="${esc(a.id)}">
     <p class="nm">${esc(a.n)}</p>
     <div class="meta">${esc(a.s)} · ${esc(a.t)} · fit ${esc(a.f)}${s.o ? ' · <b>' + esc(s.o) + '</b>' : ''}</div>
     <a class="call" href="tel:+1${esc(a.d)}">Call ${esc(a.p)}</a>
     <div class="outs">${outs}</div>
+    ${s.o === 'Interested' ? yesPanel(a, s) : ''}
     <textarea placeholder="Notes: name, best time, what they said" aria-label="Notes for ${esc(a.n)}">${esc(s.note || '')}</textarea>
     <div class="why more">${esc(a.w)}${site}</div>
   </article>`;
@@ -157,7 +182,26 @@ list.addEventListener('click', e => {
   s.at = new Date().toLocaleString('en-US');
   save(); render();
 });
+list.addEventListener('click', async e => {
+  const cp = e.target.closest('.cp');
+  if (!cp) return;
+  const c = cp.closest('.card');
+  const text = yesText((state[c.dataset.id] || {}).first);
+  try { await navigator.clipboard.writeText(text); cp.textContent = 'Copied ✓'; }
+  catch {
+    const r = document.createRange(); r.selectNodeContents(c.querySelector('.preview'));
+    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    cp.textContent = 'Tap Copy on the selection';
+  }
+  setTimeout(() => { cp.textContent = 'Copy text'; }, 2500);
+});
 list.addEventListener('input', e => {
+  if (e.target.classList.contains('first')) {
+    const c = e.target.closest('.card');
+    (state[c.dataset.id] || (state[c.dataset.id] = {})).first = e.target.value.trim();
+    c.querySelector('.preview').textContent = yesText(state[c.dataset.id].first);
+    save(); return;
+  }
   if (e.target.tagName !== 'TEXTAREA') return;
   const id = e.target.closest('.card').dataset.id;
   (state[id] || (state[id] = {})).note = e.target.value;
@@ -187,7 +231,7 @@ document.getElementById('copy').addEventListener('click', async () => {
 
 render();
 // Refresh the "now" clocks each minute, but never while you're typing a note.
-setInterval(() => { if (document.activeElement?.tagName !== 'TEXTAREA') render(); }, 60000);
+setInterval(() => { if (!['TEXTAREA', 'INPUT'].includes(document.activeElement?.tagName)) render(); }, 60000);
 }
 </script>
 </body>
