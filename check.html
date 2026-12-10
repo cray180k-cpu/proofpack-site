@@ -296,6 +296,7 @@ function licenseText(state){
   var parts = [];
   var num = (AGENT.licenses || {})[state];
   if (num) parts.push("Licensed in " + stateName(state) + " · License #" + num);
+  else if ((AGENT.states || []).indexOf(state) !== -1) parts.push("Licensed in " + stateName(state));
   if (AGENT.npn) parts.push("NPN " + AGENT.npn);
   return parts.join(" · ");
 }
