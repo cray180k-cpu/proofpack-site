@@ -218,8 +218,9 @@ var AGENT = {
     timeZone: "America/New_York",// America/New_York, America/Chicago, America/Denver, America/Los_Angeles
     zoneLabel: "Eastern",
     days: [1, 2, 3, 4, 5],       // 0 = Sunday ... 6 = Saturday
-    start: 9,                    // 9 = 9am (24-hour clock)
-    end: 18                      // 18 = 6pm
+    start: 9,                    // 9 = 9am (24-hour clock), used when "hours" is missing
+    end: 18,                     // 18 = 6pm
+    hours: null                  // optional per-day hours, e.g. {"1":[8.5,20],"6":[8.5,12]} (8.5 = 8:30am)
   }
 };
 var NOTIFY_EMAIL = "johnny@proofpack.store"; // where each sign-up is emailed (via FormSubmit)
@@ -237,39 +238,53 @@ data.source = params.get("v") || params.get("src") || "";
 var FIRST = AGENT.name.split(" ")[0];
 
 function fmt(p){ return "(" + p.slice(0,3) + ") " + p.slice(3,6) + "-" + p.slice(6); }
-function hourLabel(h){ var s = h % 12 === 0 ? 12 : h % 12; return s + (h < 12 ? "am" : "pm"); }
+function hourLabel(h){ var hh = Math.floor(h), m = Math.round((h - hh) * 60), s = hh % 12 === 0 ? 12 : hh % 12; return s + (m ? ":" + (m < 10 ? "0" : "") + m : "") + (hh < 12 || hh === 24 ? "am" : "pm"); }
+/* Hours for one day: [start, end] in decimal hours, or null if the agent is off that day */
+function daySpan(day){
+  var s = AGENT.schedule;
+  if (s.hours) return s.hours[day] || s.hours[String(day)] || null;
+  return s.days.indexOf(day) !== -1 ? [s.start, s.end] : null;
+}
 
 /* ---- Agent hours ---- */
 function agentNow(date){
-  var parts = new Intl.DateTimeFormat("en-US", { timeZone: AGENT.schedule.timeZone, weekday: "short", hour: "numeric", hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric" }).formatToParts(date);
+  var parts = new Intl.DateTimeFormat("en-US", { timeZone: AGENT.schedule.timeZone, weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric" }).formatToParts(date);
   var o = {}; parts.forEach(function(p){ o[p.type] = p.value; });
-  return { day: DAY_SHORT.indexOf(o.weekday), hour: parseInt(o.hour, 10) % 24, ymd: o.year + "-" + o.month + "-" + o.day };
+  return { day: DAY_SHORT.indexOf(o.weekday), hour: parseInt(o.hour, 10) % 24, t: (parseInt(o.hour, 10) % 24) + parseInt(o.minute, 10) / 60, ymd: o.year + "-" + o.month + "-" + o.day };
 }
 function isOpen(date){
   var forced = window.PREVIEW_HOURS || params.get("hours");
   if (forced === "open") return true;
   if (forced === "closed") return false;
   var n = agentNow(date);
-  return AGENT.schedule.days.indexOf(n.day) !== -1 && n.hour >= AGENT.schedule.start && n.hour < AGENT.schedule.end;
+  var sp = daySpan(n.day);
+  return !!sp && n.t >= sp[0] && n.t < sp[1];
 }
 function nextOpening(date){
   var today = agentNow(date);
-  for (var i = 0; i < 24 * 8; i++){
-    var t = new Date(date.getTime() + i * 3600000);
-    var n = agentNow(t);
-    if (AGENT.schedule.days.indexOf(n.day) !== -1 && n.hour === AGENT.schedule.start){
+  for (var i = 0; i < 48 * 8; i++){
+    var t = new Date(date.getTime() + i * 1800000);
+    var n = agentNow(t), sp = daySpan(n.day);
+    if (sp && n.t >= sp[0] && n.t < sp[0] + 0.5){
       var tomorrow = agentNow(new Date(date.getTime() + 86400000));
       var dayWord = n.ymd === today.ymd ? "today" : (n.ymd === tomorrow.ymd ? "tomorrow" : DAY_NAMES[n.day]);
-      return dayWord + " after " + hourLabel(AGENT.schedule.start) + " " + AGENT.schedule.zoneLabel;
+      return dayWord + " after " + hourLabel(sp[0]) + " " + AGENT.schedule.zoneLabel;
     }
   }
   return "soon";
 }
 function hoursText(){
-  var d = AGENT.schedule.days.slice().sort();
-  var contiguous = d.every(function(v, i){ return i === 0 || v === d[i-1] + 1; });
-  var days = contiguous && d.length > 2 ? DAY_SHORT[d[0]] + "–" + DAY_SHORT[d[d.length-1]] : d.map(function(x){ return DAY_SHORT[x]; }).join(", ");
-  return days + ", " + hourLabel(AGENT.schedule.start) + "–" + hourLabel(AGENT.schedule.end) + " " + AGENT.schedule.zoneLabel;
+  var order = [1,2,3,4,5,6,0], groups = [];
+  order.forEach(function(day){
+    var h = daySpan(day); if (!h) return;
+    var key = h[0] + "-" + h[1], g = groups[groups.length - 1];
+    if (g && g.key === key && order.indexOf(day) === order.indexOf(g.last) + 1) { g.last = day; g.n++; }
+    else groups.push({ key: key, first: day, last: day, n: 1, h: h });
+  });
+  return groups.map(function(g){
+    var dn = g.n === 1 ? DAY_SHORT[g.first] : g.n === 2 ? DAY_SHORT[g.first] + ", " + DAY_SHORT[g.last] : DAY_SHORT[g.first] + "–" + DAY_SHORT[g.last];
+    return dn + " " + hourLabel(g.h[0]) + "–" + hourLabel(g.h[1]);
+  }).join(", ") + " " + AGENT.schedule.zoneLabel;
 }
 
 /* ---- Consent ---- */

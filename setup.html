@@ -56,6 +56,10 @@ select:focus-visible,input:focus-visible,textarea:focus-visible,.btn:focus-visib
 #licRows{display:grid;gap:8px}
 .link{all:unset;cursor:pointer;color:var(--accent);font-weight:600;font-size:15px;justify-self:start}
 .days{display:flex;flex-wrap:wrap;gap:8px}
+.sched{display:grid;gap:8px}
+.srow{display:grid;grid-template-columns:76px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center}
+.srow .off{grid-column:2 / 4;color:var(--muted);font-size:14px;padding:12px 2px}
+.srow select[hidden]{display:none}
 .day{position:relative}
 .day input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .day span{display:block;padding:9px 14px;border:1.5px solid var(--line);border-radius:99px;font-weight:600;font-size:14px;cursor:pointer;user-select:none}
@@ -155,13 +159,11 @@ footer a{color:inherit}
           <option value="Pacific/Honolulu|Hawaii">Hawaii</option>
         </select>
       </label>
-      <div class="label">Days
-        <div class="days" id="days"></div>
+      <div class="label">Days and hours
+        <span class="small">Tap a day to turn it on or off. Each day can have its own hours.</span>
       </div>
-      <div class="row2">
-        <label>Start time <select id="start"></select></label>
-        <label>End time <select id="end"></select></label>
-      </div>
+      <div class="sched" id="days"></div>
+      <button type="button" class="link" id="copyHours">Copy the first day's hours to every day that's on</button>
       <label><span>Daily limit <span class="opt">(optional)</span></span>
         <input type="number" id="limit" min="1" max="50" inputmode="numeric" placeholder="No limit">
         <span class="small">The most calls you want in one day. Leave empty for no limit.</span>
@@ -213,21 +215,35 @@ var STATES = [["AL","Alabama"],["AK","Alaska"],["AZ","Arizona"],["AR","Arkansas"
 var DAY_SHORT = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 var DAY_ORDER = [1,2,3,4,5,6,0];
 function $(id){ return document.getElementById(id); }
-function hourLabel(h){ var s = h % 12 === 0 ? 12 : h % 12; return s + (h < 12 || h === 24 ? "am" : "pm"); }
+function hourLabel(h){ var hh = Math.floor(h), m = Math.round((h - hh) * 60), s = hh % 12 === 0 ? 12 : hh % 12; return s + (m ? ":" + (m < 10 ? "0" : "") + m : "") + (hh < 12 || hh === 24 ? "am" : "pm"); }
 function digits(v){ return v.replace(/\D/g, ""); }
 function readPhone(id){ return digits($(id).value).replace(/^1(?=\d{10}$)/, ""); }
 function fmt(p){ return "(" + p.slice(0,3) + ") " + p.slice(3,6) + "-" + p.slice(6); }
 
-/* Days: Mon–Fri on by default */
+/* Days and hours: one row per day, half-hour steps, Mon–Fri 9am–6pm on by default */
+function timeOptions(sel, from, to, pick){
+  for (var t = from; t <= to; t += 0.5) sel.add(new Option(t === 24 ? "12am (midnight)" : hourLabel(t), t, false, t === pick));
+}
+function syncRow(row){
+  var on = row.querySelector("input").checked;
+  row.querySelectorAll("select").forEach(function(x){ x.hidden = !on; });
+  row.querySelector(".off").hidden = on;
+}
 DAY_ORDER.forEach(function(d){
-  var l = document.createElement("label"); l.className = "day";
-  l.innerHTML = '<input type="checkbox" value="' + d + '"' + (d >= 1 && d <= 5 ? " checked" : "") + '><span>' + DAY_SHORT[d] + '</span>';
-  $("days").appendChild(l);
+  var row = document.createElement("div"); row.className = "srow"; row.dataset.day = d;
+  row.innerHTML = '<label class="day"><input type="checkbox" value="' + d + '"' + (d >= 1 && d <= 5 ? " checked" : "") + '><span>' + DAY_SHORT[d] + '</span></label>' +
+    '<select class="st" aria-label="' + DAY_SHORT[d] + ' start time"></select><select class="en" aria-label="' + DAY_SHORT[d] + ' end time"></select><span class="off">Off</span>';
+  timeOptions(row.querySelector(".st"), 6, 23.5, 9);
+  timeOptions(row.querySelector(".en"), 6.5, 24, 18);
+  row.querySelector("input").addEventListener("change", function(){ syncRow(row); });
+  $("days").appendChild(row); syncRow(row);
 });
-
-/* Hours: 6am to midnight, default 9am–6pm */
-for (var h = 6; h <= 23; h++) $("start").add(new Option(hourLabel(h), h, false, h === 9));
-for (var h2 = 7; h2 <= 24; h2++) $("end").add(new Option(h2 === 24 ? "12am (midnight)" : hourLabel(h2), h2, false, h2 === 18));
+$("copyHours").addEventListener("click", function(){
+  var rows = [].slice.call($("days").querySelectorAll(".srow")).filter(function(r){ return r.querySelector("input").checked; });
+  if (!rows.length) return;
+  var st = rows[0].querySelector(".st").value, en = rows[0].querySelector(".en").value;
+  rows.forEach(function(r){ r.querySelector(".st").value = st; r.querySelector(".en").value = en; });
+});
 
 /* License rows */
 function addRow(){
@@ -260,14 +276,18 @@ function collect(){
     var s = r.querySelector("select").value;
     if (s) lic.push({ state: s });
   });
-  var days = [];
-  $("days").querySelectorAll("input:checked").forEach(function(c){ days.push(+c.value); });
+  var days = [], hours = {};
+  $("days").querySelectorAll(".srow").forEach(function(r){
+    if (!r.querySelector("input").checked) return;
+    var dd = +r.dataset.day; days.push(dd);
+    hours[dd] = [+r.querySelector(".st").value, +r.querySelector(".en").value];
+  });
   var tz = $("tz").value.split("|");
   return {
     name: $("name").value.trim(), agency: $("agency").value.trim(), email: $("email").value.trim(),
     pack: $("pack").value, phone: readPhone("phone"), phone2: readPhone("phone2"),
     npn: $("npn").value.trim(), lic: lic, tzId: tz[0], tzLabel: tz[1], days: days,
-    start: +$("start").value, end: +$("end").value, limit: $("limit").value.trim(), notes: $("notes").value.trim()
+    hours: hours, limit: $("limit").value.trim(), notes: $("notes").value.trim()
   };
 }
 
@@ -286,7 +306,10 @@ function check(d){
     seen[d.lic[i].state] = 1;
   }
   if (!d.days.length) return ["days", "Pick at least one day."];
-  if (d.end <= d.start) return ["end", "End time has to be after start time."];
+  for (var k = 0; k < d.days.length; k++){
+    var hh = d.hours[d.days[k]];
+    if (hh[1] <= hh[0]) return ["days", DAY_SHORT[d.days[k]] + ": end time has to be after start time."];
+  }
   if (d.limit && !(+d.limit >= 1)) return ["limit", "Daily limit should be 1 or more, or empty."];
   if (!$("agreeLicense").checked) return ["agreeLicense", "Confirm your licenses are active."];
   if (!$("agreeTerms").checked) return ["agreeTerms", "Agree to the terms to continue."];
@@ -296,7 +319,19 @@ function check(d){
 function daysText(days){
   return DAY_ORDER.filter(function(d){ return days.indexOf(d) !== -1; }).map(function(d){ return DAY_SHORT[d]; }).join(", ");
 }
-function hoursText(d){ return daysText(d.days) + ", " + hourLabel(d.start) + "–" + hourLabel(d.end) + " " + d.tzLabel; }
+function hoursText(d){
+  var groups = [];
+  DAY_ORDER.forEach(function(day){
+    var h = d.hours[day]; if (!h) return;
+    var key = h[0] + "-" + h[1], g = groups[groups.length - 1];
+    if (g && g.key === key && DAY_ORDER.indexOf(day) === DAY_ORDER.indexOf(g.last) + 1) { g.last = day; g.n++; }
+    else groups.push({ key: key, first: day, last: day, n: 1, h: h });
+  });
+  return groups.map(function(g){
+    var dn = g.n === 1 ? DAY_SHORT[g.first] : g.n === 2 ? DAY_SHORT[g.first] + ", " + DAY_SHORT[g.last] : DAY_SHORT[g.first] + "–" + DAY_SHORT[g.last];
+    return dn + " " + hourLabel(g.h[0]) + "–" + hourLabel(g.h[1]);
+  }).join(", ") + " " + d.tzLabel;
+}
 
 /* Ready-to-paste block for the AGENT settings in check.html */
 function agentBlock(d){
@@ -312,8 +347,7 @@ function agentBlock(d){
     '    timeZone: "' + d.tzId + '",\n' +
     '    zoneLabel: "' + d.tzLabel + '",\n' +
     '    days: ' + JSON.stringify(d.days.slice().sort()) + ',\n' +
-    '    start: ' + d.start + ',\n' +
-    '    end: ' + d.end + '\n' +
+    '    hours: ' + JSON.stringify(d.hours) + '\n' +
     '  }\n' +
     '};';
 }
