@@ -212,6 +212,20 @@ footer a{color:inherit}
 
 <script>
 var NOTIFY_EMAIL = "johnny@proofpack.store";
+/* Web3Forms (fast). Public key by design: it only lets this form send to the inbox set in Web3Forms. FormSubmit is the backup. */
+var W3F_KEY = "7bb06b59-f3b4-45f8-a0fc-0b8d1e8841f1";
+function sendWeb3Forms(rec){
+  var body = { access_key: W3F_KEY, subject: rec._subject, replyto: rec._replyto, from_name: "ProofPack setup" };
+  Object.keys(rec).forEach(function(k){ if (k.charAt(0) !== "_") body[k] = rec[k]; });
+  return fetch("https://api.web3forms.com/submit", {
+    method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(body)
+  }).then(function(r){ return r.json().then(function(j){ return r.ok && j.success === true; }); }).catch(function(){ return false; });
+}
+function sendFormSubmit(rec){
+  return fetch("https://formsubmit.co/ajax/" + NOTIFY_EMAIL, {
+    method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(rec)
+  }).then(function(r){ return r.json().then(function(j){ return r.ok && String(j.success) === "true"; }); }).catch(function(){ return false; });
+}
 var STATES = [["AL","Alabama"],["AK","Alaska"],["AZ","Arizona"],["AR","Arkansas"],["CA","California"],["CO","Colorado"],["CT","Connecticut"],["DE","Delaware"],["DC","District of Columbia"],["FL","Florida"],["GA","Georgia"],["HI","Hawaii"],["ID","Idaho"],["IL","Illinois"],["IN","Indiana"],["IA","Iowa"],["KS","Kansas"],["KY","Kentucky"],["LA","Louisiana"],["ME","Maine"],["MD","Maryland"],["MA","Massachusetts"],["MI","Michigan"],["MN","Minnesota"],["MS","Mississippi"],["MO","Missouri"],["MT","Montana"],["NE","Nebraska"],["NV","Nevada"],["NH","New Hampshire"],["NJ","New Jersey"],["NM","New Mexico"],["NY","New York"],["NC","North Carolina"],["ND","North Dakota"],["OH","Ohio"],["OK","Oklahoma"],["OR","Oregon"],["PA","Pennsylvania"],["RI","Rhode Island"],["SC","South Carolina"],["SD","South Dakota"],["TN","Tennessee"],["TX","Texas"],["UT","Utah"],["VT","Vermont"],["VA","Virginia"],["WA","Washington"],["WV","West Virginia"],["WI","Wisconsin"],["WY","Wyoming"]];
 var DAY_SHORT = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 var DAY_ORDER = [1,2,3,4,5,6,0];
@@ -393,12 +407,8 @@ $("setupForm").addEventListener("submit", function(e){
   var slowTimer = setTimeout(function(){ btn.textContent = "Still sending…"; $("slowNote").hidden = false; }, 4000);
   var rec = record(d);
 
-  fetch("https://formsubmit.co/ajax/" + NOTIFY_EMAIL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "Accept": "application/json" },
-    body: JSON.stringify(rec)
-  }).then(function(r){ return r.json().then(function(j){ return r.ok && String(j.success) === "true"; }); })
-    .catch(function(){ return false; })
+  sendWeb3Forms(rec)
+    .then(function(ok){ return ok || sendFormSubmit(rec); })
     .then(function(ok){
       clearTimeout(slowTimer); $("slowNote").hidden = true;
       $("setupForm").hidden = true;
