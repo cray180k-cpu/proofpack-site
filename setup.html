@@ -180,6 +180,7 @@ footer a{color:inherit}
       <label class="check"><input type="checkbox" id="agreeTerms"><span>I agree to the <a href="terms.html" target="_blank">Terms of Service</a> and the <a href="refund.html" target="_blank">Replacement &amp; Refund Policy</a> for my free call and any pack I buy.</span></label>
       <p class="err" id="formErr" role="alert" hidden></p>
       <button class="btn" id="submitBtn" type="submit">Send my setup</button>
+      <p class="small" id="slowNote" role="status" hidden>Still sending. This can take up to a minute. Please keep this page open and don't tap Send again.</p>
       <p class="small">Questions? Email <a href="mailto:johnny@proofpack.store">johnny@proofpack.store</a>.</p>
     </div>
   </form>
@@ -389,6 +390,7 @@ $("setupForm").addEventListener("submit", function(e){
   }
   err.hidden = true;
   var btn = $("submitBtn"); btn.disabled = true; btn.textContent = "Sending…";
+  var slowTimer = setTimeout(function(){ btn.textContent = "Still sending…"; $("slowNote").hidden = false; }, 4000);
   var rec = record(d);
 
   fetch("https://formsubmit.co/ajax/" + NOTIFY_EMAIL, {
@@ -398,6 +400,7 @@ $("setupForm").addEventListener("submit", function(e){
   }).then(function(r){ return r.json().then(function(j){ return r.ok && String(j.success) === "true"; }); })
     .catch(function(){ return false; })
     .then(function(ok){
+      clearTimeout(slowTimer); $("slowNote").hidden = true;
       $("setupForm").hidden = true;
       window.scrollTo(0, 0);
       if (d.pack === "Free trial call") $("doneFirst").textContent = "Your free trial call arrives within 3 business days after that. Nothing to pay. If you like it, we'll send you the link for a 10-call pack, and those calls come on this same setup.";
