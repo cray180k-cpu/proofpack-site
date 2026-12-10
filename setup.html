@@ -183,6 +183,16 @@ footer a{color:inherit}
     </div>
   </form>
 
+  <!-- Fill-for-them: link to send the agent -->
+  <div class="card" id="linkCard" hidden>
+    <h1>Send this to the agent</h1>
+    <p class="muted">Their setup is filled in. They open the link, check it, tick the two boxes themselves, and tap Send. Nothing is submitted until they do.</p>
+    <textarea id="linkMsg" readonly aria-label="Text to send" style="min-height:150px"></textarea>
+    <button type="button" class="btn" id="copyLink">Copy text</button>
+    <p class="small">Text it from your phone or email it. Then stay on the line for 20 seconds while they tick and send.</p>
+    <button type="button" class="link" id="editAgain">← Back to the form</button>
+  </div>
+
   <!-- Done -->
   <div class="card" id="done" hidden>
     <h1>You're all set up</h1>
@@ -256,6 +266,43 @@ if (params.get("offer") === "free") {
   document.querySelector(".card .muted").textContent = "No payment required. Tell us where the call should ring, where you're licensed, and when you take calls. We approve your setup by email, usually within 1–2 hours, and your trial call arrives within 3 business days after that.";
 }
 
+/* Fill-for-them mode.
+   Johnny opens setup.html?offer=free&fill=1, fills it in on the call, and gets a link
+   (data in the #hash, never sent to a server) to text the agent. The agent opens it,
+   reviews everything, ticks the agreement boxes on their own device, and sends. */
+var FILL_MODE = params.get("fill") === "1";
+var PREFILLED = false;
+function enc(o){ return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
+function dec(t){ t = t.replace(/-/g,"+").replace(/_/g,"/"); while (t.length % 4) t += "="; return JSON.parse(decodeURIComponent(escape(atob(t)))); }
+function fillFrom(d){
+  $("name").value = d.name || ""; $("agency").value = d.agency || ""; $("email").value = d.email || "";
+  if (d.pack) $("pack").value = d.pack;
+  if (d.phone) { $("phone").value = fmt(d.phone); $("phone2").value = fmt(d.phone); }
+  $("npn").value = d.npn || "";
+  $("licRows").innerHTML = "";
+  (d.lic && d.lic.length ? d.lic : [{}]).forEach(function(l){
+    var sel = addRow(); sel.value = l.state || ""; sel.parentNode.querySelector("input").value = l.license || "";
+  });
+  if (d.tzId) { var o = [].slice.call($("tz").options).filter(function(x){ return x.value.indexOf(d.tzId + "|") === 0; })[0]; if (o) $("tz").value = o.value; }
+  if (d.days) $("days").querySelectorAll("input").forEach(function(c){ c.checked = d.days.indexOf(+c.value) !== -1; });
+  if (d.start) $("start").value = d.start; if (d.end) $("end").value = d.end;
+  $("limit").value = d.limit || ""; $("notes").value = d.notes || "";
+}
+(function(){
+  var m = location.hash.match(/^#d=([A-Za-z0-9_-]+)$/);
+  if (!m) return;
+  try { fillFrom(dec(m[1])); PREFILLED = true; } catch (err) { return; }
+  var b = document.createElement("div"); b.className = "card"; b.id = "prefillNote";
+  b.innerHTML = "<h2 style=\"margin:0 0 6px\">Johnny filled this in from your call</h2><p class=\"muted\" style=\"margin:0\">Check that everything is right and fix anything that isn't. Then tick the two boxes at the bottom and tap <b>Send my setup</b>.</p>";
+  $("setupForm").insertBefore(b, $("setupForm").firstChild);
+})();
+if (FILL_MODE) {
+  document.querySelector("h1").textContent = "Fill in for the agent (on the call)";
+  document.querySelector(".card .muted").textContent = "You fill this in while you talk. You don't submit it: you get a link to text them, and they tick the agreement boxes and send it themselves.";
+  $("agreeLicense").closest("label").hidden = true; $("agreeTerms").closest("label").hidden = true;
+  $("submitBtn").textContent = "Make the agent's link";
+}
+
 function collect(){
   var lic = [];
   $("licRows").querySelectorAll(".lic").forEach(function(r){
@@ -292,6 +339,7 @@ function check(d){
   if (!d.days.length) return ["days", "Pick at least one day."];
   if (d.end <= d.start) return ["end", "End time has to be after start time."];
   if (d.limit && !(+d.limit >= 1)) return ["limit", "Daily limit should be 1 or more, or empty."];
+  if (FILL_MODE) return null;
   if (!$("agreeLicense").checked) return ["agreeLicense", "Confirm your licenses are active."];
   if (!$("agreeTerms").checked) return ["agreeTerms", "Agree to the terms to continue."];
   return null;
@@ -342,6 +390,7 @@ function record(d){
     agreed_terms: "Yes: Terms of Service and Replacement & Refund Policy",
     terms_version: "Terms of Service and Replacement & Refund Policy effective December 9, 2026 (proofpack.store/terms.html, proofpack.store/refund.html)",
     browser: navigator.userAgent,
+    filled_in_by: PREFILLED ? "ProofPack filled in the details on the phone; the agent reviewed them and ticked both agreement boxes on their own device" : "Agent",
     agent_settings: agentBlock(d),
     submitted_at: new Date().toString(),
     page: location.href
@@ -358,6 +407,15 @@ $("setupForm").addEventListener("submit", function(e){
     return;
   }
   err.hidden = true;
+  if (FILL_MODE) {
+    var data = { name: d.name, agency: d.agency, email: d.email, pack: d.pack, phone: d.phone, npn: d.npn, lic: d.lic,
+      tzId: d.tzId, days: d.days, start: d.start, end: d.end, limit: d.limit, notes: d.notes };
+    var url = location.origin + location.pathname + "?offer=" + (d.pack === "Free trial call" ? "free" : "pack") + "#d=" + enc(data);
+    var first = d.name.split(" ")[0];
+    $("linkMsg").value = "Hey " + first + ", Johnny with ProofPack. Here's your setup, already filled in from our call. Check it, tick the 2 boxes at the bottom, and tap Send:\n" + url;
+    $("setupForm").hidden = true; $("linkCard").hidden = false; window.scrollTo(0, 0);
+    return;
+  }
   var btn = $("submitBtn"); btn.disabled = true; btn.textContent = "Sending…";
   var rec = record(d);
 
@@ -378,6 +436,14 @@ $("setupForm").addEventListener("submit", function(e){
       $("failed").hidden = false;
     });
 });
+
+$("copyLink").addEventListener("click", function(){
+  var t = $("linkMsg"), b = $("copyLink");
+  (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(function(){ b.textContent = "Copied ✓"; },
+    function(){ t.select(); b.textContent = "Selected: press Ctrl+C"; });
+  setTimeout(function(){ b.textContent = "Copy text"; }, 2500);
+});
+$("editAgain").addEventListener("click", function(){ $("linkCard").hidden = true; $("setupForm").hidden = false; });
 </script>
 </body>
 </html>
