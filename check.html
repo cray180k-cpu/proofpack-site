@@ -407,30 +407,30 @@ document.getElementById("contactForm").addEventListener("submit", function(e){
   var now = new Date();
   var open = isOpen(now);
   var next = open ? "" : nextOpening(now);
-  var subjectTail = " (" + data.state + ", age " + data.age + ")";
 
-  send({
-    _subject: (open ? name + " is about to call you" + subjectTail : "CALL BACK " + next + ": " + name + " signed up after hours" + subjectTail) + " for " + AGENT.name,
+  var when = now.toLocaleString("en-US", { timeZone: AGENT.schedule.timeZone, weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " " + AGENT.schedule.zoneLabel;
+  var rec = {
+    _subject: open ? "Live caller: " + name + " is calling you now (" + data.state + ", age " + data.age + ")"
+                   : "Call back " + next + ": " + name + " (" + data.state + ", age " + data.age + ")",
     _cc: AGENT.email,
     _template: "table",
-    _captcha: "false",
-    status: open ? "Calling now" : "Signed up after hours. Call them " + next + ".",
-    first_name: name,
-    phone: fmt(phone),
-    state: data.state,
-    homeowner: data.homeowner,
-    age_range: data.age,
-    video: document.getElementById("video").value.trim() || data.source || "(not given)",
-    agent: AGENT.name,
-    agent_phone: fmt(AGENT.phone),
-    agent_email: AGENT.email,
-    agent_plan: AGENT.plan || "",
-    agent_license: licenseText(data.state) || "(not set)",
-    consent: "Yes",
-    consent_text: document.getElementById("consentText").textContent,
-    submitted_at: now.toString(),
-    page: location.href
-  }, function(){
+    _captcha: "false"
+  };
+  rec["What to do"] = open
+    ? name + " is calling you now from " + fmt(phone) + ". Answer it, or call them back within 15 minutes. They're expecting you."
+    : name + " signed up after your hours. Call them " + next + " at " + fmt(phone) + ".";
+  rec["Name"] = name;
+  rec["Phone"] = fmt(phone);
+  rec["State"] = stateName(data.state);
+  rec["Homeowner"] = data.homeowner;
+  rec["Age"] = data.age;
+  var src = document.getElementById("video").value.trim() || data.source;
+  if (src) rec["Came from"] = src;
+  rec["Agent"] = AGENT.name + " · " + (licenseText(data.state) || "license not set");
+  rec["Consent"] = "Yes. " + name + " checked the box agreeing to be contacted by " + AGENT.name + " at this number (wording below).";
+  rec["Consent wording"] = document.getElementById("consentText").textContent;
+  rec["Submitted"] = when;
+  send(rec, function(){
     document.querySelectorAll(".js-title").forEach(function(el){ el.textContent = "You're all set, " + name + "."; });
     document.getElementById("nextOpen").textContent = next;
     var lic = licenseText(data.state);
