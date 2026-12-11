@@ -215,20 +215,21 @@ footer a{color:inherit}
 var AGENTS = [
   {
     key: "alex", active: true, plan: "Free trial call",
-    name: "Alex Navarrete", phone: "5702934102", email: "alexnav.insurance@gmail.com",
+    name: "Alex Navarrete", phone: "5702934102",
     npn: "21538685", states: ["PA", "LA"], licenses: {},
     schedule: { timeZone: "America/New_York", zoneLabel: "Eastern",
       hours: {"1":[8.5,20],"2":[8.5,20],"3":[8.5,20],"4":[8.5,20],"5":[8.5,20],"6":[8.5,12]} }
   },
   {
     key: "fred", active: true, plan: "Free trial call",
-    name: "Frederick Heiser", phone: "7245624098", email: "frederick.heiser11@gmail.com",
+    name: "Frederick Heiser", phone: "7245624098",
     npn: "22193256", states: ["PA"], licenses: {},
     schedule: { timeZone: "America/New_York", zoneLabel: "Eastern",
       hours: {"0":[8,21],"1":[8,21],"2":[8,21],"3":[8,21],"4":[8,21],"5":[8,21],"6":[8,21]} }
   }
 ];
-var NOTIFY_EMAIL = "johnny@proofpack.store"; // every sign-up is emailed here, with the matched agent on CC (via FormSubmit)
+var NOTIFY_EMAIL = "johnny@proofpack.store"; // every sign-up is emailed here only; Johnny forwards each alert to the agent
+var W3F_KEY = "7bb06b59-f3b4-45f8-a0fc-0b8d1e8841f1"; // Web3Forms (fast); FormSubmit is the backup
 var AGENT = { name: "", phone: "", email: "", npn: "", states: [], licenses: {}, schedule: { timeZone: "America/New_York", zoneLabel: "Eastern", hours: {} } };
 /* ================================================ */
 
@@ -377,15 +378,24 @@ document.getElementById("stateNext").addEventListener("click", function(){
 });
 
 /* ---- Sending (never blocks the homeowner if the email service is slow) ---- */
+function sendWeb3Forms(record){
+  var body = { access_key: W3F_KEY, subject: record._subject, from_name: "ProofPack caller alert" };
+  Object.keys(record).forEach(function(k){ if (k.charAt(0) !== "_") body[k] = record[k]; });
+  return fetch("https://api.web3forms.com/submit", {
+    method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify(body), keepalive: true
+  }).then(function(r){ return r.json().then(function(j){ return r.ok && j.success === true; }); }).catch(function(){ return false; });
+}
+function sendFormSubmit(record){
+  return fetch("https://formsubmit.co/ajax/" + NOTIFY_EMAIL, {
+    method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify(record), keepalive: true
+  }).then(function(){ return true; }).catch(function(){ return false; });
+}
 function send(record, then){
   var finished = false;
   var timer = setTimeout(function(){ if (!finished) { finished = true; then(); } }, 4000);
-  fetch("https://formsubmit.co/ajax/" + NOTIFY_EMAIL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "Accept": "application/json" },
-    body: JSON.stringify(record),
-    keepalive: true
-  }).catch(function(){}).then(function(){
+  sendWeb3Forms(record).then(function(ok){ return ok || sendFormSubmit(record); }).then(function(){
     if (!finished) { finished = true; clearTimeout(timer); then(); }
   });
 }
@@ -412,7 +422,6 @@ document.getElementById("contactForm").addEventListener("submit", function(e){
   var rec = {
     _subject: open ? "Live caller: " + name + " is calling you now (" + data.state + ", age " + data.age + ")"
                    : "Call back " + next + ": " + name + " (" + data.state + ", age " + data.age + ")",
-    _cc: AGENT.email,
     _template: "table",
     _captcha: "false"
   };
