@@ -54,6 +54,10 @@ select:focus-visible,input:focus-visible,textarea:focus-visible,.btn:focus-visib
 .lic .x:hover{background:var(--soft);color:var(--ink)}
 .lic-head{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:8px;font-size:13px;font-weight:600;color:var(--muted)}
 #licRows{display:grid;gap:8px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--soft);padding:4px;border-radius:12px}
+.seg button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:10px 8px;border-radius:9px;font-weight:600;font-size:15px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .link{all:unset;cursor:pointer;color:var(--accent);font-weight:600;font-size:15px;justify-self:start}
 .days{display:flex;flex-wrap:wrap;gap:8px}
 .sched{display:grid;gap:8px}
@@ -124,9 +128,6 @@ footer a{color:inherit}
       <label>The number calls should ring
         <input type="tel" id="phone" autocomplete="tel" inputmode="tel" placeholder="(555) 555-5555">
       </label>
-      <label>Type it again
-        <input type="tel" id="phone2" autocomplete="off" inputmode="tel">
-      </label>
       <p class="note"><b>Make every callback from this number.</b> Callers you miss, and anyone who signs up after your hours, are told to expect a call from it. A different line or a dialer won't be recognized, and those attempts don't count toward a replacement.</p>
     </div>
 
@@ -138,7 +139,11 @@ footer a{color:inherit}
         <span class="small">Don't know it? Look it up free at <a href="https://nipr.com/help/look-up-your-npn" target="_blank" rel="noopener">nipr.com</a>.</span>
       </label>
       <div class="label">States you want calls from
-        <span class="small">Add each state where you hold an active life license. We check your licenses with your NPN, so no license numbers needed.</span>
+        <span class="small" id="licHelp">Add each state where you hold an active life license. We check your licenses with your NPN, so no license numbers needed.</span>
+      </div>
+      <div class="seg" role="group" aria-label="How to list your states">
+        <button type="button" id="modePick" aria-pressed="true">Pick my states</button>
+        <button type="button" id="modeExcept" aria-pressed="false">All states except…</button>
       </div>
             <div id="licRows"></div>
       <button type="button" class="link" id="addState">+ Add another state</button>
@@ -264,7 +269,7 @@ $("copyHours").addEventListener("click", function(){
 function addRow(){
   var row = document.createElement("div"); row.className = "lic";
   var sel = document.createElement("select"); sel.setAttribute("aria-label", "State");
-  sel.add(new Option("State", ""));
+  sel.add(new Option(typeof stateMode !== "undefined" && stateMode === "except" ? "State to leave out" : "State", ""));
   STATES.forEach(function(s){ sel.add(new Option(s[1], s[0])); });
   var x = document.createElement("button"); x.type = "button"; x.className = "x"; x.setAttribute("aria-label", "Remove this state"); x.textContent = "×";
   x.addEventListener("click", function(){ if ($("licRows").children.length > 1) row.remove(); else { sel.value = ""; } });
@@ -274,6 +279,21 @@ function addRow(){
 }
 addRow();
 $("addState").addEventListener("click", function(){ addRow().focus(); });
+
+/* "All states except…": the rows list the states to leave out */
+var stateMode = "pick";
+function setMode(m){
+  stateMode = m;
+  $("modePick").setAttribute("aria-pressed", m === "pick");
+  $("modeExcept").setAttribute("aria-pressed", m === "except");
+  $("licHelp").textContent = m === "pick"
+    ? "Add each state where you hold an active life license. We check your licenses with your NPN, so no license numbers needed."
+    : "You'll get calls from every state and DC except the ones you add below. Leave it empty if you're licensed everywhere. We check your licenses with your NPN.";
+  $("addState").textContent = m === "pick" ? "+ Add another state" : "+ Leave out another state";
+  $("licRows").querySelectorAll("select").forEach(function(sel){ sel.options[0].text = m === "pick" ? "State" : "State to leave out"; });
+}
+$("modePick").addEventListener("click", function(){ setMode("pick"); });
+$("modeExcept").addEventListener("click", function(){ setMode("except"); });
 
 /* Prefill email from the link, e.g. setup.html?email=you@agency.com */
 var params = new URLSearchParams(location.search);
@@ -286,11 +306,14 @@ if (params.get("offer") === "free") {
 }
 
 function collect(){
-  var lic = [];
+  var picked = [];
   $("licRows").querySelectorAll(".lic").forEach(function(r){
     var s = r.querySelector("select").value;
-    if (s) lic.push({ state: s });
+    if (s) picked.push(s);
   });
+  var except = stateMode === "except" ? picked : null;
+  var lic = (except ? STATES.map(function(s){ return s[0]; }).filter(function(c){ return except.indexOf(c) === -1; }) : picked)
+    .map(function(c){ return { state: c }; });
   var days = [], hours = {};
   $("days").querySelectorAll(".srow").forEach(function(r){
     if (!r.querySelector("input").checked) return;
@@ -300,8 +323,8 @@ function collect(){
   var tz = $("tz").value.split("|");
   return {
     name: $("name").value.trim(), agency: $("agency").value.trim(), email: $("email").value.trim(),
-    pack: $("pack").value, phone: readPhone("phone"), phone2: readPhone("phone2"),
-    npn: $("npn").value.trim(), lic: lic, tzId: tz[0], tzLabel: tz[1], days: days,
+    pack: $("pack").value, phone: readPhone("phone"),
+    npn: $("npn").value.trim(), lic: lic, picked: picked, except: except, tzId: tz[0], tzLabel: tz[1], days: days,
     hours: hours, limit: $("limit").value.trim(), notes: $("notes").value.trim()
   };
 }
@@ -312,14 +335,13 @@ function check(d){
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return ["email", "Enter a valid email for caller alerts."];
   if (!d.pack) return ["pack", "Choose your free trial call or the pack you bought."];
   if (d.phone.length !== 10) return ["phone", "Enter a 10-digit phone number."];
-  if (d.phone !== d.phone2) return ["phone2", "The two phone numbers don't match."];
   if (!/^\d{3,10}$/.test(d.npn)) return ["npn", "Enter your NPN (numbers only)."];
-  if (!d.lic.length) return ["addState", "Add at least one state."];
   var seen = {};
-  for (var i = 0; i < d.lic.length; i++){
-    if (seen[d.lic[i].state]) return ["addState", d.lic[i].state + " is listed twice."];
-    seen[d.lic[i].state] = 1;
+  for (var i = 0; i < d.picked.length; i++){
+    if (seen[d.picked[i]]) return ["addState", d.picked[i] + " is listed twice."];
+    seen[d.picked[i]] = 1;
   }
+  if (!d.lic.length) return ["addState", d.except ? "You left out every state. Remove a few, or switch to Pick my states." : "Add at least one state."];
   if (!d.days.length) return ["days", "Pick at least one day."];
   for (var k = 0; k < d.days.length; k++){
     var hh = d.hours[d.days[k]];
@@ -348,6 +370,12 @@ function hoursText(d){
   }).join(", ") + " " + d.tzLabel;
 }
 
+/* "PA, LA" or "All except NY, CA" */
+function statesShort(d){
+  if (!d.except) return d.lic.map(function(l){ return l.state; }).join(", ");
+  return d.except.length ? "All except " + d.except.join(", ") : "All states + DC";
+}
+
 /* Ready-to-paste block for the AGENT settings in check.html */
 function agentBlock(d){
   return 'var AGENT = {\n' +
@@ -369,7 +397,7 @@ function agentBlock(d){
 
 function record(d){
   return {
-    _subject: (d.pack === "Free trial call" ? "FREE CALL " : "") + "Agent setup: " + d.name + ", " + d.agency + " (" + d.pack + ", " + d.lic.map(function(l){ return l.state; }).join(", ") + ")",
+    _subject: (d.pack === "Free trial call" ? "FREE CALL " : "") + "Agent setup: " + d.name + ", " + d.agency + " (" + d.pack + ", " + statesShort(d) + ")",
     _replyto: d.email,
     _template: "table",
     _captcha: "false",
@@ -379,7 +407,7 @@ function record(d){
     pack: d.pack,
     call_phone: fmt(d.phone),
     npn: d.npn,
-    licensed_states: d.lic.map(function(l){ return l.state; }).join(", ") + " (verify with the NPN in each state's producer lookup)",
+    licensed_states: (d.except ? statesShort(d) + " = " + d.lic.length + " states: " : "") + d.lic.map(function(l){ return l.state; }).join(", ") + " (verify with the NPN in each state's producer lookup)",
     call_hours: hoursText(d),
     daily_limit: d.limit || "No limit",
     notes: d.notes || "(none)",
