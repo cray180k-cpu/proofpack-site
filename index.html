@@ -196,6 +196,12 @@ section[id]{scroll-margin-top:72px}
 .steps.steps-4{grid-template-columns:repeat(4,1fr)}
 @media (max-width:1000px){.steps.steps-4{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:600px){.steps.steps-4{grid-template-columns:1fr}}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding-bottom:40px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 24px;display:flex;align-items:center;gap:18px}
+.stat b{font-family:var(--font-display);font-weight:800;font-size:clamp(38px,4.6vw,52px);line-height:1;color:var(--accent);letter-spacing:-0.03em}
+.stat span{font-size:15px;font-weight:600;line-height:1.35}
+.stat small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
+@media (max-width:600px){.stats{grid-template-columns:1fr}}
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .facts li{font-size:13px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--soft);color:var(--ink)}
 .facts li b{color:var(--accent)}
@@ -288,6 +294,13 @@ h1 s.was{color:var(--muted);text-decoration-color:var(--signal);text-decoration-
           </button>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section aria-label="Our numbers">
+    <div class="wrap stats">
+      <div class="stat"><b>31%</b><span>Average close rate<small>Agents close about 1 in 3 callers</small></span></div>
+      <div class="stat"><b>$450K</b><span>Average mortgage to cover<small>The balance a typical caller wants protected</small></span></div>
     </div>
   </section>
 
