@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="format-detection" content="telephone=no">
+<title>Calls list-02</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a dialer, plain and fast; one thumb, one call at a time
+   IDEA: a railway timetable: blocks of departures by the hour, ticked off as they go
+   PICTURE: the list itself, with a big red call button on every row
+   COLOUR and TYPE: white, black, signal red; Archivo wide for names and times
+   LAYOUT: one column, sticky progress bar, blocks with hanging times */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0b0b0b,#f2f2f2);--mute:light-dark(#666,#9a9a9a);--line:light-dark(#e3e3e3,#262626);--card:light-dark(#fff,#151515);--red:#e4002b;--ok:#0a7d3e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--ink);padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+h1{font-size:22px;font-stretch:112%;font-weight:800;margin:0;line-height:1.05}
+.count{font-size:15px;color:var(--mute);white-space:nowrap}
+.count b{color:var(--ink);font-size:20px}
+.bar{height:6px;background:var(--line);margin-top:8px;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+.tools{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+button,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+details.script{margin:12px 16px 0;border:1.5px solid var(--line);border-radius:12px;padding:0 14px}
+details.script summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+details.script ol{padding-left:20px;margin:0 0 14px}details.script li{margin:6px 0}
+section{padding:0 16px}
+.blk{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:3px solid var(--ink);margin-top:26px;padding-top:8px}
+.blk h2{font-size:26px;font-stretch:112%;font-weight:800;margin:0;line-height:1.05}
+.blk span{font-size:14px;color:var(--mute);text-align:right}
+.card{border-bottom:1px solid var(--line);padding:16px 0}
+.card.done:not(.int){opacity:.55}
+.card.done .more{display:none}
+.nm{font-size:19px;font-weight:700;line-height:1.2;margin:0}
+.meta{font-size:14px;color:var(--mute);margin-top:2px}
+.call{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:10px;min-height:56px;border-radius:12px;background:var(--red);color:#fff;text-decoration:none;font-size:21px;font-weight:700;font-stretch:108%;white-space:nowrap}
+.card.done .call{background:transparent;color:var(--ink);border:1.5px solid var(--line);min-height:44px;font-size:17px}
+.outs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.outs button{min-height:40px;font-size:14px;padding:0 11px;border-width:1px;border-color:var(--line)}
+.outs button[aria-pressed=true]{border-color:var(--ink)}
+.outs button[data-o=Interested][aria-pressed=true],.outs button[data-o="Setup done"][aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.outs button[data-o="Do not contact"][aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+textarea{display:block;width:100%;margin-top:8px;font:inherit;font-size:16px;min-height:44px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);resize:vertical}
+.yes{margin-top:10px;padding:12px;border:1.5px solid var(--ok);border-radius:12px}
+.yes label{display:block;font-size:14px;font-weight:700;margin-bottom:4px}
+.yes input{width:100%;font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.yes .row{display:flex;gap:8px;margin-top:8px}
+.yes .row>*{flex:1;display:flex;align-items:center;justify-content:center;text-align:center}
+.yes .cp{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:700}
+.yes .sms{text-decoration:none}
+.yes pre{white-space:pre-wrap;font:inherit;font-size:14px;color:var(--mute);margin:8px 0 0}
+.why{font-size:13px;color:var(--mute);margin-top:6px}
+.why a{color:inherit}
+.empty{padding:40px 16px;color:var(--mute);text-align:center}
+footer{padding:28px 16px 40px}
+#out{display:none;width:100%;min-height:160px;font-size:13px;margin-top:10px}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><h1>Calls · list-02</h1><div class="count"><b id="n">0</b> / <span id="tot">0</span> dialed · <span id="yes">0</span> yes</div></div>
+  <div class="bar"><i id="fill"></i></div>
+  <div class="tools">
+    <button id="hide" aria-pressed="false">Hide done</button>
+    <button id="next">Jump to next</button>
+  </div>
+</header>
+
+<details class="script"><summary>Script (tap to open)</summary>
+<ol>
+  <li><b>Hello (everyone):</b> "Hey, this is Johnny. Are you one of the life insurance agents there?" <i>(No → "Oh, got it. Is one of the agents around?" then the same hello. "Yes, how can I help?" → straight to step 2. Receptionist → gatekeeper line below.)</i></li>
+  <li><b>Free call:</b> "Great. Listen, I won't waste your time. I sell live inbound calls. Homeowners who want life insurance to cover their mortgage call your phone directly. For everyone I work with, I send one homeowner completely free first. If you like it, the starter package is 10 for $500, and you only pay for calls over 2 minutes. Would you like to try a free call and go from there?" <i>Then stop talking.</i></li>
+  <li><b>Set it up:</b> "Awesome. I just need a couple things: the number you want it to ring, your NPN, the states you're licensed in, and the hours you take calls. Takes about two minutes. Let's knock it out real quick."</li>
+  <li><b>How it works after:</b> "Okay, you're all set. So like I said, if you like the call, it's ten for five hundred, and you only pay for the ones where you talk two minutes or more. Anything shorter, I replace. And if you don't get a sale within those first 10, we send 5 more free. And if you still don't get a sale after 15, we refund you, per our terms. Sound fair?"</li>
+  <li><b>Wrap up:</b> "Great. Keep your phone on you tomorrow. If you miss it, call them back within fifteen minutes, they're expecting you. I'll check in after. Talk soon."</li>
+</ol>
+<p class="note"><b>Gatekeeper:</b> "I've got a homeowner who wants life insurance to cover their mortgage, and I'd like to send them to one of your agents. Who's the best person for that?" Get the agent's name, direct line, and best time. Don't pitch them.</p>
+<p class="note"><b>"Can't do setup now":</b> "No problem. I'll text you the link right now. If you fill it out today, your call can still come tomorrow." → tap <b>Interested</b>. Setup filled in on the call → tap <b>Setup done</b>.</p>
+<p class="note"><b>"I've got leads":</b> "Yeah, most agents do. What are you paying per lead? … Out of ten, how many do you actually talk to? … So you're really paying about $__ for every conversation. This one's free. Want to try it?" <i>(price × 10 ÷ how many: $25 &amp; 3 = $83 · $30 &amp; 3 = $100 · $40 &amp; 4 = $100)</i></p>
+<p class="note"><b>"What's the catch?":</b> "No catch. Homeowners reach out to us wanting to talk to an agent. You take one free, and if you like it, you buy more. That's really it. Want me to send you one?"</p>
+<p class="note"><b>Real no:</b> "All good. Hey, I put together a one-page chart of what the lead vendors charge. Want me to email it to you? No strings." → tap <b>Callback</b>, get their email.</p>
+<p class="note"><b>After their free call:</b> call within 1 hour. "How'd it go with [caller]? … Nice. Want me to keep them coming? It's ten for five hundred, same deal, and you get the guarantee, five more free, then your money back, per our terms. I can text you the link right now."</p>
+<p class="note"><b>Voicemail:</b> "Hey, this is Johnny with ProofPack. I work with life insurance agents. I sell live inbound calls from homeowners who want life insurance to cover their mortgage, and I'd like to send you one free so you can try it. Give me a call back at [number]. That's [number]."</p>
+</details>
+
+<main id="list"></main>
+
+<footer>
+  <button id="copy">Copy results</button>
+  <p class="note">Copies every outcome and note as a spreadsheet you can paste into the tracker. Outcomes are saved on this phone only.</p>
+  <textarea id="out" readonly aria-label="Results"></textarea>
+</footer>
+
+<script>
+{
+const LIST = 'list-02';
+const AGENTS = [{"id":"6095755555","n":"TMZ Financial","p":"(609) 575-5555","d":"6095755555","s":"NJ","z":"Eastern","t":"Independent","f":6,"w":"life-focused listing; personal email (likely solo); final expense; independent / multiple carriers","u":"http://TMZ1.com/","b":"1) 9:00-11:00 AM ET","c":"Robbinsville"},{"id":"2692074003","n":"Diversified Senior Services","p":"(269) 207-4003","d":"2692074003","s":"MI","z":"Eastern","t":"Independent","f":6,"w":"life-focused listing; personal email (likely solo); final expense; independent / multiple carriers","u":"http://www.diversifiedseniorservices.com/","b":"1) 9:00-11:00 AM ET","c":"Portage"},{"id":"8606835411","n":"Rubinlifeins","p":"(860) 683-5411","d":"8606835411","s":"CT","z":"Eastern","t":"Independent","f":6,"w":"life-focused listing; personal email (likely solo); final expense; independent / multiple carriers","u":"http://www.rubinlifeinsurance.com/","b":"1) 9:00-11:00 AM ET","c":"Enfield"},{"id":"2167044366","n":"Family First Life Insurance Calhoun Financial Brokerage","p":"(216) 704-4366","d":"2167044366","s":"OH","z":"Eastern","t":"Mortgage protection IMO","f":5,"w":"life-focused listing; personal email (likely solo); IMO: family first life","u":"https://family-first-life-insurance.square.site/","b":"1) 9:00-11:00 AM ET","c":"Solon"},{"id":"4403705307","n":"ClearPath Life & Retirement","p":"(440) 370-5307","d":"4403705307","s":"OH","z":"Eastern","t":"Independent","f":5,"w":"life-focused listing; independent / multiple carriers; writes in first person (solo agent)","u":"http://www.clearpathlifeandretirement.com/","b":"1) 9:00-11:00 AM ET","c":"Fairview Park"},{"id":"5866047632","n":"Wilfinger Health & Life","p":"(586) 604-7632","d":"5866047632","s":"MI","z":"Eastern","t":"Independent","f":5,"w":"life-focused listing; independent / multiple carriers; writes in first person (solo agent)","u":"https://www.wilfingerhealthandlife.com/","b":"1) 9:00-11:00 AM ET","c":"Mt Clemens"},{"id":"7327086506","n":"Jersey Senior Advisors","p":"(732) 708-6506","d":"7327086506","s":"NJ","z":"Eastern","t":"Independent","f":5,"w":"life-focused listing; independent / multiple carriers; writes in first person (solo agent)","u":"https://www.jerseysenioradvisors.com/","b":"1) 9:00-11:00 AM ET","c":"Ocean Twp"},{"id":"3392184860","n":"Health Insurance Seniors","p":"(339) 218-4860","d":"3392184860","s":"MA","z":"Eastern","t":"Independent","f":5,"w":"life-focused listing; personal email (likely solo); independent / multiple carriers; writes in first person (solo agent); no life insurance on site","u":"https://healthinsuranceseniorsma.com/","b":"1) 9:00-11:00 AM ET","c":"Norwood"},{"id":"8282171045","n":"Dr Jay Moore at Unifour Life","p":"(828) 217-1045","d":"8282171045","s":"NC","z":"Eastern","t":"Not sure","f":4,"w":"life-focused listing; final expense; writes in first person (solo agent)","u":"http://UnifourLife.com/","b":"1) 9:00-11:00 AM ET","c":"Hickory"},{"id":"5619514130","n":"Essential Life Solutions","p":"(561) 951-4130","d":"5619514130","s":"FL","z":"Eastern","t":"Not sure","f":4,"w":"life-focused listing; personal email (likely solo); final expense","u":"https://essentiallivingbenefits.com/","b":"1) 9:00-11:00 AM ET","c":"West Palm Beach"},{"id":"8503763750","n":"Sinisa Sid Tutnjevic - Life Insurance","p":"(850) 376-3750","d":"8503763750","s":"FL","z":"Eastern","t":"Not sure","f":4,"w":"life-focused listing; final expense; writes in first person (solo agent)","u":"https://sid-final-expense.cabanasin.chatgpt.site/","b":"1) 9:00-11:00 AM ET","c":"Destin"},{"id":"8456455873","n":"Nancy Care Benefits","p":"(845) 645-5873","d":"8456455873","s":"NY","z":"Eastern","t":"Not sure","f":4,"w":"life-focused listing; personal email (likely solo); final expense","u":"http://nancycarebenefits.com/","b":"1) 9:00-11:00 AM ET","c":"Port Jervis"},{"id":"5407921278","n":"Fox Financial - Brenda Fox Agency","p":"(540) 792-1278","d":"5407921278","s":"VA","z":"Eastern","t":"Not sure","f":4,"w":"life-focused listing; final expense; writes in first person (solo agent)","u":"https://foxfinancial.info/","b":"1) 9:00-11:00 AM ET","c":"Fredericksburg"},{"id":"4344269643","n":"Dominion Financial Group","p":"(434) 426-9643","d":"4344269643","s":"VA","z":"Eastern","t":"Mortgage protection IMO","f":4,"w":"life-focused listing; 6 offices share this website; sells mortgage protection; final expense; IMO: heritage life; recruiting (bigger agency); big agency signs on site; writes in first person (solo agent)","u":"http://www.familyheritagelife.com/","b":"1) 9:00-11:00 AM ET","c":"Roanoke"},{"id":"8552788731","n":"The Senior Resource Group","p":"(855) 278-8731","d":"8552788731","s":"PA","z":"Eastern","t":"Independent","f":4,"w":"life-focused listing; final expense; independent / multiple carriers","u":"https://theseniorresourcegroup.com","b":"1) 9:00-11:00 AM ET","c":"Philadelphia"},{"id":"8644000526","n":"The Spurgeon Group","p":"(864) 400-0526","d":"8644000526","s":"SC","z":"Eastern","t":"Mortgage protection IMO","f":4,"w":"life-focused listing; final expense; IMO: heritage life","u":"https://www.spurgeongroup.com","b":"1) 9:00-11:00 AM ET","c":"Simpsonville"},{"id":"8776000725","n":"Senior Benefits Life","p":"(877) 600-0725","d":"8776000725","s":"NC","z":"Eastern","t":"Independent","f":4,"w":"life-focused listing; final expense; independent / multiple carriers","u":"http://www.seniorbenefitslife.com/","b":"1) 9:00-11:00 AM ET","c":"Dunn"},{"id":"2159830564","n":"RiskQuoter.com","p":"(215) 983-0564","d":"2159830564","s":"FL","z":"Eastern","t":"Independent","f":4,"w":"life-focused listing; final expense; independent / multiple carriers","u":"https://www.riskquoter.com/","b":"1) 9:00-11:00 AM ET","c":"Lakewood Ranch"},{"id":"8107467412","n":"Bedrock Benefits Solutions","p":"(810) 746-7412","d":"8107467412","s":"MI","z":"Eastern","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo)","u":"https://www.bedrockbenefit.com/","b":"1) 9:00-11:00 AM ET","c":"Grand Blanc"},{"id":"8126626184","n":"Springmeyer Family Insurance","p":"(812) 662-6184","d":"8126626184","s":"IN","z":"Eastern","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); no website","u":"","b":"1) 9:00-11:00 AM ET","c":"Greensburg"},{"id":"2705275433","n":"Chase Buchanan - The Life Associates - Financial Advisor","p":"(270) 527-5433","d":"2705275433","s":"KY","z":"Eastern","t":"Not sure","f":3,"w":"life-focused listing; writes in first person (solo agent)","u":"https://www.thelifeassociates.com/","b":"1) 9:00-11:00 AM ET","c":"Benton"},{"id":"2406594970","n":"Alpha Zen","p":"(240) 659-4970","d":"2406594970","s":"MD","z":"Eastern","t":"Not sure","f":3,"w":"life-focused listing; listed under a person's name; no website","u":"","b":"1) 9:00-11:00 AM ET","c":"Columbia"},{"id":"8138659000","n":"Randolph Insurance & Financial","p":"(813) 865-9000","d":"8138659000","s":"FL","z":"Eastern","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); website didn't load","u":"http://www.auto-insurance-tampa.com/","b":"1) 9:00-11:00 AM ET","c":"Tampa"},{"id":"7403145564","n":"Assure America","p":"(740) 314-5564","d":"7403145564","s":"OH","z":"Eastern","t":"Not sure","f":3,"w":"life-focused listing; listed under a person's name; website didn't load","u":"http://assureamerica.com","b":"1) 9:00-11:00 AM ET","c":"Steubenville"},{"id":"3366183322","n":"Health Benefits Advisors, LLC","p":"(336) 618-3322","d":"3366183322","s":"NC","z":"Eastern","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); website didn't load","u":"http://www.hbainsure.com/","b":"1) 9:00-11:00 AM ET","c":"Winston-Salem"},{"id":"5717626598","n":"Legacy Group - Insurance & Financial Services","p":"(571) 762-6598","d":"5717626598","s":"PA","z":"Eastern","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); website didn't load","u":"http://LegacyG.org/","b":"1) 9:00-11:00 AM ET","c":"Scranton"},{"id":"6176101898","n":"Appel Financial Group","p":"(617) 610-1898","d":"6176101898","s":"FL","z":"Eastern","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); website didn't load","u":"http://www.sellyourpolicy.net/","b":"1) 9:00-11:00 AM ET","c":"Boca Raton"},{"id":"2603126267","n":"Senior Planning Services ","p":"(260) 312-6267","d":"2603126267","s":"IN","z":"Eastern","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); no website","u":"","b":"1) 9:00-11:00 AM ET","c":"Churubusco"},{"id":"4042878752","n":"Cornerstone Sure","p":"(404) 287-8752","d":"4042878752","s":"GA","z":"Eastern","t":"Not sure","f":3,"w":"life-focused listing; listed under a person's name; website didn't load","u":"http://www.termlifeinsuranceinatlantaga.com/","b":"1) 9:00-11:00 AM ET","c":"Douglasville"},{"id":"3863294014","n":"Accurate Insurance    & Financial Services","p":"(386) 329-4014","d":"3863294014","s":"FL","z":"Eastern","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); no website","u":"","b":"1) 9:00-11:00 AM ET","c":"Palatka"},{"id":"2017501117","n":"Trinity Funeral Funding","p":"(201) 750-1117","d":"2017501117","s":"NJ","z":"Eastern","t":"Not sure","f":3,"w":"life-focused listing; listed under a person's name","u":"http://www.trinityfuneralfunding.com/","b":"1) 9:00-11:00 AM ET","c":"Old Tappan"},{"id":"4077855019","n":"Beacon Protection Planning","p":"(407) 785-5019","d":"4077855019","s":"FL","z":"Eastern","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); no website","u":"","b":"1) 9:00-11:00 AM ET","c":"Orlando"},{"id":"7173513199","n":"Alvarado Financial Svcs LLC","p":"(717) 351-3199","d":"7173513199","s":"PA","z":"Eastern","t":"Independent","f":3,"w":"life-focused listing; personal email (likely solo); independent / multiple carriers; no life insurance on site","u":"https://www.alvaradoinsurancepa.com/","b":"1) 9:00-11:00 AM ET","c":"Lancaster"},{"id":"8134934848","n":"Legacy Ensurers Life Insurance","p":"(813) 493-4848","d":"8134934848","s":"FL","z":"Eastern","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); website didn't load","u":"https://coastal.trustmyproducer.com/","b":"1) 9:00-11:00 AM ET","c":"Tampa"},{"id":"5024177467","n":"Brown Faurest","p":"(502) 417-7467","d":"5024177467","s":"KY","z":"Eastern","t":"Not sure","f":3,"w":"life-focused listing; listed under a person's name; website didn't load","u":"http://www.brownfaurest.com/","b":"1) 9:00-11:00 AM ET","c":"Louisville"},{"id":"5614758040","n":"Champion Life Insurance","p":"(561) 475-8040","d":"5614758040","s":"FL","z":"Eastern","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); website didn't load","u":"http://championhealthinsurance.com/","b":"1) 9:00-11:00 AM ET","c":"Port St Lucie"},{"id":"9103211424","n":"J. Tyson Life Health and Disability","p":"(910) 321-1424","d":"9103211424","s":"NC","z":"Eastern","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo)","u":"http://janicetyson825.wixsite.com/jtysonlifeandhealth","b":"1) 9:00-11:00 AM ET","c":"Fayetteville"},{"id":"6784501023","n":"Williams Marshall","p":"(678) 450-1023","d":"6784501023","s":"GA","z":"Eastern","t":"Not sure","f":3,"w":"life-focused listing; listed under a person's name; no website","u":"","b":"1) 9:00-11:00 AM ET","c":"Gainesville"},{"id":"3865160260","n":"Statera Risk Management","p":"(386) 516-0260","d":"3865160260","s":"FL","z":"Eastern","t":"Not sure","f":3,"w":"life-focused listing; listed under a person's name; no website","u":"","b":"1) 9:00-11:00 AM ET","c":"Saint Augustine"},{"id":"8439080285","n":"Jessica Hughes- Licensed Life and Health Insurance Agent","p":"(843) 908-0285","d":"8439080285","s":"SC","z":"Eastern","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); no website","u":"","b":"1) 9:00-11:00 AM ET","c":"Walterboro"},{"id":"2147395215","n":"Medcon Benefit Systems","p":"(214) 739-5215","d":"2147395215","s":"TX","z":"Central","t":"Independent","f":5,"w":"life-focused listing; personal email (likely solo); independent / multiple carriers","u":"http://www.medconbenefitsystems.wordpress.com","b":"2) 11:00 AM-12:30 PM ET","c":"Dallas"},{"id":"6512423455","n":"Mortgage Protection Specialist ","p":"(651) 242-3455","d":"6512423455","s":"MN","z":"Central","t":"Not sure","f":5,"w":"mortgage protection in name; personal email (likely solo); no website","u":"","b":"2) 11:00 AM-12:30 PM ET","c":"Stillwater"},{"id":"9016733271","n":"Marvelous Hope Makers Financial","p":"(901) 673-3271","d":"9016733271","s":"TN","z":"Central","t":"Not sure","f":4,"w":"life-focused listing; personal email (likely solo); recruiting (bigger agency); writes in first person (solo agent)","u":"https://www.roomvu.com/agent/tyrone-higginbottom","b":"2) 11:00 AM-12:30 PM ET","c":"Memphis"},{"id":"8016023458","n":"Veteran Family Protection","p":"(801) 602-3458","d":"8016023458","s":"TN","z":"Central","t":"Not sure","f":4,"w":"life-focused listing; personal email (likely solo); final expense","u":"https://joinfamilyshield.com/coverage","b":"2) 11:00 AM-12:30 PM ET","c":"Madison"},{"id":"4024887762","n":"Bryant Family Agency","p":"(402) 488-7762","d":"4024887762","s":"NE","z":"Central","t":"Independent","f":4,"w":"life-focused listing; personal email (likely solo); independent / multiple carriers; mostly home/auto shop","u":"https://bryantfamilyagency.com/","b":"2) 11:00 AM-12:30 PM ET","c":"Lincoln"},{"id":"7632276425","n":"Felker Financial, Inc","p":"(763) 227-6425","d":"7632276425","s":"MN","z":"Central","t":"Not sure","f":4,"w":"life-focused listing; final expense; writes in first person (solo agent)","u":"https://www.kurtfelker.com/","b":"2) 11:00 AM-12:30 PM ET","c":"Saint Louis Park"},{"id":"8773367782","n":"Elder Life Group","p":"(877) 336-7782","d":"8773367782","s":"WI","z":"Central","t":"Not sure","f":4,"w":"life-focused listing; final expense; writes in first person (solo agent)","u":"http://www.elderlifegroup.com/","b":"2) 11:00 AM-12:30 PM ET","c":"Janesville"},{"id":"4073258859","n":"Life, Health and Dental Insurance","p":"(407) 325-8859","d":"4073258859","s":"TN","z":"Central","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); no website","u":"","b":"2) 11:00 AM-12:30 PM ET","c":"Chattanooga"},{"id":"2173224361","n":"Policy Settlement","p":"(217) 322-4361","d":"2173224361","s":"IL","z":"Central","t":"Not sure","f":3,"w":"life-focused listing; listed under a person's name; no website","u":"","b":"2) 11:00 AM-12:30 PM ET","c":"Rushville"},{"id":"2145249409","n":"Lisa Martinez l Life & Financial Protection","p":"(214) 524-9409","d":"2145249409","s":"TX","z":"Central","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); website didn't load","u":"https://linktr.ee/intentionalwomanera","b":"2) 11:00 AM-12:30 PM ET","c":"Grand Prairie"},{"id":"4237042740","n":"Melody Hunsinger Life Insurance Agent","p":"(423) 704-2740","d":"4237042740","s":"TN","z":"Central","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); no website","u":"","b":"2) 11:00 AM-12:30 PM ET","c":"Chattanooga"},{"id":"9565661952","n":"Integrity Life,Health & Financial Services ","p":"(956) 566-1952","d":"9565661952","s":"TX","z":"Central","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); no website","u":"","b":"2) 11:00 AM-12:30 PM ET","c":"Rio Grande City"},{"id":"4697340247","n":"Lifetime Health Protection","p":"(469) 734-0247","d":"4697340247","s":"TX","z":"Central","t":"Not sure","f":3,"w":"life-focused listing; writes in first person (solo agent)","u":"http://www.lifetimehealthprotection.com/","b":"2) 11:00 AM-12:30 PM ET","c":"Aubrey"},{"id":"9189940834","n":"Willie Morgan","p":"(918) 994-0834","d":"9189940834","s":"OK","z":"Central","t":"Not sure","f":3,"w":"life-focused listing; listed under a person's name; no website","u":"","b":"2) 11:00 AM-12:30 PM ET","c":"Tulsa"},{"id":"7377014468","n":"Q4 Financial Services","p":"(737) 701-4468","d":"7377014468","s":"TX","z":"Central","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); no website","u":"","b":"2) 11:00 AM-12:30 PM ET","c":"College Station"},{"id":"8153997007","n":"Design Benefit Plans","p":"(815) 399-7007","d":"8153997007","s":"IL","z":"Central","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); no website","u":"","b":"2) 11:00 AM-12:30 PM ET","c":"Rockford"},{"id":"9459851795","n":"New Life Financial Group","p":"(945) 985-1795","d":"9459851795","s":"TX","z":"Central","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); no website","u":"","b":"2) 11:00 AM-12:30 PM ET","c":"Fort Worth"},{"id":"8653600183","n":"Cornerstone Life Insurance","p":"(865) 360-0183","d":"8653600183","s":"TN","z":"Central","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); website didn't load","u":"http://cornstonelifeinsurance.com/","b":"2) 11:00 AM-12:30 PM ET","c":"Knoxville"},{"id":"2145921212","n":"Tate Financial Group, Llc","p":"(214) 592-1212","d":"2145921212","s":"TX","z":"Central","t":"Independent","f":3,"w":"life-focused listing; independent / multiple carriers","u":"http://www.tatefinancialgroup.com","b":"2) 11:00 AM-12:30 PM ET","c":"McKinney"},{"id":"8176029988","n":"Sankofa Agency - Mortgage Protection - Consultant Helena Montgomery","p":"(817) 602-9988","d":"8176029988","s":"TX","z":"Central","t":"Not sure","f":3,"w":"mortgage protection in name; no website","u":"","b":"2) 11:00 AM-12:30 PM ET","c":"Fort Worth"},{"id":"6308416933","n":"Fran Emini- Health, Life & Medicare Insurance Agent","p":"(630) 841-6933","d":"6308416933","s":"IL","z":"Central","t":"Independent","f":3,"w":"life-focused listing; personal email (likely solo); independent / multiple carriers; big agency signs on site","u":"https://www.fcinsagency.com/","b":"2) 11:00 AM-12:30 PM ET","c":"Oak Brook"},{"id":"8162878597","n":"Family Union Insurance","p":"(816) 287-8597","d":"8162878597","s":"MO","z":"Central","t":"Independent","f":3,"w":"life-focused listing; independent / multiple carriers","u":"http://Familyunioninsurance.com/","b":"2) 11:00 AM-12:30 PM ET","c":"Grandview"},{"id":"9728500680","n":"Choice Plus Benefits","p":"(972) 850-0680","d":"9728500680","s":"TX","z":"Central","t":"Independent","f":3,"w":"life-focused listing; independent / multiple carriers","u":"http://www.choiceplusbenefits.com","b":"2) 11:00 AM-12:30 PM ET","c":"Dallas"},{"id":"8327714172","n":"VV Life Insurance","p":"(832) 771-4172","d":"8327714172","s":"TX","z":"Central","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); no website","u":"","b":"2) 11:00 AM-12:30 PM ET","c":"Humble"},{"id":"7858201860","n":"Saltzman Insurance & Financial Services","p":"(785) 820-1860","d":"7858201860","s":"KS","z":"Central","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); no website","u":"","b":"2) 11:00 AM-12:30 PM ET","c":"Glen Elder"},{"id":"6013195540","n":"Right Choice Financials llc","p":"(601) 319-5540","d":"6013195540","s":"MS","z":"Central","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); no website","u":"","b":"2) 11:00 AM-12:30 PM ET","c":"Flowood"},{"id":"8153784926","n":"Secure with Fanara","p":"(815) 378-4926","d":"8153784926","s":"IL","z":"Central","t":"Not sure","f":3,"w":"life-focused listing; listed under a person's name; website didn't load","u":"https://securewithfanara.com/","b":"2) 11:00 AM-12:30 PM ET","c":"Rockford"},{"id":"3099661229","n":"Better Benefits Group LLC","p":"(309) 966-1229","d":"3099661229","s":"IL","z":"Central","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo)","u":"http://www.betterbenefitsgroup.com/","b":"2) 11:00 AM-12:30 PM ET","c":"Pekin"},{"id":"8472198640","n":"Herrmann Insurance & Financial Group","p":"(847) 219-8640","d":"8472198640","s":"IL","z":"Central","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); no website","u":"","b":"2) 11:00 AM-12:30 PM ET","c":"Wauconda"},{"id":"8168030680","n":"KC Senior Solutions","p":"(816) 803-0680","d":"8168030680","s":"MO","z":"Central","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); no website","u":"","b":"2) 11:00 AM-12:30 PM ET","c":"Lee's Summit"},{"id":"4073014627","n":"Lion Family Group Insurance","p":"(407) 301-4627","d":"4073014627","s":"TX","z":"Central","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); no website","u":"","b":"2) 11:00 AM-12:30 PM ET","c":"Dallas"},{"id":"2489867501","n":"Cash Flow Architects","p":"(248) 986-7501","d":"2489867501","s":"TN","z":"Central","t":"Not sure","f":3,"w":"life-focused listing; listed under a person's name","u":"http://cashflowarchitects.com","b":"2) 11:00 AM-12:30 PM ET","c":"Franklin"},{"id":"8175103332","n":"I and I Financial","p":"(817) 510-3332","d":"8175103332","s":"TX","z":"Central","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); no website","u":"","b":"2) 11:00 AM-12:30 PM ET","c":"Hurst"},{"id":"5129806826","n":"Texas Life Insurance","p":"(512) 980-6826","d":"5129806826","s":"TX","z":"Central","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); website didn't load","u":"https://www.texaslifeinsurance.co/","b":"2) 11:00 AM-12:30 PM ET","c":"Houston"},{"id":"5049154703","n":"Linda Landry Medicare-Health-Life+More","p":"(504) 915-4703","d":"5049154703","s":"LA","z":"Central","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); no website","u":"","b":"2) 11:00 AM-12:30 PM ET","c":"Laplace"},{"id":"2083509933","n":"Personal Touch Insurance & Benefits","p":"(208) 350-9933","d":"2083509933","s":"ID","z":"Mountain","t":"Independent","f":5,"w":"life-focused listing; independent / multiple carriers; writes in first person (solo agent)","u":"http://www.ptibidaho.com","b":"3) 1:00-2:00 PM ET","c":"Boise"},{"id":"4355573170","n":"MyLife Financial","p":"(435) 557-3170","d":"4355573170","s":"WY","z":"Mountain","t":"Independent","f":4,"w":"life-focused listing; final expense; independent / multiple carriers","u":"http://www.mylifefinancial.io/","b":"3) 1:00-2:00 PM ET","c":"Evanston"},{"id":"8018938760","n":"Atlas Health & Life","p":"(801) 893-8760","d":"8018938760","s":"UT","z":"Mountain","t":"Not sure","f":3,"w":"life-focused listing; writes in first person (solo agent)","u":"https://atlashealthandlife.com/","b":"3) 1:00-2:00 PM ET","c":"Holladay"},{"id":"6026868923","n":"Whole Health 4 Life","p":"(602) 686-8923","d":"6026868923","s":"AZ","z":"Mountain","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); website didn't load","u":"https://wholehealth4life.org/","b":"3) 1:00-2:00 PM ET","c":"Tempe"},{"id":"3077422192","n":"Essential Benefits Company","p":"(307) 742-2192","d":"3077422192","s":"WY","z":"Mountain","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); website didn't load","u":"http://essentialbenefits307.com","b":"3) 1:00-2:00 PM ET","c":"Laramie"},{"id":"7203459267","n":"Hilltop Health and Life Insurance","p":"(720) 345-9267","d":"7203459267","s":"CO","z":"Mountain","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); no website","u":"","b":"3) 1:00-2:00 PM ET","c":"Parker"},{"id":"4062932785","n":"Glacier Life and Financial","p":"(406) 293-2785","d":"4062932785","s":"MT","z":"Mountain","t":"Independent","f":3,"w":"life-focused listing; independent / multiple carriers","u":"http://glacierlifeandfinancial.com/","b":"3) 1:00-2:00 PM ET","c":"Libby"},{"id":"3038092300","n":"Franklin Financial and Retirement","p":"(303) 809-2300","d":"3038092300","s":"CO","z":"Mountain","t":"Not sure","f":3,"w":"life-focused listing; writes in first person (solo agent)","u":"https://franklinwealthstrategies.com/","b":"3) 1:00-2:00 PM ET","c":"Aurora"},{"id":"7192863293","n":"Veteran Life Protection","p":"(719) 286-3293","d":"7192863293","s":"CO","z":"Mountain","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); no website","u":"","b":"3) 1:00-2:00 PM ET","c":"Englewood"},{"id":"9702156141","n":"Mariposa Life Alliance","p":"(970) 215-6141","d":"9702156141","s":"CO","z":"Mountain","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); no website","u":"","b":"3) 1:00-2:00 PM ET","c":"Loveland"},{"id":"3603424084","n":"Bartnik Insurance & Financial Solutions","p":"(360) 342-4084","d":"3603424084","s":"WA","z":"Pacific","t":"Not sure","f":4,"w":"life-focused listing; personal email (likely solo); final expense","u":"http://www.bartnikinsurancesolutions.com/","b":"4) 2:00-3:30 PM ET","c":"Vancouver"},{"id":"5598625615","n":"AnchorPoint Benefit Group ","p":"(559) 862-5615","d":"5598625615","s":"CA","z":"Pacific","t":"Not sure","f":4,"w":"life-focused listing; personal email (likely solo); recruiting (bigger agency); writes in first person (solo agent)","u":"https://anchorpointbenefitgroup.com/","b":"4) 2:00-3:30 PM ET","c":"Fresno"},{"id":"9519989015","n":"Legacy Life Guard Insurance ","p":"(951) 998-9015","d":"9519989015","s":"CA","z":"Pacific","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); website didn't load","u":"https://www.legacylifeguardinsurance.com/","b":"4) 2:00-3:30 PM ET","c":"Apple Valley"},{"id":"5624413948","n":"MostChoice Insurance & Financial Services","p":"(562) 441-3948","d":"5624413948","s":"CA","z":"Pacific","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); website didn't load","u":"http://Gohomecalifornia.com/","b":"4) 2:00-3:30 PM ET","c":"Beverly Hills"},{"id":"8007840201","n":"Nhuy Insurance & Financial Agency","p":"(800) 784-0201","d":"8007840201","s":"CA","z":"Pacific","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); website didn't load","u":"http://kamodel.shutterfly.com/","b":"4) 2:00-3:30 PM ET","c":"San Jose"},{"id":"8315782929","n":"Angel Navarrete - Life & Health Insurance","p":"(831) 578-2929","d":"8315782929","s":"CA","z":"Pacific","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo)","u":"https://angelnavarretelife.com/","b":"4) 2:00-3:30 PM ET","c":"Shafter"},{"id":"8445526837","n":"Family First Life","p":"(844) 552-6837","d":"8445526837","s":"CA","z":"Pacific","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); website didn't load","u":"https://mycoverages.us/whatmostshouldthinkabout","b":"4) 2:00-3:30 PM ET","c":"Ontario"},{"id":"7023467025","n":"Financial Concepts Retirement Planning","p":"(702) 346-7025","d":"7023467025","s":"NV","z":"Pacific","t":"Not sure","f":3,"w":"life-focused listing; writes in first person (solo agent)","u":"https://www.fcrpinsurance.com/","b":"4) 2:00-3:30 PM ET","c":"Mesquite"},{"id":"5033853122","n":"SMG Secure Life","p":"(503) 385-3122","d":"5033853122","s":"OR","z":"Pacific","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); website didn't load","u":"http://smgsecurelife.com/","b":"4) 2:00-3:30 PM ET","c":"Hillsboro"},{"id":"6614797767","n":"Freedom 2 Retire","p":"(661) 479-7767","d":"6614797767","s":"CA","z":"Pacific","t":"Not sure","f":3,"w":"life-focused listing; listed under a person's name; website didn't load","u":"https://freedom2retire.org/","b":"4) 2:00-3:30 PM ET","c":"Bakersfield"},{"id":"2095217072","n":"Tammy R Borba, Certified Insurance Professional, Certified Senior Advisor","p":"(209) 521-7072","d":"2095217072","s":"CA","z":"Pacific","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); website didn't load","u":"http://insuranceagencymodestoca.com","b":"4) 2:00-3:30 PM ET","c":"Modesto"},{"id":"7607661850","n":"Grand Valor Financial","p":"(760) 766-1850","d":"7607661850","s":"CA","z":"Pacific","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); no website","u":"","b":"4) 2:00-3:30 PM ET","c":"Palm Desert"},{"id":"5413014730","n":"Oregon Senior Solutions","p":"(541) 301-4730","d":"5413014730","s":"OR","z":"Pacific","t":"Independent","f":3,"w":"life-focused listing; personal email (likely solo); independent / multiple carriers; no life insurance on site","u":"http://www.oregonseniorsolutions.com/","b":"4) 2:00-3:30 PM ET","c":"Medford"},{"id":"6614367007","n":"Colima Financial Group","p":"(661) 436-7007","d":"6614367007","s":"CA","z":"Pacific","t":"Not sure","f":3,"w":"life-focused listing; personal email (likely solo); website didn't load","u":"http://colimafinancegroup.com/","b":"4) 2:00-3:30 PM ET","c":"Arvin"},{"id":"8886879444","n":"Archstone Insurance Services, Llc","p":"(888) 687-9444","d":"8886879444","s":"CA","z":"Pacific","t":"Independent","f":3,"w":"life-focused listing; independent / multiple carriers","u":"https://www.archstoneinsurance.com","b":"4) 2:00-3:30 PM ET","c":"Manhattan Beach"}];
+const OUTCOMES = ['No answer', 'Voicemail', 'Gatekeeper', 'Callback', 'Interested', 'Setup done', 'Not interested', 'Wrong number', 'Do not contact'];
+const ZONES = { Eastern: 'America/New_York', Central: 'America/Chicago', Mountain: 'America/Denver', Pacific: 'America/Los_Angeles' };
+const KEY = 'proofpack-calls-' + LIST;
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { state = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
+let hideDone = false;
+
+const localTime = z => {
+  try { return new Date().toLocaleTimeString('en-US', { timeZone: ZONES[z], hour: 'numeric', minute: '2-digit' }); } catch { return ''; }
+};
+
+const yesText = first => `Hey ${first || 'there'}, Johnny with ProofPack. Here's the setup for your free live call (2 min, no card): https://proofpack.store/setup.html?offer=free
+Once it's in, a homeowner in your state usually calls you the next business day (always within 3). Questions? Just text me.`;
+const SC_SUBJECT = 'the vendor chart';
+const scText = first => `Hi ${first || 'there'},
+Here's the one-page chart I mentioned: https://proofpack.store/scorecard.pdf
+It shows what 6 lead vendors charge, if leads are shared, and what they replace. There's a spot to work out what each talk really costs you.
+If you want to try a live call free, just reply with your states.
+Johnny, ProofPack
+
+Reply "no thanks" and I won't email again.`;
+// Callback cards get the scorecard email; Interested cards get the setup text.
+const msgText = (o, first) => o === 'Callback' ? scText(first) : yesText(first);
+const cpLabel = o => o === 'Callback' ? 'Copy email' : 'Copy text';
+
+function yesPanel(a, s) {
+  const sc = s.o === 'Callback';
+  const send = sc
+    ? `<a class="btn sms mail" href="mailto:?subject=${encodeURIComponent(SC_SUBJECT)}&body=${encodeURIComponent(scText(s.first))}">Open in email</a>`
+    : `<a class="btn sms" href="sms:+1${esc(a.d)}">Text this number</a>`;
+  return `<div class="yes">
+    ${sc ? '<p class="note" style="margin:0 0 6px">Said yes to the scorecard? Email it today.</p>' : ''}
+    <label for="f-${esc(a.id)}">Their first name (for the ${sc ? 'email' : 'text'})</label>
+    <input id="f-${esc(a.id)}" class="first" autocomplete="off" autocapitalize="words" value="${esc(s.first || '')}" placeholder="First name">
+    <div class="row">
+      <button type="button" class="btn cp">${cpLabel(s.o)}</button>
+      ${send}
+    </div>
+    <pre class="preview">${esc(msgText(s.o, s.first))}</pre>
+  </div>`;
+}
+
+function card(a) {
+  const s = state[a.id] || {};
+  const done = !!s.o;
+  if (hideDone && done) return '';
+  const outs = OUTCOMES.map(o => `<button type="button" data-o="${esc(o)}" aria-pressed="${s.o === o}">${esc(o)}</button>`).join('');
+  const site = a.u ? ` · <a href="${esc(a.u)}" target="_blank" rel="noopener">website</a>` : '';
+  return `<article class="card${done ? ' done' : ''}${s.o === 'Interested' || s.o === 'Setup done' ? ' int' : ''}" data-id="${esc(a.id)}">
+    <p class="nm">${esc(a.n)}</p>
+    <div class="meta">${a.c ? esc(a.c) + ', ' : ''}${esc(a.s)} · ${esc(a.t)} · fit ${esc(a.f)}${s.o ? ' · <b>' + esc(s.o) + '</b>' : ''}</div>
+    <a class="call" href="tel:+1${esc(a.d)}">Call ${esc(a.p)}</a>
+    <div class="outs">${outs}</div>
+    ${s.o === 'Interested' || s.o === 'Callback' ? yesPanel(a, s) : ''}
+    <textarea placeholder="Notes: name, best time, what they said" aria-label="Notes for ${esc(a.n)}">${esc(s.note || '')}</textarea>
+    <div class="why more">${esc(a.w)}${site}</div>
+  </article>`;
+}
+
+function render() {
+  const blocks = [];
+  for (const a of AGENTS) {
+    let b = blocks.find(x => x.b === a.b);
+    if (!b) blocks.push(b = { b: a.b, z: a.z, items: [] });
+    b.items.push(a);
+  }
+  const html = blocks.map(b => {
+    const cards = b.items.map(card).join('');
+    const left = b.items.filter(a => !(state[a.id] || {}).o).length;
+    const time = b.b.replace(/^\d+\)\s*/, '');
+    const zones = [...new Set(b.items.map(a => a.z))];
+    const now = zones.map(z => `${z} now ${localTime(z)}`).join(' · ');
+    return `<section><div class="blk"><h2>${esc(time)}</h2><span>${esc(now)}<br>${left} left</span></div>${cards || '<p class="empty">All done in this block.</p>'}</section>`;
+  }).join('');
+  document.getElementById('list').innerHTML = html;
+  stats();
+}
+
+function stats() {
+  const dialed = AGENTS.filter(a => (state[a.id] || {}).o).length;
+  document.getElementById('n').textContent = dialed;
+  document.getElementById('tot').textContent = AGENTS.length;
+  document.getElementById('yes').textContent = AGENTS.filter(a => ['Interested', 'Setup done'].includes((state[a.id] || {}).o)).length;
+  document.getElementById('fill').style.width = (100 * dialed / AGENTS.length) + '%';
+}
+
+const list = document.getElementById('list');
+list.addEventListener('click', e => {
+  const btn = e.target.closest('.outs button');
+  if (!btn) return;
+  const id = btn.closest('.card').dataset.id;
+  const s = state[id] || (state[id] = {});
+  s.o = s.o === btn.dataset.o ? '' : btn.dataset.o;
+  s.at = new Date().toLocaleString('en-US');
+  save(); render();
+});
+list.addEventListener('click', async e => {
+  const cp = e.target.closest('.cp');
+  if (!cp) return;
+  const c = cp.closest('.card');
+  const st = state[c.dataset.id] || {};
+  const label = cpLabel(st.o);
+  const text = msgText(st.o, st.first);
+  try { await navigator.clipboard.writeText(text); cp.textContent = 'Copied ✓'; }
+  catch {
+    const r = document.createRange(); r.selectNodeContents(c.querySelector('.preview'));
+    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    cp.textContent = 'Tap Copy on the selection';
+  }
+  setTimeout(() => { cp.textContent = label; }, 2500);
+});
+list.addEventListener('input', e => {
+  if (e.target.classList.contains('first')) {
+    const c = e.target.closest('.card');
+    (state[c.dataset.id] || (state[c.dataset.id] = {})).first = e.target.value.trim();
+    const st = state[c.dataset.id];
+    c.querySelector('.preview').textContent = msgText(st.o, st.first);
+    const m = c.querySelector('.mail');
+    if (m) m.href = 'mailto:?subject=' + encodeURIComponent(SC_SUBJECT) + '&body=' + encodeURIComponent(scText(st.first));
+    save(); return;
+  }
+  if (e.target.tagName !== 'TEXTAREA') return;
+  const id = e.target.closest('.card').dataset.id;
+  (state[id] || (state[id] = {})).note = e.target.value;
+  save();
+});
+
+document.getElementById('hide').addEventListener('click', e => {
+  hideDone = !hideDone;
+  e.currentTarget.setAttribute('aria-pressed', hideDone);
+  render();
+});
+document.getElementById('next').addEventListener('click', () => {
+  const el = [...document.querySelectorAll('.card')].find(c => !c.classList.contains('done'));
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+
+document.getElementById('copy').addEventListener('click', async () => {
+  const cell = v => /[\t\n"]/.test(v) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v);
+  const rows = [['Name', 'Phone', 'State', 'Outcome', 'Notes', 'When']]
+    .concat(AGENTS.map(a => { const s = state[a.id] || {}; return [a.n, a.p, a.s, s.o || '', s.note || '', s.at || '']; }));
+  const text = rows.map(r => r.map(cell).join('\t')).join('\n');
+  const out = document.getElementById('out');
+  out.value = text; out.style.display = 'block';
+  try { await navigator.clipboard.writeText(text); document.getElementById('copy').textContent = 'Copied'; }
+  catch { out.select(); document.getElementById('copy').textContent = 'Select the text below and copy it'; }
+});
+
+render();
+// Refresh the "now" clocks each minute, but never while you're typing a note.
+setInterval(() => { if (!['TEXTAREA', 'INPUT'].includes(document.activeElement?.tagName)) render(); }, 60000);
+}
+</script>
+</body>
+</html>
