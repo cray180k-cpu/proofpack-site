@@ -214,14 +214,14 @@ footer a{color:inherit}
    To send one link to a specific agent: check.html?a=KEY (still needs their state). */
 var AGENTS = [
   {
-    key: "alex", active: true, plan: "Free trial call",
+    key: "alex", active: false, plan: "Free trial call", // off 2026-12-15: had free call, didn't move forward
     name: "Alex Navarrete", phone: "5702934102",
     npn: "21538685", states: ["PA", "LA"], licenses: {},
     schedule: { timeZone: "America/New_York", zoneLabel: "Eastern",
       hours: {"0":[0,24],"1":[0,24],"2":[0,24],"3":[0,24],"4":[0,24],"5":[0,24],"6":[0,24]} }
   },
   {
-    key: "fred", active: true, plan: "Free trial call",
+    key: "fred", active: false, plan: "Free trial call", // off 2026-12-15: had free call, didn't move forward
     name: "Frederick Heiser", phone: "7245624098",
     npn: "22193256", states: ["PA"], licenses: {},
     schedule: { timeZone: "America/New_York", zoneLabel: "Eastern",
